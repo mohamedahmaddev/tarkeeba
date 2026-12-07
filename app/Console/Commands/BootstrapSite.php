@@ -33,6 +33,7 @@ class BootstrapSite extends Command
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentMoreSeeder', '--force' => true]);
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\EgyptianThreadsSeeder', '--force' => true]);
 
+        $this->call('oils:import-reference');
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\AlcoholTypesSeeder', '--force' => true]);
 
         app(BadgeService::class)->ensureDefinitions();
