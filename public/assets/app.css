@@ -20,7 +20,8 @@
     --radius-sm: 12px;
     --shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.9);
     --font-body: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
-    --font-display: 'Aref Ruqaa', 'Cormorant Garamond', Georgia, serif;
+    /* Arabic-capable display face: proper shaping, no tracking. */
+    --font-display: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -44,7 +45,7 @@ body {
 a { color: var(--gold-soft); text-decoration: none; }
 a:hover { color: var(--gold); }
 
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.35; margin: 0 0 .5rem; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.35; letter-spacing: 0; margin: 0 0 .5rem; }
 h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
 h2 { font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
 h3 { font-size: 1.2rem; }
@@ -84,7 +85,7 @@ p { margin: 0 0 1rem; }
     font-size: 1.5rem;
     line-height: 1.5;
     color: var(--text);
-    letter-spacing: .5px;
+    letter-spacing: 0;
 }
 .brand-name:hover { color: var(--gold); }
 .brand-tag { display: none; font-size: .7rem; line-height: 1.4; color: var(--muted); }
@@ -669,4 +670,17 @@ html[data-theme="light"] { --bar-bg: rgba(255, 255, 255, .97); }
     backdrop-filter: blur(18px);
     inset-block-end: .5rem;
     z-index: 20;
+}
+
+/* Arabic display type: never track it, and keep the commit row out of the content. */
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] .hero-title,
+[dir="rtl"] .brand-name, [dir="rtl"] .tile-name, [dir="rtl"] .formula-title {
+    letter-spacing: 0;
+}
+.form-actions {
+    position: static;
+    inset-block-end: auto;
+    margin-block-start: 1.5rem;
+    border-radius: 18px;
+    justify-content: flex-start;
 }
