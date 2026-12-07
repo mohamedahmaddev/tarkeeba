@@ -101,6 +101,11 @@ return [
         'status_hidden' => 'Hidden',
     ],
     'oil' => [
+        'reference_chip' => 'Reference',
+        'reference_note' => 'Reference entry, no offers yet',
+        'reference_heading' => 'Reference entry',
+        'reference_body' => 'This material is listed here as a reference for formulation and odour. No confirmed Egyptian supplier offer exists for it yet. If you buy it, tell us the supplier and the price you paid.',
+        'reference_credit' => 'Name, CAS number and odour family come from the pyrfume data set (Leffingwell table) under the MIT licence. The description is our own wording from the odour labels, not copied from Leffingwell or Good Scents.',
         'plural' => 'Oils',
         'one' => 'Oil',
         'name' => 'Oil name',
@@ -370,6 +375,10 @@ return [
         'credits' => 'Image credits',
     ],
     'credits' => [
+        'data_title' => 'Data sources',
+        'data_intro' => 'The material names, CAS numbers and odour families in the oil library come from open data. The short note beside each oil is our own wording, written from the odour labels, not copied from Leffingwell or Good Scents text.',
+        'data_license' => 'Released under the MIT licence: reuse and commercial use are allowed with attribution.',
+        'data_scope' => 'We take only the name, CAS number and odour family from the source. Prices and offers all come from real Egyptian suppliers, never from the source.',
         'title' => 'Image credits',
         'intro' => 'Every photo on the site is free to use, and each one is listed here with its photographer and a link to its original. Click a licence name to read its terms.',
         'photo' => 'Photo',

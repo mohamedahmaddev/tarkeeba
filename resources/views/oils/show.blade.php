@@ -15,6 +15,8 @@
                     <a class="chip chip-gold" href="{{ $oil->section->url() }}">{{ $oil->section->name() }}</a>
                 @endif
                 @if ($oil->family)<span class="chip">{{ $oil->family }}</span>@endif
+                @if ($oil->is_reference)<span class="chip chip-soft">{{ __('site.oil.reference_chip') }}</span>@endif
+                @if ($oil->cas)<span class="chip mono" dir="ltr">{{ $oil->cas }}</span>@endif
                 @if ($oil->origin)<span class="chip">{{ $oil->origin }}</span>@endif
                 <x-stars :value="$oil->rating_avg" :count="$oil->rating_count" />
             </div>
@@ -31,6 +33,16 @@
     @endif
 </div>
 
+@if ($oil->is_reference && $oil->offers->isEmpty())
+    <section class="card mt-4">
+        <div class="row">
+            <span class="chip chip-soft">{{ __('site.oil.reference_chip') }}</span>
+        </div>
+        <h2 class="mt-2" style="margin-block-end:.3rem">{{ __('site.oil.reference_heading') }}</h2>
+        <p class="small muted" style="margin:0">{{ __('site.oil.reference_body') }}</p>
+        <p class="small muted mt-2" style="margin:0">{{ __('site.oil.reference_credit') }}</p>
+    </section>
+@else
 <section class="mt-4">
     <div class="section-head">
         <h2>{{ __('site.oil.offers') }}</h2>
@@ -126,6 +138,7 @@
         </details>
     @endauth
 </section>
+@endif
 
 <x-review-list :reviews="$reviews" :empty="__('site.review.empty')" />
 <x-review-form target-type="oil" :target-id="$oil->id" :review="$myReview" />

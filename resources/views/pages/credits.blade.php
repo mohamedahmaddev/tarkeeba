@@ -33,4 +33,16 @@
         </tbody>
     </table>
 </div>
+<section class="card mt-4">
+    <h2 style="margin-block-end:.3rem">{{ __('site.credits.data_title') }}</h2>
+    <p class="small muted" style="margin:0">{{ __('site.credits.data_intro') }}</p>
+    <ul class="small muted mt-2" style="margin:0;padding-inline-start:1.2rem">
+        <li>
+            <span dir="ltr">pyrfume / Leffingwell</span> —
+            <a href="https://github.com/pyrfume/pyrfume-data" rel="noopener" target="_blank" dir="ltr">github.com/pyrfume/pyrfume-data</a>
+            — {{ __('site.credits.data_license') }}
+        </li>
+    </ul>
+    <p class="small muted mt-2" style="margin:0">{{ __('site.credits.data_scope') }}</p>
+</section>
 @endsection
