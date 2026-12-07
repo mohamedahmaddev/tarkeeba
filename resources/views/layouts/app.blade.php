@@ -40,6 +40,7 @@
     @stack('head')
 </head>
 <body>
+<div class="aurora" aria-hidden="true"></div>
 <header class="site-header">
     <div class="container header-inner">
         <a class="brand" href="{{ route('home') }}" aria-label="{{ $siteName }}">
