@@ -710,3 +710,29 @@ html[data-theme="light"] { --bar-bg: rgba(255, 255, 255, .97); }
 
 .ratio b.ratio-none { font-size: .72rem; font-weight: 500; color: var(--muted); }
 .ratio b { line-height: 1.2; }
+
+/* ---- Glassier dark surfaces: translucent panels with a light top edge ---- */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .qa-row,
+html[data-theme="dark"] .tile,
+html[data-theme="dark"] .filter-bar,
+html[data-theme="dark"] .hero-panel,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .material,
+html[data-theme="dark"] .page-banner,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] .attached-formula {
+    background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .035));
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border-color: rgba(255, 255, 255, .11);
+    box-shadow: 0 24px 55px -34px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] header.site-header,
+html[data-theme="dark"] .nav-bar {
+    background: rgba(14, 10, 22, .55);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border-block-end-color: rgba(255, 255, 255, .08);
+}
