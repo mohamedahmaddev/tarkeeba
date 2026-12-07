@@ -32,10 +32,13 @@ class BootstrapSite extends Command
             $this->info('Seeded the Q&A samples.');
         }
 
-        // The team seeder is idempotent: it creates the editorial accounts if
-        // they are missing and returns straight away when they already posted.
-        $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentSeeder', '--force' => true]);
-        $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentMoreSeeder', '--force' => true]);
+        // The team seeders are idempotent and cheap when the threads already
+        // exist, so they are safe to check on every boot.
+        if (User::query()->where('is_team', true)->count() < 3
+            || ! Question::query()->whereIn('user_id', User::query()->where('is_team', true)->pluck('id'))->exists()) {
+            $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentSeeder', '--force' => true]);
+            $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentMoreSeeder', '--force' => true]);
+        }
 
         app(BadgeService::class)->ensureDefinitions();
 
