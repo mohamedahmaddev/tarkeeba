@@ -83,5 +83,11 @@ return [
         'sana-tatyq-tstahl',
         'mfish-waqt-lltatyq',
         'nsba-azyt-aaly-yaani-aqwa',
+        'algram-wla-alml-gdal-togar',
+        '15-ml-zyt-oud-ll-100-ml',
+        'khlwl-lltashghyl-almbashr-fy-misr',
+        'rg-alezaza-20-thanya-bdl-6-shhor',
+        'tlata-shhor-tatyq-afdl-ntiga',
+        'almthbat-mafish-bahth-ylem',
     ],
 ];
