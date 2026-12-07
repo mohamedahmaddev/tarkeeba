@@ -387,4 +387,16 @@ return [
         'chip' => 'Team',
         'tooltip' => 'A Tarkeeba editorial account, not a maker',
     ],
+    'alcohol' => [
+        'title' => 'Alcohol types',
+        'intro' => 'The alcohols makers actually ask about: the Egyptian market names, the international grades, and the ones people reported as harmful. Every line comes from a trial reported in the community.',
+        'strength' => 'Strength',
+        'source' => 'Source',
+        'status' => [
+            'recommended' => 'Best fit',
+            'works' => 'Works',
+            'avoid' => 'Avoid',
+            'forbidden' => 'Off limits',
+        ],
+    ],
 ];
