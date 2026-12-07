@@ -116,7 +116,7 @@ class EloquentFormulaRepository implements FormulaRepositoryInterface
             $like = '%'.mb_strtolower(trim((string) $filters['q'])).'%';
             $query->where(function (Builder $inner) use ($like) {
                 $inner->whereRaw('lower(title) like ?', [$like])
-                    ->orWhereRaw('lower(coalesce(notes, \'\')) like ?', [$like])
+                    ->orWhereRaw('lower(coalesce(accord, \'\')) like ?', [$like])
                     ->orWhereRaw('lower(coalesce(summary, \'\')) like ?', [$like])
                     ->orWhereRaw('lower(coalesce(description, \'\')) like ?', [$like]);
             });

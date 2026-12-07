@@ -107,6 +107,13 @@ class FormulaService
         FormulaPublished::dispatch($formula);
     }
 
+    private function guardAuthor(User $author): void
+    {
+        if ($author->isBanned()) {
+            throw ValidationException::withMessages(['title' => __('site.errors.banned')]);
+        }
+    }
+
     public function registerView(Formula $formula): void
     {
         $formula->increment('views');

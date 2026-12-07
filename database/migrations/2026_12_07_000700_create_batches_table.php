@@ -28,6 +28,8 @@ return new class extends Migration
             $table->string('light_exposure', 40)->nullable();
             $table->text('notes')->nullable();
             $table->boolean('is_seeded')->default(false);
+            $table->decimal('rating_avg', 3, 2)->default(0);
+            $table->unsignedInteger('rating_count')->default(0);
             $table->timestamps();
 
             $table->unique(['formula_id', 'slug']);
