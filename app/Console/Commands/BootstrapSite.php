@@ -32,10 +32,9 @@ class BootstrapSite extends Command
             $this->info('Seeded the Q&A samples.');
         }
 
-        if (! User::query()->where('is_team', true)->exists()) {
-            $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentSeeder', '--force' => true]);
-            $this->info('Seeded the team accounts and their questions.');
-        }
+        // The team seeder is idempotent: it creates the editorial accounts if
+        // they are missing and returns straight away when they already posted.
+        $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentSeeder', '--force' => true]);
 
         app(BadgeService::class)->ensureDefinitions();
 

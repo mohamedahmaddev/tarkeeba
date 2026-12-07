@@ -22,45 +22,52 @@ class TeamContentSeeder extends Seeder
 {
     public function run(): void
     {
-        if (User::query()->where('is_team', true)->exists()) {
-            return;
-        }
-
         $slugger = app(Slugger::class);
         $tags = app(TagService::class);
 
-        $team = User::create([
-            'name' => 'فريق تركيبة',
-            'username' => 'tarkeeba-team',
-            'email' => 'team@tarkeeba.onrender.com',
-            'password' => Hash::make(\Illuminate\Support\Str::random(40)),
-            'locale' => 'ar',
-            'bio' => 'حساب فريق تحرير تركيبة. بنجاوب على الأسئلة المتكررة من بلاغات الصنّاع، وكل إجابة مبنية على اللي اتجمع من المجتمع مش على رأي شخصي.',
-            'avatar_color' => 'copper',
-        ]);
-        $team->forceFill(['is_team' => true, 'email_verified_at' => now()])->save();
+        $team = User::query()->firstOrCreate(
+            ['username' => 'tarkeeba-team'],
+            [
+                'name' => 'فريق تركيبة',
+                'email' => 'team@tarkeeba.onrender.com',
+                'password' => Hash::make(\Illuminate\Support\Str::random(40)),
+                'locale' => 'ar',
+                'bio' => 'حساب فريق تحرير تركيبة. بنجاوب على الأسئلة المتكررة من بلاغات الصنّاع، وكل إجابة مبنية على اللي اتجمع من المجتمع مش على رأي شخصي.',
+                'avatar_color' => 'copper',
+            ]
+        );
+        $team->forceFill(['is_team' => true, 'email_verified_at' => $team->email_verified_at ?? now()])->save();
 
-        $asker = User::create([
-            'name' => 'أسئلة المجتمع',
-            'username' => 'community-questions',
-            'email' => 'questions@tarkeeba.onrender.com',
-            'password' => Hash::make(\Illuminate\Support\Str::random(40)),
-            'locale' => 'ar',
-            'bio' => 'الحساب اللي بينشر الأسئلة المتجمّعة من صنّاع العطور في المجتمع، عشان كل سؤال يبقى له مكان واحد يتجاوب فيه.',
-            'avatar_color' => 'ink',
-        ]);
-        $asker->forceFill(['is_team' => true, 'email_verified_at' => now()])->save();
+        $asker = User::query()->firstOrCreate(
+            ['username' => 'community-questions'],
+            [
+                'name' => 'أسئلة المجتمع',
+                'email' => 'questions@tarkeeba.onrender.com',
+                'password' => Hash::make(\Illuminate\Support\Str::random(40)),
+                'locale' => 'ar',
+                'bio' => 'الحساب اللي بينشر الأسئلة المتجمّعة من صنّاع العطور في المجتمع، عشان كل سؤال يبقى له مكان واحد يتجاوب فيه.',
+                'avatar_color' => 'ink',
+            ]
+        );
+        $asker->forceFill(['is_team' => true, 'email_verified_at' => $asker->email_verified_at ?? now()])->save();
 
-        $editors = User::create([
-            'name' => 'Tarkeeba Editors',
-            'username' => 'tarkeeba-editors',
-            'email' => 'editors@tarkeeba.onrender.com',
-            'password' => Hash::make(\Illuminate\Support\Str::random(40)),
-            'locale' => 'en',
-            'bio' => 'The editorial account of Tarkeeba. Answers here summarise what makers report, with the numbers they used.',
-            'avatar_color' => 'sage',
-        ]);
-        $editors->forceFill(['is_team' => true, 'email_verified_at' => now()])->save();
+        $editors = User::query()->firstOrCreate(
+            ['username' => 'tarkeeba-editors'],
+            [
+                'name' => 'Tarkeeba Editors',
+                'email' => 'editors@tarkeeba.onrender.com',
+                'password' => Hash::make(\Illuminate\Support\Str::random(40)),
+                'locale' => 'en',
+                'bio' => 'The editorial account of Tarkeeba. Answers here summarise what makers report, with the numbers they used.',
+                'avatar_color' => 'sage',
+            ]
+        );
+        $editors->forceFill(['is_team' => true, 'email_verified_at' => $editors->email_verified_at ?? now()])->save();
+
+        // Idempotent: if the team already has questions, there is nothing to do.
+        if (Question::query()->whereIn('user_id', [$team->id, $asker->id, $editors->id])->exists()) {
+            return;
+        }
 
         $noteAr = "\n\nسؤال متكرر من صنّاع في المجتمع، بنجاوبه هنا مرة واحدة عشان يبقى مرجع بدل ما يتكرر.";
         $noteEn = "\n\nCollected from makers' reports in the community and answered here once, so it stays findable.";
