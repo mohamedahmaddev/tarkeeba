@@ -76,7 +76,11 @@ class Question extends Model
 
     public function excerpt(int $limit = 180): string
     {
-        return Str::limit(trim(preg_replace('/\s+/u', ' ', strip_tags((string) $this->body))), $limit);
+        // The card shows the question itself. The editorial note that some
+        // threads carry in a later paragraph belongs on the thread page.
+        $first = preg_split("/\n\s*\n/u", trim((string) $this->body))[0] ?? '';
+
+        return Str::limit(trim(preg_replace('/\s+/u', ' ', strip_tags($first))), $limit);
     }
 
     /** Answers with the accepted one first, then by score. */
