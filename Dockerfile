@@ -1,11 +1,18 @@
-FROM php:8.5-cli
+FROM php:8.4-cli
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        libpng-dev libjpeg62-turbo-dev libwebp-dev libonig-dev libxml2-dev libzip-dev libsqlite3-dev pkg-config unzip \
-        nginx gettext-base libpq-dev \
-    && docker-php-ext-configure gd --with-jpeg --with-webp \
-    && docker-php-ext-install pdo_sqlite pdo_pgsql pgsql mbstring gd zip pcntl opcache \
-    && apt-get clean && rm -rf /var/lib/apt/lists/*
+        libpng-dev libjpeg62-turbo-dev libwebp-dev libxml2-dev libzip-dev libsqlite3-dev libpq-dev \
+        pkg-config unzip nginx gettext-base \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN docker-php-ext-configure gd --with-jpeg --with-webp \
+    && docker-php-ext-install gd
+
+RUN docker-php-ext-install pdo_pgsql \
+    && docker-php-ext-install pdo_sqlite \
+    && docker-php-ext-install mbstring \
+    && docker-php-ext-install zip \
+    && docker-php-ext-install opcache
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
