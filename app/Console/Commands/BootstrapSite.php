@@ -25,20 +25,12 @@ class BootstrapSite extends Command
             $this->info('Content already present, nothing to seed.');
         }
 
-        // The Q&A examples arrive after the first release, so they are checked
-        // on their own and only when there is not a single question yet.
-        if (! Question::query()->exists()) {
-            $this->call('db:seed', ['--class' => 'Database\\Seeders\\QaSeeder', '--force' => true]);
-            $this->info('Seeded the Q&A samples.');
-        }
-
-        // The team seeders are idempotent and cheap when the threads already
-        // exist, so they are safe to check on every boot.
-        if (User::query()->where('is_team', true)->count() < 3
-            || ! Question::query()->whereIn('user_id', User::query()->where('is_team', true)->pluck('id'))->exists()) {
-            $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentSeeder', '--force' => true]);
-            $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentMoreSeeder', '--force' => true]);
-        }
+        // These run on every boot. Each is idempotent, and the team seeder also
+        // removes any editorial thread outside the published list, so the site
+        // always shows the count the owner set.
+        $this->call('db:seed', ['--class' => 'Database\\Seeders\\QaSeeder', '--force' => true]);
+        $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentSeeder', '--force' => true]);
+        $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentMoreSeeder', '--force' => true]);
 
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\AlcoholTypesSeeder', '--force' => true]);
 

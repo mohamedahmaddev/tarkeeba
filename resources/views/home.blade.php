@@ -15,6 +15,8 @@
         </div>
 
         <div class="stats">
+            <div class="stat"><b>{{ number_format($stats['questions']) }}</b><span>{{ __('qa.index.stat_questions') }}</span></div>
+            <div class="stat"><b>{{ number_format($stats['answers']) }}</b><span>{{ __('qa.index.stat_answers') }}</span></div>
             <div class="stat"><b>{{ number_format($stats['formulas']) }}</b><span>{{ __('site.home.stats_formulas') }}</span></div>
             <div class="stat"><b>{{ number_format($stats['oils']) }}</b><span>{{ __('site.home.stats_oils') }}</span></div>
             <div class="stat"><b>{{ number_format($stats['contributors']) }}</b><span>{{ __('site.home.stats_contributors') }}</span></div>

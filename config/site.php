@@ -16,4 +16,41 @@ return [
     'tagline_en' => 'A community for perfume makers: formulas, oils, honest ratings',
     'description_ar' => 'منصة عامة لمشاركة تركيبات العطور ونسب الزيوت والكحول، ومقارنة نفس الزيت عند أكثر من بيت عطور.',
     'description_en' => 'A public place to share perfume formulas, oil and alcohol ratios, and compare the same oil across perfume houses.',
+
+    /*
+    | The editorial threads the site publishes. Every one is built from a
+    | report a maker published; nothing here is written to fill space.
+    */
+    'published_threads' => [
+        'alkhwl-96-wla-99',
+        'lyh-alatr-bytla-makr-aw-bybqa-tbqtyn-bad-ywmyn',
+        'nsba-alzyt-almnasba-lezaza-20-ml',
+        'mda-altatyq-asbwayn-wla-shhryn',
+        'zwdt-alzyt-mn-30-l35-gm-walryha-atktmt',
+        'ryha-alkhwl-lsh-qwya-bad-asbwayn-aaml-eyh',
+        'tbqa-dhnya-ala-algld-walatr-msh-bynshf',
+        'alkhwl-almythyly-arkhs-waql-ttayr-ynfa-astkhdmh',
+        'nsba-25-wbrdh-alfwhan-dayf',
+        'eyh-alnsba-alsh-lkl-nwa-atr-barfan-wedp-wedt',
+        'ezaza-50-ml-10-ml-zyt-w40-ml-khwl-alnsba-dy-sh',
+        'zywt-algama-alahmr-20-gm-lkl-50-ml-wla-35-40-gm-lkl-100-ml',
+        'khwl-maqm-alydyn-998-ynfa-llatr',
+        'altatyq-fy-altlaga-sh-wla-ghlt',
+        'khwl-190-proof-mmswh-yany-eyh',
+        'alzyt-qad-8-saaat-ala-alwrq-wsaaa-wahda-ala-algld-lyh',
+        'fqdt-hasa-alshm-bad-kza-tgrba-aaml-eyh',
+        'ezay-aarf-en-alzyt-ally-ashtryth-mkhff-wahsb-nsbty-alhqyqya',
+        'adyf-mya-mqtra-ashan-alatr-ythbt',
+        'ynfa-aht-zyt-gwgwba-aw-khrwa-fy-sbray-khwly',
+        'mhtag-adyf-mthbt-lzyt-gahz',
+        'grbt-alfwdka-wtla-makr-wtbqat-lyh',
+        'zyt-gahz-mkhff-fy-dpg-ezay-ahsb-alnsba-alhqyqya',
+        'lyh-aledt-saaat-byfwh-aktr-mn-aledp',
+        'zyt-khrwa-wbrwbandywl-fy-alkhlta-ezay-aslhha',
+        'ynfa-aaml-atr-bdwn-khwl-bzyt-gwgwba-khaml',
+        'alkhwl-byhrb-mn-alezaza-ezay-akhzn',
+        'zywt-tbyaya-altatyq-bytwl-aktr',
+        'nsba-14-ma-alzywt-alqwya',
+        'rsh-aql-emta-ykwn-alsbb-hw-ana-msh-alkhlta',
+    ],
 ];

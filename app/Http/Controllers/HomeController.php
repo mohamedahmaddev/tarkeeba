@@ -41,7 +41,8 @@ class HomeController extends Controller
             'questions' => Question::query()
                 ->published()
                 ->with(['user', 'tags'])
-                ->orderByDesc('last_activity_at')
+                ->orderByDesc('created_at')
+                ->orderByDesc('id')
                 ->limit(4)
                 ->get(),
         ]);

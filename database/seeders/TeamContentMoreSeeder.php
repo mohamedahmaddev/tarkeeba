@@ -151,13 +151,19 @@ class TeamContentMoreSeeder extends Seeder
             ]],
         ];
 
-        DB::transaction(function () use ($threads, $slugger, $tags, $team, $asker, $editors, $noteAr, $noteEn) {
+        $published = config('site.published_threads');
+
+        DB::transaction(function () use ($threads, $slugger, $tags, $team, $asker, $editors, $noteAr, $noteEn, $published) {
             $index = 0;
             foreach ($threads as $thread) {
                 [$lang, $title, $body, $tagList, $formulaNeedle, $answers] = $thread;
                 $index++;
 
                 if (Question::query()->where('title', $title)->exists()) {
+                    continue;
+                }
+
+                if (! in_array($slugger->base($title), $published, true)) {
                     continue;
                 }
 

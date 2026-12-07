@@ -68,38 +68,7 @@ class TeamContentSeeder extends Seeder
         // The published list. The site carries exactly these editorial threads,
         // every one built from a report a maker published; anything an older
         // deploy created outside this list is removed so the count stays true.
-        $published = [
-            'alkhwl-96-wla-99',
-            'lyh-alatr-bytla-makr-aw-bybqa-tbqtyn-bad-ywmyn',
-            'nsba-alzyt-almnasba-lezaza-20-ml',
-            'mda-altatyq-asbwayn-wla-shhryn',
-            'zwdt-alzyt-mn-30-l35-gm-walryha-atktmt',
-            'ryha-alkhwl-lsh-qwya-bad-asbwayn-aaml-eyh',
-            'tbqa-dhnya-ala-algld-walatr-msh-bynshf',
-            'alkhwl-almythyly-arkhs-waql-ttayr-ynfa-astkhdmh',
-            'nsba-25-wbrdh-alfwhan-dayf',
-            'eyh-alnsba-alsh-lkl-nwa-atr-barfan-wedp-wedt',
-            'ezaza-50-ml-10-ml-zyt-w40-ml-khwl-alnsba-dy-sh',
-            'zywt-algama-alahmr-20-gm-lkl-50-ml-wla-35-40-gm-lkl-100-ml',
-            'khwl-maqm-alydyn-998-ynfa-llatr',
-            'altatyq-fy-altlaga-sh-wla-ghlt',
-            'khwl-190-proof-mmswh-yany-eyh',
-            'alzyt-qad-8-saaat-ala-alwrq-wsaaa-wahda-ala-algld-lyh',
-            'fqdt-hasa-alshm-bad-kza-tgrba-aaml-eyh',
-            'is-96-or-99-ethanol-the-right-base-for-a-spray',
-            'why-does-my-spray-turn-cloudy-and-separate-into-layers',
-            'how-long-should-a-blend-rest-before-it-is-worth-judging',
-            'skin-redness-after-spraying-what-usually-causes-it',
-            'what-concentration-should-each-type-actually-be-parfum-edp-edt',
-            'should-i-keep-the-bottle-in-the-fridge-while-it-rests',
-            'is-hand-sanitiser-alcohol-at-998-usable',
-            '200-proof-alcohol-killed-my-projection-why',
-            'is-a-14-ratio-safe-with-strong-oils',
-            'how-much-real-perfume-is-in-a-ready-made-oil-cut-with-dpg',
-            'the-alcohol-smell-is-still-there-after-four-days',
-            'the-oil-sticks-to-my-skin-and-never-dries',
-            'my-vodka-blend-went-cloudy-and-separated',
-        ];
+        $published = config('site.published_threads');
 
         Question::query()
             ->whereIn('user_id', [$team->id, $asker->id, $editors->id])
@@ -124,11 +93,6 @@ class TeamContentSeeder extends Seeder
         }
 
         $tags->refreshCounts();
-
-        // Idempotent: if the team already has questions, there is nothing to do.
-        if (Question::query()->whereIn('user_id', [$team->id, $asker->id, $editors->id])->exists()) {
-            return;
-        }
 
         $noteAr = "\n\nسؤال متكرر من صنّاع في المجتمع، بنجاوبه هنا مرة واحدة عشان يبقى مرجع بدل ما يتكرر.";
         $noteEn = "\n\nCollected from makers' reports in the community and answered here once, so it stays findable.";
@@ -298,7 +262,7 @@ class TeamContentSeeder extends Seeder
                 'tags' => ['resting', 'ratio'],
                 'formula' => 'عود هندي نيش',
                 'answers' => [
-                    ["Two weeks is the floor, a month is the common answer, and 45 to 60 days is the Egyptian habit. Careful hobbyists abroad say two months.\n\nThe sellers who ship after three days are the outlier, and they are usually the same people using methyl alcohol and calling it a finish.\n\nPractical approach: smell it at two weeks, write down what you find, then smell it again at a month. If it changed, it is still resting."],
+                    ["Two weeks is the floor, a month is the common answer, and 45 to 60 days is the Egyptian habit. Careful hobbyists abroad say two months.\n\nOne Egyptian market formula in the reports rests three days, which is the outlier against every other report.\n\nPractical approach: smell it at two weeks, write down what you find, then smell it again at a month. If it changed, it is still resting."],
                 ],
             ],
             [
@@ -321,10 +285,18 @@ class TeamContentSeeder extends Seeder
             ],
         ];
 
-        DB::transaction(function () use ($threads, $slugger, $tags, $team, $asker, $editors) {
+        DB::transaction(function () use ($threads, $slugger, $tags, $team, $asker, $editors, $published) {
             $daysAgo = count($threads) + 2;
 
             foreach ($threads as $index => $thread) {
+                if (! in_array($slugger->base($thread['title']), $published, true)) {
+                    continue;
+                }
+
+                if (Question::query()->where('title', $thread['title'])->exists()) {
+                    continue;
+                }
+
                 $isEnglish = $thread['lang'] === 'en';
                 $author = $isEnglish ? $editors : $asker;
                 $answerer = $isEnglish ? $editors : $team;
