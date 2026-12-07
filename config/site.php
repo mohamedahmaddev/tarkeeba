@@ -94,5 +94,9 @@ return [
         'altatyq-kma-yarifoh-al-san3',
         'nsba-30-wla-aqal-nsba-momkna',
         'ipm-wla-mpg-frk',
+        'mn-shhr-l-shhryn-afdl-ntiga',
+        'khrafa-altatyq-balshhwr',
+        'takhzyn-alatr-fy-alderg-wla-altlaga',
+        'nsba-ghlt-1-btfshl-altgrba',
     ],
 ];
