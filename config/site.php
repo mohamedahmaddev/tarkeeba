@@ -22,6 +22,15 @@ return [
     | report a maker published; nothing here is written to fill space.
     */
     'published_threads' => [
+        'bygasws-25-banda-max-w-alkhwl-tgha-bad-rub-alzzaza',
+        'kalimat-20-biokim-mfysh-khwl-bs-alatr-khfyf',
+        'hdashr-byt-zywt-w-tman-azayz-ll-byt-w-mfysh-nsba-btzbt',
+        'alalamia-shhryn-w-lsa-ryha-alkhwl',
+        'ryha-alkhwl-mltzma-llkhwl-w-bttqll-msh-bttshal',
+        'althbat-msh-alfwhan-alfrq-ally-byhl-ns-alasyla',
+        'nfs-alsfha-btngah-w-btfshl-w-mfysh-nsba-shrrya',
+        '80-ml-tramil-w-biancolatte-nsba-llfwhan-w-althbat',
+        'khwl-nfadh-awal-istkhdam-w-alnsb-tbyya',
         'alkhwl-96-wla-99',
         'lyh-alatr-bytla-makr-aw-bybqa-tbqtyn-bad-ywmyn',
         'nsba-alzyt-almnasba-lezaza-20-ml',
