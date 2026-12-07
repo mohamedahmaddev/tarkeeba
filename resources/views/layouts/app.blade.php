@@ -4,9 +4,17 @@
     $tagline = $locale === 'en' ? config('site.tagline_en') : config('site.tagline_ar');
     $description = $locale === 'en' ? config('site.description_en') : config('site.description_ar');
     $dir = $locale === 'en' ? 'ltr' : 'rtl';
+
+    // Theme: an explicit ?theme= wins for that page load, otherwise the
+    // stored choice, otherwise dark. The inline script below re-applies the
+    // stored choice before paint so there is no flash of the wrong theme.
+    $requestedTheme = request()->string('theme')->toString();
+    $theme = in_array($requestedTheme, ['light', 'dark'], true)
+        ? $requestedTheme
+        : (in_array(request()->cookie('theme'), ['light', 'dark'], true) ? request()->cookie('theme') : 'dark');
 @endphp
 <!DOCTYPE html>
-<html lang="{{ $locale }}" dir="{{ $dir }}">
+<html lang="{{ $locale }}" dir="{{ $dir }}" data-theme="{{ $theme }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,6 +27,16 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/assets/app.css">
+    <script>
+        (function () {
+            try {
+                var stored = localStorage.getItem('tarkeeba-theme');
+                if (stored === 'light' || stored === 'dark') {
+                    document.documentElement.setAttribute('data-theme', stored);
+                }
+            } catch (error) {}
+        })();
+    </script>
     @stack('head')
 </head>
 <body>
@@ -43,6 +61,11 @@
             <a href="{{ route('houses.index') }}" class="{{ request()->routeIs('houses.*') ? 'active' : '' }}">{{ __('site.nav.houses') }}</a>
             <a href="{{ route('tags.index') }}" class="{{ request()->routeIs('tags.*') ? 'active' : '' }}">{{ __('qa.nav.tags') }}</a>
             <a href="{{ route('people.index') }}" class="{{ request()->routeIs('people.*') ? 'active' : '' }}">{{ __('site.nav.people') }}</a>
+            <button type="button" class="theme-toggle" data-theme-toggle
+                    aria-label="{{ __('site.theme.toggle') }}" title="{{ __('site.theme.toggle') }}">
+                <span class="theme-icon-dark"><x-icon name="moon" :size="16" /></span>
+                <span class="theme-icon-light"><x-icon name="sun" :size="16" /></span>
+            </button>
             <a href="{{ route('locale.update', $locale === 'en' ? 'ar' : 'en') }}" class="chip">{{ __('site.nav.language') }}</a>
         </nav>
 

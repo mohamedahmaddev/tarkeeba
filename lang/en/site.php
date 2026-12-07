@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'theme' => [
+        'toggle' => 'Toggle light and dark mode',
+    ],
     'dir' => 'ltr',
     'nav' => [
         'home' => 'Home',

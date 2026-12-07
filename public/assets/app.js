@@ -100,3 +100,17 @@
             });
     });
 })();
+
+// Theme toggle: the choice is remembered in localStorage and in a cookie, so
+// the server renders the right theme on the next visit and nothing flashes.
+(function () {
+    document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var root = document.documentElement;
+            var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('tarkeeba-theme', next); } catch (error) {}
+            document.cookie = 'theme=' + next + ';path=/;max-age=31536000;samesite=lax';
+        });
+    });
+})();
