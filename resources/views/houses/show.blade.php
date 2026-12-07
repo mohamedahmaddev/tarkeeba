@@ -1,0 +1,54 @@
+@extends('layouts.app')
+
+@section('title', $house->displayName())
+
+@section('content')
+<nav class="small muted"><a href="{{ route('houses.index') }}">{{ __('site.house.plural') }}</a></nav>
+
+<div class="card mt-2">
+    <div class="row-between">
+        <div>
+            <h1 style="margin-block-end:.3rem">{{ $house->displayName() }}</h1>
+            <div class="row">
+                @if ($house->is_verified)<span class="chip chip-ok">{{ __('site.house.verified') }}</span>@endif
+                @if ($house->country)<span class="chip">{{ $house->country }}</span>@endif
+                @if ($house->website)
+                    <a class="chip" href="{{ $house->website }}" target="_blank" rel="nofollow noopener">{{ __('site.house.website') }} ↗</a>
+                @endif
+            </div>
+        </div>
+    </div>
+    @if ($house->description)
+        <p class="prose mt-2" dir="auto">{{ $house->description }}</p>
+    @endif
+</div>
+
+<section class="mt-4">
+    <div class="section-head"><h2>{{ __('site.house.offers') }}</h2></div>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>{{ __('site.oil.one') }}</th>
+                    <th>{{ __('site.oil.label') }}</th>
+                    <th>{{ __('site.oil.price') }}</th>
+                    <th>{{ __('site.review.rating') }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($offers as $offer)
+                    <tr>
+                        <td><a href="{{ $offer->oil->url() }}">{{ $offer->oil->displayName() }}</a></td>
+                        <td>{{ $offer->label ?: '—' }}</td>
+                        <td>{{ $offer->price !== null ? number_format($offer->price, 2).' '.$offer->currency : '—' }}</td>
+                        <td><x-stars :value="$offer->rating_avg" :count="$offer->rating_count" /></td>
+                    </tr>
+                @empty
+                    <tr><td colspan="4" class="small muted">{{ __('site.oil.no_offers') }}</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+    <x-pagination :paginator="$offers" />
+</section>
+@endsection

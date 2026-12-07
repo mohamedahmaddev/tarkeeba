@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Repositories\Eloquent;
+
+use App\Models\Formula;
+use App\Models\Oil;
+use App\Models\Section;
+use App\Models\User;
+use App\Repositories\Contracts\FormulaRepositoryInterface;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
+
+class EloquentFormulaRepository implements FormulaRepositoryInterface
+{
+    public function paginate(array $filters, int $perPage = 12): LengthAwarePaginator
+    {
+        return $this->query($filters)->paginate($perPage)->withQueryString();
+    }
+
+    public function featured(int $limit = 3): Collection
+    {
+        return Formula::query()->published()
+            ->where('is_featured', true)
+            ->with(['author', 'section', 'oil'])
+            ->latest('published_at')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function latest(int $limit = 6): Collection
+    {
+        return Formula::query()->published()
+            ->with(['author', 'section', 'oil'])
+            ->latest('published_at')
+            ->latest('id')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function forSection(Section $section, array $filters, int $perPage = 12): LengthAwarePaginator
+    {
+        $filters['section_ids'] = $section->descendantIds();
+
+        return $this->paginate($filters, $perPage);
+    }
+
+    public function forAuthor(User $author, int $perPage = 12): LengthAwarePaginator
+    {
+        return $this->query(['author_id' => $author->id, 'viewer' => request()->user()])
+            ->paginate($perPage)
+            ->withQueryString();
+    }
+
+    public function forOil(Oil $oil, int $limit = 6): Collection
+    {
+        return Formula::query()->published()
+            ->where('oil_id', $oil->id)
+            ->with(['author', 'section'])
+            ->latest('published_at')
+            ->limit($limit)
+            ->get();
+    }
+
+    public function findBySlug(string $slug): ?Formula
+    {
+        return Formula::query()
+            ->where('slug', $slug)
+            ->with(['author', 'section', 'oil', 'ingredients.oil'])
+            ->first();
+    }
+
+    public function create(array $attributes): Formula
+    {
+        return Formula::query()->create($attributes);
+    }
+
+    public function update(Formula $formula, array $attributes): Formula
+    {
+        $formula->fill($attributes)->save();
+
+        return $formula->refresh();
+    }
+
+    public function delete(Formula $formula): void
+    {
+        $formula->delete();
+    }
+
+    private function query(array $filters): Builder
+    {
+        $viewer = $filters['viewer'] ?? request()->user();
+        $query = Formula::query()->visibleTo($viewer)->with(['author', 'section', 'oil']);
+
+        if (! empty($filters['section_ids'])) {
+            $query->whereIn('section_id', (array) $filters['section_ids']);
+        }
+
+        if (! empty($filters['oil_id'])) {
+            $query->where('oil_id', (int) $filters['oil_id']);
+        }
+
+        if (! empty($filters['author_id'])) {
+            $query->where('author_id', (int) $filters['author_id']);
+        }
+
+        if (! empty($filters['alcohol_type'])) {
+            $query->where('alcohol_type', $filters['alcohol_type']);
+        }
+
+        if (! empty($filters['status']) && $viewer?->isAdmin()) {
+            $query->where('status', $filters['status']);
+        }
+
+        if (! empty($filters['q'])) {
+            $like = '%'.mb_strtolower(trim((string) $filters['q'])).'%';
+            $query->where(function (Builder $inner) use ($like) {
+                $inner->whereRaw('lower(title) like ?', [$like])
+                    ->orWhereRaw('lower(coalesce(notes, \'\')) like ?', [$like])
+                    ->orWhereRaw('lower(coalesce(additives, \'\')) like ?', [$like]);
+            });
+        }
+
+        return match ($filters['sort'] ?? 'newest') {
+            'rating' => $query->orderByDesc('rating_avg')->orderByDesc('rating_count'),
+            'popular' => $query->orderByDesc('views')->orderByDesc('rating_count'),
+            default => $query->orderByDesc('published_at')->orderByDesc('id'),
+        };
+    }
+}

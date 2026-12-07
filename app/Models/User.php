@@ -1,0 +1,93 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+
+#[Fillable(['name', 'username', 'email', 'password', 'locale', 'bio', 'avatar_color'])]
+#[Hidden(['password', 'remember_token'])]
+class User extends Authenticatable
+{
+    /** @use HasFactory<UserFactory> */
+    use HasFactory, Notifiable;
+
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'banned_at' => 'datetime',
+            'is_admin' => 'boolean',
+            'reputation' => 'integer',
+            'rating_avg' => 'float',
+        ];
+    }
+
+    public function formulas(): HasMany
+    {
+        return $this->hasMany(Formula::class, 'author_id');
+    }
+
+    public function oils(): HasMany
+    {
+        return $this->hasMany(Oil::class, 'created_by');
+    }
+
+    public function offers(): HasMany
+    {
+        return $this->hasMany(OilOffer::class, 'created_by');
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return (bool) $this->is_admin;
+    }
+
+    public function isBanned(): bool
+    {
+        return $this->banned_at !== null;
+    }
+
+    public function initials(): string
+    {
+        $parts = preg_split('/\s+/u', trim((string) $this->name)) ?: [];
+        $first = mb_substr($parts[0] ?? '?', 0, 1);
+        $second = isset($parts[1]) ? mb_substr($parts[1], 0, 1) : '';
+
+        return $first.$second;
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'username';
+    }
+
+    public function url(): string
+    {
+        return route('people.show', $this->username);
+    }
+
+    public function tier(): string
+    {
+        $rep = $this->reputation;
+
+        return match (true) {
+            $rep >= 600 => 'master',
+            $rep >= 300 => 'expert',
+            $rep >= 120 => 'contributor',
+            $rep >= 40 => 'member',
+            default => 'newcomer',
+        };
+    }
+}

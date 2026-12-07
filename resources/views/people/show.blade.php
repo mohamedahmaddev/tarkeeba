@@ -1,0 +1,66 @@
+@extends('layouts.app')
+
+@section('title', $person->name)
+
+@section('content')
+<div class="card">
+    <div class="row" style="gap:1rem">
+        <x-avatar :user="$person" large />
+        <div>
+            <h1 style="margin:0">{{ $person->name }}</h1>
+            <div class="small muted">{{ '@'.$person->username }}</div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <span class="chip chip-gold">{{ __('site.person.reputation') }} {{ $person->reputation }}</span>
+        <span class="chip">{{ __('site.person.tiers.'.$person->tier()) }}</span>
+        <span class="chip">{{ $person->formulas_count }} {{ __('site.person.formulas_count') }}</span>
+        <span class="chip">{{ $person->reviews_count }} {{ __('site.review.plural') }}</span>
+        @if ($person->rating_count > 0)
+            <x-stars :value="$person->rating_avg" :count="$person->rating_count" />
+        @endif
+    </div>
+
+    @if ($person->bio)
+        <p class="prose mt-2" dir="auto">{{ $person->bio }}</p>
+    @endif
+
+    <div class="mt-2"><x-share :title="$person->name" /></div>
+
+    <div class="tiny muted mt-2">{{ __('site.person.joined') }} {{ $person->created_at?->isoFormat('LL') }}</div>
+</div>
+
+<section class="mt-4">
+    <div class="section-head"><h2>{{ __('site.formula.plural') }}</h2></div>
+    <div class="grid grid-3">
+        @forelse ($formulas as $formula)
+            <x-formula-card :formula="$formula" />
+        @empty
+            <p class="muted">{{ __('site.formula.empty') }}</p>
+        @endforelse
+    </div>
+    <x-pagination :paginator="$formulas" />
+</section>
+
+<section class="mt-4">
+    <div class="section-head"><h2>{{ __('site.person.reviews_on_work') }}</h2></div>
+    <div class="card">
+        @forelse ($received as $review)
+            <div class="review">
+                <div class="review-head">
+                    <x-avatar :user="$review->user" />
+                    <span class="small">{{ $review->user->name }}</span>
+                    <x-stars :value="$review->rating" />
+                    <span class="tiny muted">→ <a href="{{ $review->targetUrl() }}">{{ $review->targetLabel() }}</a></span>
+                </div>
+                @if ($review->body)
+                    <div class="review-body prose" dir="auto">{{ \Illuminate\Support\Str::limit($review->body, 200) }}</div>
+                @endif
+            </div>
+        @empty
+            <p class="small muted" style="margin:0">{{ __('site.review.empty') }}</p>
+        @endforelse
+    </div>
+</section>
+@endsection

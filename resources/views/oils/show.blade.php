@@ -1,0 +1,143 @@
+@extends('layouts.app')
+
+@section('title', $oil->displayName())
+@section('description', \Illuminate\Support\Str::limit($oil->description, 150))
+
+@section('content')
+<nav class="small muted"><a href="{{ route('oils.index') }}">{{ __('site.oil.plural') }}</a></nav>
+
+<div class="card mt-2">
+    <div class="row-between">
+        <div>
+            <h1 style="margin-block-end:.3rem">{{ $oil->displayName() }}</h1>
+            <div class="row">
+                @if ($oil->section)
+                    <a class="chip chip-gold" href="{{ $oil->section->url() }}">{{ $oil->section->name() }}</a>
+                @endif
+                @if ($oil->family)<span class="chip">{{ $oil->family }}</span>@endif
+                @if ($oil->origin)<span class="chip">{{ $oil->origin }}</span>@endif
+                <x-stars :value="$oil->rating_avg" :count="$oil->rating_count" />
+            </div>
+        </div>
+        <div class="stack-sm">
+            <x-share :title="$oil->displayName()" />
+            @auth
+                <a class="btn btn-ghost btn-sm" href="{{ route('formulas.create', ['oil_id' => $oil->id]) }}">{{ __('site.nav.new_formula') }}</a>
+            @endauth
+        </div>
+    </div>
+    @if ($oil->description)
+        <p class="prose mt-2" dir="auto">{{ $oil->description }}</p>
+    @endif
+</div>
+
+<section class="mt-4">
+    <div class="section-head">
+        <h2>{{ __('site.oil.offers') }}</h2>
+        <span class="small muted">{{ __('site.oil.compare_hint') }}</span>
+    </div>
+
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>{{ __('site.oil.house') }}</th>
+                    <th>{{ __('site.oil.label') }}</th>
+                    <th>{{ __('site.oil.size_ml') }}</th>
+                    <th>{{ __('site.oil.price') }}</th>
+                    <th>{{ __('site.review.rating') }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($oil->offers as $offer)
+                    <tr>
+                        <td>
+                            <a href="{{ $offer->house->url() }}">{{ $offer->house->displayName() }}</a>
+                            @if ($offer->house->is_verified)<span class="chip chip-ok tiny">{{ __('site.house.verified') }}</span>@endif
+                        </td>
+                        <td>
+                            {{ $offer->label ?: '—' }}
+                            @if ($offer->concentration)<span class="chip tiny">{{ $offer->concentration }}</span>@endif
+                        </td>
+                        <td>{{ $offer->size_ml ?? '—' }}</td>
+                        <td>{{ $offer->price !== null ? number_format($offer->price, 2).' '.$offer->currency : '—' }}</td>
+                        <td><x-stars :value="$offer->rating_avg" :count="$offer->rating_count" /></td>
+                        <td>
+                            @if ($offer->url)
+                                <a class="btn btn-plain btn-sm" href="{{ $offer->url }}" target="_blank" rel="nofollow noopener">↗</a>
+                            @endif
+                        </td>
+                    </tr>
+                @empty
+                    <tr><td colspan="6" class="small muted">{{ __('site.oil.no_offers') }}</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+
+    @auth
+        <details class="card mt-2">
+            <summary style="cursor:pointer">{{ __('site.oil.add_offer') }}</summary>
+            <form method="post" action="{{ route('oils.offers.store', $oil->slug) }}" class="mt-2">
+                @csrf
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="house_id">{{ __('site.oil.house') }}</label>
+                        <select id="house_id" name="house_id" required>
+                            @foreach ($houses as $house)
+                                <option value="{{ $house->id }}">{{ $house->displayName() }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="label">{{ __('site.oil.label') }}</label>
+                        <input id="label" type="text" name="label" maxlength="90" dir="auto">
+                    </div>
+                    <div class="field">
+                        <label for="concentration">{{ __('site.oil.concentration') }}</label>
+                        <input id="concentration" type="text" name="concentration" maxlength="64" dir="auto">
+                    </div>
+                    <div class="field">
+                        <label for="size_ml">{{ __('site.oil.size_ml') }}</label>
+                        <input id="size_ml" type="number" name="size_ml" min="1" max="5000">
+                    </div>
+                    <div class="field">
+                        <label for="price">{{ __('site.oil.price') }}</label>
+                        <input id="price" type="number" step="0.01" name="price" min="0">
+                    </div>
+                    <div class="field">
+                        <label for="currency">{{ __('site.oil.currency') }}</label>
+                        <input id="currency" type="text" name="currency" maxlength="8" placeholder="EGP">
+                    </div>
+                    <div class="field field-full">
+                        <label for="url">{{ __('site.oil.url') }}</label>
+                        <input id="url" type="url" name="url" maxlength="255">
+                    </div>
+                    <div class="field field-full">
+                        <label for="offer_notes">{{ __('site.oil.offer_notes') }}</label>
+                        <textarea id="offer_notes" name="notes" maxlength="1000" dir="auto"></textarea>
+                    </div>
+                    <input type="text" name="nickname" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input type="hidden" name="form_time" value="{{ time() }}">
+                </div>
+                <button class="btn btn-gold mt-2" type="submit">{{ __('site.actions.save') }}</button>
+            </form>
+        </details>
+    @endauth
+</section>
+
+<x-review-list :reviews="$reviews" :empty="__('site.review.empty')" />
+<x-review-form target-type="oil" :target-id="$oil->id" :review="$myReview" />
+
+@if ($formulas->isNotEmpty())
+    <section class="mt-4">
+        <div class="section-head"><h2>{{ __('site.oil.used_in') }}</h2></div>
+        <div class="grid grid-3">
+            @foreach ($formulas as $formula)
+                <x-formula-card :formula="$formula" />
+            @endforeach
+        </div>
+    </section>
+@endif
+@endsection

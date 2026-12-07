@@ -1,0 +1,50 @@
+@extends('layouts.app')
+
+@section('title', __('site.oil.plural'))
+
+@section('content')
+<div class="row-between">
+    <div>
+        <h1 style="margin-block-end:.2rem">{{ __('site.oil.plural') }}</h1>
+        <p class="muted" style="margin:0">{{ __('site.oil.compare_hint') }}</p>
+    </div>
+    @auth
+        <a class="btn btn-gold" href="{{ route('oils.create') }}">{{ __('site.actions.add_oil') }}</a>
+    @endauth
+</div>
+
+<form class="filter-bar mt-3" method="get" action="{{ route('oils.index') }}">
+    <div class="field">
+        <label for="q">{{ __('site.filters.q') }}</label>
+        <input id="q" type="search" name="q" value="{{ $filters['q'] ?? '' }}">
+    </div>
+    <div class="field">
+        <label for="family">{{ __('site.oil.family') }}</label>
+        <select id="family" name="family">
+            <option value="">{{ __('site.filters.all') }}</option>
+            @foreach ($families as $family)
+                <option value="{{ $family }}" @selected(($filters['family'] ?? '') === $family)>{{ $family }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div class="field">
+        <label for="sort">{{ __('site.filters.sort') }}</label>
+        <select id="sort" name="sort">
+            @foreach (['popular', 'rating', 'newest', 'name'] as $key)
+                <option value="{{ $key }}" @selected(($filters['sort'] ?? '') === $key)>{{ __('site.filters.'.$key) }}</option>
+            @endforeach
+        </select>
+    </div>
+    <button class="btn btn-ghost" type="submit">{{ __('site.actions.filter') }}</button>
+</form>
+
+<div class="grid grid-3">
+    @forelse ($oils as $oil)
+        <x-oil-card :oil="$oil" />
+    @empty
+        <p class="muted">{{ __('site.oil.empty') }}</p>
+    @endforelse
+</div>
+
+<x-pagination :paginator="$oils" />
+@endsection

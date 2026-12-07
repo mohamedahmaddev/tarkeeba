@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Support;
+
+use App\Models\Formula;
+use App\Models\Oil;
+use App\Models\OilOffer;
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * Turns the {type} segment of a review or report URL into a real model.
+ */
+class ReviewTarget
+{
+    public static function resolve(string $type, string|int $id): Model
+    {
+        return match ($type) {
+            'formula' => Formula::query()->findOrFail($id),
+            'oil' => Oil::query()->findOrFail($id),
+            'offer' => OilOffer::query()->findOrFail($id),
+            default => abort(404),
+        };
+    }
+}

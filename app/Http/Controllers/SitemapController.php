@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Formula;
+use App\Models\House;
+use App\Models\Oil;
+use App\Models\Section;
+use App\Models\User;
+use Illuminate\Http\Response;
+
+class SitemapController extends Controller
+{
+    public function index(): Response
+    {
+        $urls = [];
+
+        $static = [
+            route('home'),
+            route('formulas.index'),
+            route('oils.index'),
+            route('sections.index'),
+            route('houses.index'),
+            route('people.index'),
+            route('pages.rules'),
+        ];
+
+        foreach ($static as $url) {
+            $urls[] = ['loc' => $url, 'lastmod' => now()->toDateString(), 'priority' => '0.8'];
+        }
+
+        foreach (Section::query()->active()->get() as $section) {
+            $urls[] = ['loc' => $section->url(), 'lastmod' => $section->updated_at?->toDateString(), 'priority' => '0.7'];
+        }
+
+        foreach (Oil::query()->published()->get() as $oil) {
+            $urls[] = ['loc' => $oil->url(), 'lastmod' => $oil->updated_at?->toDateString(), 'priority' => '0.9'];
+        }
+
+        foreach (Formula::query()->published()->get() as $formula) {
+            $urls[] = ['loc' => $formula->url(), 'lastmod' => $formula->updated_at?->toDateString(), 'priority' => '0.9'];
+        }
+
+        foreach (House::query()->get() as $house) {
+            $urls[] = ['loc' => $house->url(), 'lastmod' => $house->updated_at?->toDateString(), 'priority' => '0.6'];
+        }
+
+        foreach (User::query()->whereNull('banned_at')->where('formulas_count', '>', 0)->get() as $user) {
+            $urls[] = ['loc' => $user->url(), 'lastmod' => $user->updated_at?->toDateString(), 'priority' => '0.5'];
+        }
+
+        return response(view('sitemap', ['urls' => $urls])->render(), 200, [
+            'Content-Type' => 'application/xml; charset=UTF-8',
+        ]);
+    }
+
+    public function robots(): Response
+    {
+        $lines = [
+            'User-agent: *',
+            'Allow: /',
+            'Disallow: /admin',
+            'Disallow: /login',
+            'Disallow: /register',
+            'Disallow: /search',
+            'Disallow: /lang/',
+            '',
+            'Sitemap: '.url('/sitemap.xml'),
+            '',
+        ];
+
+        return response(implode("\n", $lines), 200, [
+            'Content-Type' => 'text/plain; charset=UTF-8',
+        ]);
+    }
+}

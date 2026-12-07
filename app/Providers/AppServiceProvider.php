@@ -1,0 +1,61 @@
+<?php
+
+namespace App\Providers;
+
+use App\Models\Formula;
+use App\Models\Oil;
+use App\Models\OilOffer;
+use App\Models\Review;
+use App\Repositories\Contracts\FormulaRepositoryInterface;
+use App\Repositories\Contracts\OilRepositoryInterface;
+use App\Repositories\Contracts\ReviewRepositoryInterface;
+use App\Repositories\Contracts\SectionRepositoryInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Repositories\Eloquent\EloquentFormulaRepository;
+use App\Repositories\Eloquent\EloquentOilRepository;
+use App\Repositories\Eloquent\EloquentReviewRepository;
+use App\Repositories\Eloquent\EloquentSectionRepository;
+use App\Repositories\Eloquent\EloquentUserRepository;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\ServiceProvider;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->app->bind(FormulaRepositoryInterface::class, EloquentFormulaRepository::class);
+        $this->app->bind(OilRepositoryInterface::class, EloquentOilRepository::class);
+        $this->app->bind(ReviewRepositoryInterface::class, EloquentReviewRepository::class);
+        $this->app->bind(UserRepositoryInterface::class, EloquentUserRepository::class);
+        $this->app->bind(SectionRepositoryInterface::class, EloquentSectionRepository::class);
+    }
+
+    public function boot(): void
+    {
+        Relation::enforceMorphMap([
+            'formula' => Formula::class,
+            'oil' => Oil::class,
+            'offer' => OilOffer::class,
+            'review' => Review::class,
+        ]);
+
+        RateLimiter::for('posting', function (Request $request) {
+            return Limit::perHour(8)->by($request->user()?->id ?: $request->ip());
+        });
+
+        RateLimiter::for('reviews', function (Request $request) {
+            return Limit::perHour(20)->by($request->user()?->id ?: $request->ip());
+        });
+
+        RateLimiter::for('auth-attempts', function (Request $request) {
+            return Limit::perMinute(6)->by($request->ip());
+        });
+
+        RateLimiter::for('search', function (Request $request) {
+            return Limit::perMinute(40)->by($request->user()?->id ?: $request->ip());
+        });
+    }
+}
