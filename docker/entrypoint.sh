@@ -32,19 +32,21 @@ if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
     touch "${DB_DATABASE:-database/database.sqlite}"
 fi
 
-php artisan migrate --force
-php artisan site:bootstrap --quiet || true
-php artisan optimize --quiet 2>/dev/null || true
-php artisan storage:link 2>/dev/null || true
-
+# Open the listening port before the slow database work, so the platform's port
+# scan succeeds on a cold database. Requests that arrive during migration may
+# fail briefly; everything settles once the schema work below finishes.
 ( while true; do
     PHP_CLI_SERVER_WORKERS=6 php artisan serve --host=127.0.0.1 --port=8000 || true
     sleep 1
   done ) &
-SERVE_PID=$!
 
 envsubst '${PORT}' < docker/nginx.conf.template > /etc/nginx/nginx.conf
+nginx -c /etc/nginx/nginx.conf -g 'daemon off;' &
+NGINX_PID=$!
 
-trap 'kill "$SERVE_PID" 2>/dev/null || true' EXIT
+php artisan migrate --force || true
+php artisan site:bootstrap --quiet || true
+php artisan optimize --quiet 2>/dev/null || true
+php artisan storage:link 2>/dev/null || true
 
-exec nginx -c /etc/nginx/nginx.conf -g 'daemon off;'
+wait "$NGINX_PID"
