@@ -8,10 +8,11 @@ cd /var/www/html
 set_env() {
     key="$1"; value="$2"
     [ -n "$value" ] || return 0
+    quoted="\"$(printf '%s' "$value" | sed 's/"/\\"/g')\""
     if grep -q "^${key}=" .env; then
-        awk -v k="$key" -v v="$value" 'BEGIN{FS=OFS="="} $1==k{print k"="v; next} {print}' .env > .env.tmp && mv .env.tmp .env
+        awk -v k="$key" -v v="$quoted" 'BEGIN{FS=OFS="="} $1==k{print k"="v; next} {print}' .env > .env.tmp && mv .env.tmp .env
     else
-        printf '%s=%s\n' "$key" "$value" >> .env
+        printf '%s=%s\n' "$key" "$quoted" >> .env
     fi
 }
 
