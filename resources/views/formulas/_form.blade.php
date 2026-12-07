@@ -76,4 +76,7 @@
     </div>
 @endunless
 
-<button class="btn btn-gold mt-3" type="submit">{{ __('site.common.save') }}</button>
+<div class="form-actions">
+    <a class="btn btn-plain" href="{{ url()->previous() }}">{{ __('site.actions.cancel') }}</a>
+    <button class="btn btn-gold" type="submit">{{ __('site.common.save') }}</button>
+</div>

@@ -518,3 +518,155 @@ html[data-theme="light"] .qa-row, html[data-theme="light"] .card { backdrop-filt
 .theme-toggle:hover { border-color: var(--line); color: var(--gold); }
 html[data-theme="dark"] .theme-icon-light { display: none; }
 html[data-theme="light"] .theme-icon-dark { display: none; }
+
+/* ============================================================
+   Layout rhythm: one page shape across the site
+   ============================================================ */
+:root {
+    --field-bg: rgba(255, 255, 255, .05);
+    --field-line: rgba(255, 255, 255, .09);
+}
+html[data-theme="light"] {
+    --field-bg: rgba(255, 255, 255, .88);
+    --field-line: rgba(20, 32, 28, .16);
+}
+
+input[type="text"], input[type="email"], input[type="password"], input[type="number"],
+input[type="url"], input[type="search"], select, textarea {
+    background: var(--field-bg);
+    border-color: var(--field-line);
+    color: var(--text);
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(180, 112, 58, .16);
+}
+
+.section-head { align-items: center; margin-block-end: 1.1rem; }
+.section-head h2 {
+    position: relative;
+    padding-inline-start: .8rem;
+    font-size: clamp(1.2rem, 2.1vw, 1.6rem);
+}
+.section-head h2::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block: .3em;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--gold), transparent);
+}
+.section-head a.small { display: inline-flex; align-items: center; gap: .2rem; }
+
+/* Hero: text panel beside a short how-it-works rail */
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+    gap: 1.5rem;
+    align-items: stretch;
+    padding-block: clamp(1.2rem, 3vw, 2.2rem) clamp(1rem, 2vw, 1.6rem);
+}
+.hero-panel {
+    background: var(--panel);
+    border: 1px solid var(--line-soft);
+    border-radius: 28px;
+    padding: clamp(1.5rem, 3vw, 2.6rem);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+}
+.hero-eyebrow {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .28rem .75rem; border-radius: 999px;
+    background: rgba(180, 112, 58, .12);
+    border: 1px solid var(--line);
+    color: var(--gold-soft);
+    font-size: .78rem;
+    margin-block-end: 1rem;
+}
+.hero-title {
+    background: linear-gradient(115deg, var(--text) 8%, var(--gold) 52%, var(--rose) 96%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero-aside { display: grid; gap: .75rem; align-content: center; }
+.step-card {
+    display: grid; grid-template-columns: auto 1fr; gap: .1rem .75rem;
+    padding: .9rem 1.1rem;
+    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid var(--line-soft);
+    backdrop-filter: blur(10px);
+}
+.step-num {
+    grid-row: span 2;
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 999px;
+    background: rgba(180, 112, 58, .16);
+    color: var(--gold-soft);
+    font-size: .82rem; font-weight: 700;
+}
+.step-card h3 { margin: 0; font-family: var(--font-body); font-size: .95rem; }
+.step-card p { margin: 0; font-size: .82rem; color: var(--muted); }
+
+/* Filter strips read as one bar, not scattered fields */
+.filter-bar {
+    background: var(--panel);
+    border: 1px solid var(--line-soft);
+    border-radius: 20px;
+    padding: .9rem 1rem;
+    backdrop-filter: blur(10px);
+    align-items: end;
+}
+.filter-bar .field label { font-size: .74rem; letter-spacing: .01em; }
+
+/* Publish and edit forms: sections of fields, sticky commit bar */
+.form-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.form-actions {
+    position: sticky;
+    bottom: 1rem;
+    display: flex;
+    gap: .6rem;
+    justify-content: flex-end;
+    align-items: center;
+    margin-block-start: 1.25rem;
+    padding: .7rem .9rem;
+    border-radius: 999px;
+    background: var(--panel-strong);
+    border: 1px solid var(--line-soft);
+    backdrop-filter: blur(14px);
+    box-shadow: var(--shadow);
+}
+.card > h2, .card > h3 { font-family: var(--font-body); font-size: 1.05rem; font-weight: 600; }
+
+/* Admin: tables and lists share the card rhythm */
+.card table, .admin-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.card th, .admin-table th {
+    text-align: start; font-weight: 600; color: var(--muted);
+    padding: .55rem .5rem; border-block-end: 1px solid var(--line-soft);
+}
+.card td, .admin-table td { padding: .55rem .5rem; border-block-end: 1px solid var(--line-soft); }
+.card tr:last-child td { border-block-end: 0; }
+
+.review-body { color: var(--text); }
+
+@media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-aside { grid-template-columns: 1fr; }
+}
+
+/* Light mode keeps the hero headline dark enough to read on ivory. */
+html[data-theme="light"] .hero-title {
+    background: linear-gradient(115deg, #14201C 18%, #8A5222 62%, #B4703A 100%);
+    -webkit-background-clip: text; background-clip: text;
+}
+
+/* The sticky commit bar must read as a floating bar, not a glitch over a table. */
+:root { --bar-bg: rgba(20, 13, 29, .94); }
+html[data-theme="light"] { --bar-bg: rgba(255, 255, 255, .97); }
+.form-actions {
+    background: var(--bar-bg);
+    backdrop-filter: blur(18px);
+    inset-block-end: .5rem;
+    z-index: 20;
+}

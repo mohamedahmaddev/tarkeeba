@@ -7,6 +7,7 @@ use App\Repositories\Contracts\OilRepositoryInterface;
 use App\Repositories\Contracts\ReviewRepositoryInterface;
 use App\Repositories\Contracts\SectionRepositoryInterface;
 use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Models\Question;
 use App\Services\StatsService;
 use Illuminate\View\View;
 
@@ -37,6 +38,12 @@ class HomeController extends Controller
             'recentReviews' => $this->reviews->recent(5),
             'sections' => $this->sections->tree(),
             'stats' => $this->stats->overview(),
+            'questions' => Question::query()
+                ->published()
+                ->with(['user', 'tags'])
+                ->orderByDesc('last_activity_at')
+                ->limit(4)
+                ->get(),
         ]);
     }
 }
