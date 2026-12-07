@@ -163,46 +163,31 @@ class ImportReferenceOils extends Command
      */
     private function dropDuplicateReferenceRows(): void
     {
-        $dupes = \Illuminate\Support\Facades\DB::table('oils')
-            ->where('is_reference', true)
-            ->select('name', 'cas')
-            ->groupBy('name', 'cas')
-            ->havingRaw('count(*) > 1')
-            ->get();
+        // One statement, not a loop per material: the live catalogue can hold
+        // thousands of duplicate groups and a per-group round trip is too slow
+        // for a boot-time seeder.
+        $deleted = \Illuminate\Support\Facades\DB::delete("
+            delete from oils
+            where is_reference
+              and id in (
+                select o.id
+                from oils o
+                join (
+                    select name, cas, min(id) as keep_id
+                    from oils
+                    where is_reference
+                    group by name, cas
+                    having count(*) > 1
+                ) d on o.name = d.name and (o.cas = d.cas or (o.cas is null and d.cas is null))
+                where o.id <> d.keep_id
+                  and not exists (select 1 from oil_offers f where f.oil_id = o.id)
+                  and not exists (select 1 from batch_components b where b.oil_id = o.id)
+                  and not exists (select 1 from reviews r where r.reviewable_id = o.id and r.reviewable_type = 'oil')
+              )
+        ");
 
-        $removed = 0;
-
-        foreach ($dupes as $dupe) {
-            $ids = \Illuminate\Support\Facades\DB::table('oils')
-                ->where('name', $dupe->name)
-                ->when($dupe->cas === null,
-                    fn ($q) => $q->whereNull('cas'),
-                    fn ($q) => $q->where('cas', $dupe->cas))
-                ->orderBy('id')
-                ->pluck('id')
-                ->all();
-
-            array_shift($ids); // keep the oldest row
-
-            foreach ($ids as $id) {
-                $used = \Illuminate\Support\Facades\DB::table('oil_offers')->where('oil_id', $id)->exists()
-                    || \Illuminate\Support\Facades\DB::table('batch_components')->where('oil_id', $id)->exists()
-                    || \Illuminate\Support\Facades\DB::table('reviews')
-                        ->where('reviewable_id', $id)
-                        ->where('reviewable_type', 'oil')
-                        ->exists();
-
-                if ($used) {
-                    continue;
-                }
-
-                \Illuminate\Support\Facades\DB::table('oils')->where('id', $id)->delete();
-                $removed++;
-            }
-        }
-
-        if ($removed > 0) {
-            $this->info('Duplicate reference rows removed: '.$removed);
+        if ($deleted > 0) {
+            $this->info('Duplicate reference rows removed: '.$deleted);
         }
     }
 }
