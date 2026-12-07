@@ -1,18 +1,15 @@
 FROM php:8.4-cli
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        libpng-dev libjpeg62-turbo-dev libwebp-dev libxml2-dev libzip-dev libsqlite3-dev libpq-dev \
-        pkg-config unzip nginx gettext-base \
+        libpq-dev unzip nginx gettext-base ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-RUN docker-php-ext-configure gd --with-jpeg --with-webp \
-    && docker-php-ext-install gd
+RUN docker-php-ext-install pdo_pgsql
 
-RUN docker-php-ext-install pdo_pgsql \
-    && docker-php-ext-install pdo_sqlite \
-    && docker-php-ext-install mbstring \
-    && docker-php-ext-install zip \
-    && docker-php-ext-install opcache
+# The official image already ships mbstring and opcache; only build what is missing.
+RUN php -m | grep -qix mbstring || docker-php-ext-install mbstring
+RUN php -m | grep -qix opcache || docker-php-ext-install opcache
+RUN php -m | grep -qix zip || (apt-get update && apt-get install -y --no-install-recommends libzip-dev && docker-php-ext-install zip && rm -rf /var/lib/apt/lists/*)
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
