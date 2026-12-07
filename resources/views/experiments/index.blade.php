@@ -8,6 +8,8 @@
     <p class="small muted">{{ __('site.experiment.hint') }}</p>
 </div>
 
+<x-banner key="experiments" />
+
 <div class="grid grid-2 mt-4">
     @forelse ($experiments as $experiment)
         <a class="card card-hover" href="{{ $experiment->url() }}">

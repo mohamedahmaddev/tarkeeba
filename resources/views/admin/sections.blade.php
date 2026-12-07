@@ -74,8 +74,8 @@
             <div class="field">
                 <label>{{ __('site.admin.active') }}</label>
                 <select name="is_active">
-                    <option value="1" @selected($root->is_active)>✓</option>
-                    <option value="0" @selected(! $root->is_active)>✗</option>
+                    <option value="1" @selected($root->is_active)>{{ __('site.admin.yes') }}</option>
+                    <option value="0" @selected(! $root->is_active)>{{ __('site.admin.no') }}</option>
                 </select>
             </div>
             <div class="field-full row">
@@ -92,7 +92,7 @@
                             <span>{{ $child->icon }} {{ $child->name() }}</span>
                             <form method="post" action="{{ route('admin.sections.destroy', $child) }}" onsubmit="return confirm('{{ __('site.actions.confirm') }}')">
                                 @csrf @method('DELETE')
-                                <button class="btn btn-danger btn-sm" type="submit">✕</button>
+                                <button class="btn btn-danger btn-sm" type="submit" aria-label="{{ __('site.actions.delete') }}"><x-icon name="trash" :size="14" /></button>
                             </form>
                         </div>
                         <form method="post" action="{{ route('admin.sections.update', $child) }}" class="stack-sm mt-1">

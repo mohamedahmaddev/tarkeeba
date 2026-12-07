@@ -13,6 +13,8 @@
     @endauth
 </div>
 
+<x-banner key="oils" />
+
 <form class="filter-bar mt-3" method="get" action="{{ route('oils.index') }}">
     <div class="field">
         <label for="q">{{ __('site.filters.q') }}</label>

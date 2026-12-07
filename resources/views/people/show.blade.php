@@ -65,7 +65,7 @@
                     <x-avatar :user="$review->user" />
                     <span class="small">{{ $review->user->name }}</span>
                     <x-stars :value="$review->rating" />
-                    <span class="tiny muted">→ <a href="{{ $review->targetUrl() }}">{{ $review->targetLabel() }}</a></span>
+                    <span class="tiny muted"><span class="dir-arrow"><x-icon name="chevron" :size="11" /></span> <a href="{{ $review->targetUrl() }}">{{ $review->targetLabel() }}</a></span>
                 </div>
                 @if ($review->body)
                     <div class="review-body prose" dir="auto">{{ \Illuminate\Support\Str::limit($review->body, 200) }}</div>

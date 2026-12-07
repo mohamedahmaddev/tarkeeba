@@ -363,4 +363,18 @@ return [
         'promote' => 'Promote to a real field', 'attribute_promoted' => 'Field promoted with a name and unit.',
         'label_ar' => 'Arabic label', 'label_en' => 'English label',
     ],
+
+    'materials' => [
+        'title' => 'Raw materials',
+        'credits' => 'Image credits',
+    ],
+    'credits' => [
+        'title' => 'Image credits',
+        'intro' => 'Every photo on the site is free to use, and each one is listed here with its photographer and a link to its original. Click a licence name to read its terms.',
+        'photo' => 'Photo',
+        'author' => 'Photographer',
+        'license' => 'Licence',
+        'source' => 'Source',
+        'back' => 'Back to the home page',
+    ],
 ];

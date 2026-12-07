@@ -33,6 +33,8 @@
     </aside>
 </section>
 
+@include('partials.materials')
+
 @if (($questions ?? collect())->isNotEmpty())
     <section class="mt-3">
         <div class="section-head">
@@ -129,7 +131,7 @@
                     <x-avatar :user="$review->user" />
                     <a href="{{ $review->user->url() }}" class="small">{{ $review->user->name }}</a>
                     <x-stars :value="$review->rating" />
-                    <span class="tiny muted">→ <a href="{{ $review->targetUrl() }}">{{ $review->targetLabel() }}</a></span>
+                    <span class="tiny muted"><span class="dir-arrow"><x-icon name="chevron" :size="11" /></span> <a href="{{ $review->targetUrl() }}">{{ $review->targetLabel() }}</a></span>
                 </div>
                 @if ($review->body)
                     <div class="review-body prose" dir="auto">{{ \Illuminate\Support\Str::limit($review->body, 220) }}</div>

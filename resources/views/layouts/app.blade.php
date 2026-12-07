@@ -108,6 +108,7 @@
             <a href="{{ route('questions.index') }}">{{ __('qa.nav.questions') }}</a>
             <a href="{{ route('people.index') }}">{{ __('site.nav.people') }}</a>
             <a href="{{ route('pages.rules') }}">{{ __('site.footer.rules') }}</a>
+            <a href="{{ route('pages.credits') }}">{{ __('site.credits.title') }}</a>
         </div>
         <div class="tiny">{{ __('site.footer.rights') }}</div>
     </div>

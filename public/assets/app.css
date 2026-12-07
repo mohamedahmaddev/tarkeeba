@@ -205,8 +205,9 @@ p { margin: 0 0 1rem; }
    Stars
    ============================================================ */
 .stars { display: inline-flex; align-items: center; gap: .3rem; }
-.stars-track { position: relative; display: inline-block; letter-spacing: 2px; font-size: .95rem; color: var(--line-soft); }
-.stars-fill { position: absolute; inset-block-start: 0; inset-inline-start: 0; overflow: hidden; white-space: nowrap; color: var(--gold); }
+.stars-track { position: relative; display: inline-block; white-space: nowrap; line-height: 0; color: var(--line-soft); }
+.stars-track svg { display: inline-block; vertical-align: middle; margin-inline-end: 1px; }
+.stars-fill { position: absolute; inset-block-start: 0; inset-inline-start: 0; overflow: hidden; white-space: nowrap; color: var(--gold); line-height: 0; }
 .stars-value { font-size: .8rem; color: var(--muted); }
 
 /* ============================================================
@@ -684,3 +685,25 @@ html[data-theme="light"] { --bar-bg: rgba(255, 255, 255, .97); }
     border-radius: 18px;
     justify-content: flex-start;
 }
+
+
+/* ---- photography: raw materials strip, page banners, credits ---- */
+.materials { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .6rem; }
+.material { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-soft); background: var(--panel); }
+.material img { display: block; width: 100%; height: 190px; object-fit: cover; transition: transform .45s ease; }
+.material:hover img { transform: scale(1.05); }
+.material figcaption {
+    position: absolute; inset-block-end: 0; inset-inline: 0; padding: .45rem .65rem;
+    font-size: .78rem; color: #F6F1E7;
+    background: linear-gradient(to top, rgba(10, 16, 14, .82), rgba(10, 16, 14, 0));
+}
+.page-banner { margin: 1.1rem 0 0; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-soft); background: var(--panel); }
+.page-banner img { display: block; width: 100%; height: clamp(110px, 17vw, 185px); object-fit: cover; }
+.credits-table td { vertical-align: top; }
+.credits-table a { color: var(--gold); }
+@media (max-width: 900px) { .materials { grid-template-columns: repeat(3, minmax(0, 1fr)); } .material img { height: 150px; } }
+@media (max-width: 520px) { .materials { grid-template-columns: repeat(2, minmax(0, 1fr)); } .material img { height: 130px; } }
+
+/* directional glyphs follow the writing direction */
+.dir-arrow { display: inline-block; }
+[dir="rtl"] .dir-arrow { transform: scaleX(-1); }
