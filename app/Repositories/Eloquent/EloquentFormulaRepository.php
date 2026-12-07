@@ -66,7 +66,7 @@ class EloquentFormulaRepository implements FormulaRepositoryInterface
     {
         return Formula::query()
             ->where('slug', $slug)
-            ->with(['author', 'section', 'oil', 'ingredients.oil'])
+            ->with(['author', 'section', 'oil', 'batches.components'])
             ->first();
     }
 
@@ -117,7 +117,8 @@ class EloquentFormulaRepository implements FormulaRepositoryInterface
             $query->where(function (Builder $inner) use ($like) {
                 $inner->whereRaw('lower(title) like ?', [$like])
                     ->orWhereRaw('lower(coalesce(notes, \'\')) like ?', [$like])
-                    ->orWhereRaw('lower(coalesce(additives, \'\')) like ?', [$like]);
+                    ->orWhereRaw('lower(coalesce(summary, \'\')) like ?', [$like])
+                    ->orWhereRaw('lower(coalesce(description, \'\')) like ?', [$like]);
             });
         }
 

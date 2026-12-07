@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Data\FormulaData;
 use App\Events\FormulaPublished;
+use App\Models\Batch;
+use App\Models\Experiment;
 use App\Models\Formula;
 use App\Models\Oil;
 use App\Models\User;
@@ -17,6 +19,9 @@ class FormulaService
         private readonly FormulaRepositoryInterface $formulas,
         private readonly Slugger $slugger,
         private readonly SpamGuard $spam,
+        private readonly BatchService $batches,
+        private readonly ObservationService $observations,
+        private readonly AggregateService $aggregates,
     ) {}
 
     public function create(User $author, FormulaData $data): Formula
@@ -33,19 +38,33 @@ class FormulaService
                 'author_id' => $author->id,
                 'section_id' => $data->sectionId,
                 'oil_id' => $data->oilId,
-                'oil_percent' => $data->oilPercent,
-                'alcohol_type' => $data->alcoholType,
-                'alcohol_percent' => $data->alcoholPercent,
-                'water_percent' => $data->waterPercent,
-                'additives' => $data->additives,
-                'maceration_days' => $data->macerationDays,
-                'notes' => $data->notes,
+                'accord' => $data->accord,
+                'summary' => $data->summary,
+                'description' => $data->description,
+                'language' => $data->language,
                 'status' => $status,
                 'published_at' => $status === Formula::STATUS_PUBLISHED ? now() : null,
             ]);
 
-            $this->syncIngredients($formula, $data);
-            $this->syncOilCounter($data->oilId);
+            $batch = $this->batches->create($formula, $author, $data->batch, $data->components, $data->attributes);
+
+            if ($data->observation) {
+                $this->observations->create($batch, $author, $data->observation, $data->observationAttributes);
+            }
+
+            if ($data->experimentTitle) {
+                $experiment = Experiment::query()->create([
+                    'slug' => $this->slugger->unique($data->experimentTitle, Experiment::class),
+                    'title' => $data->experimentTitle,
+                    'user_id' => $author->id,
+                    'section_id' => $data->sectionId,
+                    'variable' => $data->experimentVariable,
+                ]);
+
+                $experiment->batches()->attach($batch->id, ['label' => $batch->label, 'position' => 0]);
+            }
+
+            $this->aggregates->refreshFormula($formula->refresh());
 
             return $formula;
         });
@@ -57,25 +76,24 @@ class FormulaService
 
     public function update(Formula $formula, FormulaData $data): Formula
     {
-        $previousOil = $formula->oil_id;
-
-        DB::transaction(function () use ($formula, $data, $previousOil) {
+        DB::transaction(function () use ($formula, $data) {
             $this->formulas->update($formula, [
                 'title' => $data->title,
                 'section_id' => $data->sectionId,
                 'oil_id' => $data->oilId,
-                'oil_percent' => $data->oilPercent,
-                'alcohol_type' => $data->alcoholType,
-                'alcohol_percent' => $data->alcoholPercent,
-                'water_percent' => $data->waterPercent,
-                'additives' => $data->additives,
-                'maceration_days' => $data->macerationDays,
-                'notes' => $data->notes,
+                'accord' => $data->accord,
+                'summary' => $data->summary,
+                'description' => $data->description,
+                'language' => $data->language,
             ]);
 
-            $this->syncIngredients($formula, $data);
-            $this->syncOilCounter($previousOil);
-            $this->syncOilCounter($data->oilId);
+            $batch = $formula->batches()->first();
+
+            if ($batch) {
+                $this->batches->update($batch, $formula->author, $data->batch, $data->components, $data->attributes, __('site.batch.edit_reason'));
+            }
+
+            $this->aggregates->refreshFormula($formula->refresh());
         });
 
         FormulaPublished::dispatch($formula->refresh());
@@ -85,53 +103,12 @@ class FormulaService
 
     public function delete(Formula $formula): void
     {
-        $oilId = $formula->oil_id;
         $this->formulas->delete($formula);
-        $this->syncOilCounter($oilId);
         FormulaPublished::dispatch($formula);
     }
 
     public function registerView(Formula $formula): void
     {
         $formula->increment('views');
-    }
-
-    private function syncIngredients(Formula $formula, FormulaData $data): void
-    {
-        $formula->ingredients()->delete();
-
-        foreach ($data->ingredients as $position => $row) {
-            $formula->ingredients()->create([
-                'oil_id' => $row['oil_id'],
-                'name' => $row['name'],
-                'percent' => $row['percent'],
-                'note' => $row['note'],
-                'position' => $position,
-            ]);
-        }
-    }
-
-    private function syncOilCounter(?int $oilId): void
-    {
-        if (! $oilId) {
-            return;
-        }
-
-        $oil = Oil::query()->find($oilId);
-
-        if ($oil) {
-            $oil->forceFill([
-                'formulas_count' => Formula::query()->published()->where('oil_id', $oil->id)->count(),
-            ])->save();
-        }
-    }
-
-    private function guardAuthor(User $author): void
-    {
-        if ($author->isBanned()) {
-            throw ValidationException::withMessages([
-                'title' => __('site.errors.banned'),
-            ]);
-        }
     }
 }

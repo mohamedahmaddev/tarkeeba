@@ -19,3 +19,45 @@
         });
     });
 })();
+
+// Repeatable component rows on the publish form.
+(function () {
+    document.addEventListener('click', function (event) {
+        const add = event.target.closest('[data-add-component]');
+        if (!add) return;
+        const table = document.querySelector('#components-table tbody');
+        if (!table) return;
+        const index = table.querySelectorAll('tr').length;
+        const first = table.querySelector('tr');
+        if (!first) return;
+        const clone = first.cloneNode(true);
+        clone.querySelectorAll('[name]').forEach(function (input) {
+            input.name = input.name.replace(/components\[\d+\]/, 'components[' + index + ']');
+            if (input.tagName !== 'SELECT') input.value = '';
+        });
+        table.appendChild(clone);
+    });
+
+    // Warn when a new oil name looks like one that already exists.
+    const input = document.querySelector('[data-lookup-oils]');
+    const box = document.getElementById('oil-lookup');
+    if (input && box) {
+        let timer = null;
+        input.addEventListener('input', function () {
+            clearTimeout(timer);
+            const value = input.value.trim();
+            if (value.length < 3) { box.textContent = ''; return; }
+            timer = setTimeout(function () {
+                fetch('/lookup/oils?q=' + encodeURIComponent(value), { headers: { 'Accept': 'application/json' } })
+                    .then(function (r) { return r.json(); })
+                    .then(function (data) {
+                        if (!data.results || !data.results.length) { box.textContent = ''; return; }
+                        box.innerHTML = data.results.map(function (row) {
+                            return '<a href="' + row.url + '">' + row.name + '</a>';
+                        }).join(' · ');
+                    })
+                    .catch(function () {});
+            }, 350);
+        });
+    }
+})();

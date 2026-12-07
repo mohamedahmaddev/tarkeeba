@@ -6,13 +6,16 @@ use App\Data\FormulaData;
 use App\Http\Requests\StoreFormulaRequest;
 use App\Models\Formula;
 use App\Models\Oil;
+use App\Models\Unit;
 use App\Repositories\Contracts\FormulaRepositoryInterface;
 use App\Repositories\Contracts\ReviewRepositoryInterface;
 use App\Repositories\Contracts\SectionRepositoryInterface;
+use App\Services\AggregateService;
+use App\Services\DuplicateGuard;
 use App\Services\FormulaService;
+use App\Support\Schema;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use App\Support\Schema;
 use Illuminate\View\View;
 
 class FormulaController extends Controller
@@ -22,6 +25,8 @@ class FormulaController extends Controller
         private readonly ReviewRepositoryInterface $reviews,
         private readonly SectionRepositoryInterface $sections,
         private readonly FormulaService $service,
+        private readonly DuplicateGuard $duplicates,
+        private readonly AggregateService $aggregates,
     ) {}
 
     public function index(Request $request): View
@@ -60,27 +65,37 @@ class FormulaController extends Controller
             $request->session()->put('formula.viewed.'.$formula->id, true);
         }
 
-        $reviews = $this->reviews->forTarget($formula, 30);
+        $formula->load([
+            'author', 'section', 'oil',
+            'batches.author', 'batches.components.unit', 'batches.components.oil', 'batches.components.offer.house',
+            'batches.observations', 'batches.attributes', 'batches.sources', 'batches.revisions',
+            'batches.experiments', 'sources', 'attributes',
+        ]);
+
+        $primary = $formula->primaryBatch();
+        $reviews = $primary ? $this->reviews->forTarget($primary, 30) : collect();
 
         return view('formulas.show', [
             'formula' => $formula,
+            'primary' => $primary,
             'seo' => [
                 'type' => 'article',
                 'title' => __('site.seo.formula_title', ['title' => $formula->title, 'author' => $formula->author?->name]),
                 'description' => __('site.seo.formula_desc', [
                     'title' => $formula->title,
                     'author' => $formula->author?->name,
-                    'oil' => $formula->oil_percent !== null ? rtrim(rtrim(number_format($formula->oil_percent, 2), '0'), '.') : '-',
-                    'alcohol' => $formula->alcohol_type ? __('site.alcohol_types.'.$formula->alcohol_type) : '-',
-                    'days' => $formula->maceration_days ?? '-',
+                    'oil' => $primary?->oilSharePercent() !== null ? rtrim(rtrim(number_format((float) $primary->oilSharePercent(), 2), '0'), '.') : '-',
+                    'alcohol' => $primary?->alcohol_type ?? '-',
+                    'days' => $primary?->rest_days ?? '-',
                 ]),
                 'jsonld' => [Schema::formula($formula, $reviews)],
             ],
             'reviews' => $reviews,
-            'myReview' => $request->user()?->id
-                ? $formula->reviews()->where('user_id', $request->user()->id)->first()
+            'myReview' => $request->user() && $primary
+                ? $primary->reviews()->where('user_id', $request->user()->id)->first()
                 : null,
             'related' => $formula->oil ? $this->formulas->forOil($formula->oil, 4) : collect(),
+            'experiment' => $formula->batches->flatMap->experiments->first(),
         ]);
     }
 
@@ -89,28 +104,42 @@ class FormulaController extends Controller
         return view('formulas.create', [
             'sections' => $this->sections->flat(),
             'oils' => Oil::query()->published()->orderBy('name')->limit(500)->get(),
+            'units' => Unit::query()->orderBy('dimension')->orderBy('to_base')->get(),
             'selectedOil' => $request->integer('oil_id') ?: null,
+            'current' => null,
         ]);
     }
 
     public function store(StoreFormulaRequest $request): RedirectResponse
     {
-        $formula = $this->service->create($request->user(), FormulaData::fromRequest($request));
+        $data = FormulaData::fromRequest($request);
 
-        return redirect()->to($formula->url())->with(
-            'status',
-            $formula->isPublished() ? __('site.formula.created') : __('site.formula.pending_notice'),
-        );
+        $similar = $this->duplicates->similarOils((string) ($request->input('title') ?: ''));
+
+        $formula = $this->service->create($request->user(), $data);
+
+        $message = $formula->isPublished() ? __('site.formula.created') : __('site.formula.pending_notice');
+
+        if ($similar->isNotEmpty()) {
+            $message .= ' '.trans_choice('site.formula.duplicate_hint', $similar->count(), ['names' => $similar->take(2)->map(fn ($row) => $row['oil']->displayName())->implode(' · ')]);
+        }
+
+        return redirect()->to($formula->url())->with('status', $message);
     }
 
     public function edit(Request $request, Formula $formula): View
     {
         $this->authorize('update', $formula);
 
+        $batch = $formula->batches()->with(['components.unit', 'attributes'])->first();
+
         return view('formulas.edit', [
-            'formula' => $formula->load('ingredients'),
+            'formula' => $formula->load('batches'),
+            'batch' => $batch,
             'sections' => $this->sections->flat(),
             'oils' => Oil::query()->published()->orderBy('name')->limit(500)->get(),
+            'units' => Unit::query()->orderBy('dimension')->orderBy('to_base')->get(),
+            'current' => $formula,
         ]);
     }
 

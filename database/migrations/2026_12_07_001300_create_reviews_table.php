@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->string('reviewable_type');
+            $table->string('reviewable_type', 32);
             $table->unsignedBigInteger('reviewable_id');
             $table->unsignedTinyInteger('rating');
             $table->string('title')->nullable();

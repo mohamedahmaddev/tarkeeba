@@ -33,7 +33,7 @@ class EloquentReviewRepository implements ReviewRepositoryInterface
     public function receivedBy(User $user, int $limit = 10): Collection
     {
         return Review::query()->published()
-            ->where('reviewable_type', 'formula')
+            ->where('reviewable_type', 'batch')
             ->whereIn('reviewable_id', $user->formulas()->select('id'))
             ->with(['user', 'reviewable'])
             ->latest()

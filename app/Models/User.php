@@ -24,6 +24,8 @@ class User extends Authenticatable
             'password' => 'hashed',
             'banned_at' => 'datetime',
             'is_admin' => 'boolean',
+            'is_seeded' => 'boolean',
+            'observations_count' => 'integer',
             'reputation' => 'integer',
             'rating_avg' => 'float',
         ];
@@ -42,6 +44,16 @@ class User extends Authenticatable
     public function offers(): HasMany
     {
         return $this->hasMany(OilOffer::class, 'created_by');
+    }
+
+    public function observations(): HasMany
+    {
+        return $this->hasMany(Observation::class, 'author_id');
+    }
+
+    public function batches(): HasMany
+    {
+        return $this->hasMany(Batch::class, 'author_id');
     }
 
     public function reviews(): HasMany

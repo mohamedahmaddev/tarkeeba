@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Models\Batch;
 use App\Models\Formula;
 use App\Models\Oil;
 use App\Models\OilOffer;
@@ -16,6 +17,7 @@ class ReviewTarget
     {
         return match ($type) {
             'formula' => Formula::query()->findOrFail($id),
+            'batch' => Batch::query()->findOrFail($id),
             'oil' => Oil::query()->findOrFail($id),
             'offer' => OilOffer::query()->findOrFail($id),
             default => abort(404),

@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Data\ReviewData;
 use App\Events\ReviewPosted;
-use App\Models\Formula;
+use App\Models\Batch;
 use App\Models\Oil;
 use App\Models\OilOffer;
 use App\Models\Review;
@@ -18,12 +18,17 @@ class ReviewService
     public function __construct(
         private readonly ReviewRepositoryInterface $reviews,
         private readonly SpamGuard $spam,
+        private readonly AggregateService $aggregates,
     ) {}
 
     public function post(User $user, Model $target, ReviewData $data): Review
     {
         if ($user->isBanned()) {
             throw ValidationException::withMessages(['rating' => __('site.errors.banned')]);
+        }
+
+        if ($user->is_seeded) {
+            throw ValidationException::withMessages(['rating' => __('site.errors.seeded_account')]);
         }
 
         if ($this->ownsTarget($user, $target)) {
@@ -38,6 +43,7 @@ class ReviewService
             'title' => $data->title,
             'body' => $data->body,
             'status' => $status,
+            'is_seeded' => false,
         ]);
 
         $this->refreshAggregate($target);
@@ -59,22 +65,32 @@ class ReviewService
 
     public function refreshAggregate(Model $target): void
     {
-        $query = Review::query()->published()
-            ->where('reviewable_type', $target->getMorphClass())
-            ->where('reviewable_id', $target->getKey());
+        match (true) {
+            $target instanceof Batch => $this->refreshBatch($target),
+            $target instanceof OilOffer => $this->refreshOffer($target),
+            default => null,
+        };
+    }
 
-        $count = (clone $query)->count();
-        $average = $count > 0 ? round((float) (clone $query)->avg('rating'), 2) : 0;
+    private function refreshBatch(Batch $batch): void
+    {
+        $this->aggregates->refreshBatch($batch);
+        $this->aggregates->refreshFormula($batch->formula()->first());
+    }
 
-        if ($target instanceof Oil || $target instanceof OilOffer || $target instanceof Formula) {
-            $target->forceFill(['rating_avg' => $average, 'rating_count' => $count])->save();
+    private function refreshOffer(OilOffer $offer): void
+    {
+        $this->aggregates->refreshOffer($offer);
+
+        if ($offer->oil) {
+            $this->aggregates->refreshOil($offer->oil);
         }
     }
 
     private function ownsTarget(User $user, Model $target): bool
     {
         return match (true) {
-            $target instanceof Formula => $target->author_id === $user->id,
+            $target instanceof Batch => $target->author_id === $user->id,
             $target instanceof Oil, $target instanceof OilOffer => $target->created_by === $user->id,
             default => false,
         };

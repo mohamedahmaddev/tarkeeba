@@ -15,18 +15,19 @@ return new class extends Migration
             $table->foreignId('author_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('section_id')->nullable()->constrained('sections')->nullOnDelete();
             $table->foreignId('oil_id')->nullable()->constrained('oils')->nullOnDelete();
-            $table->decimal('oil_percent', 5, 2)->nullable();
-            $table->string('alcohol_type', 64)->nullable();
-            $table->decimal('alcohol_percent', 5, 2)->nullable();
-            $table->decimal('water_percent', 5, 2)->nullable();
-            $table->text('additives')->nullable();
-            $table->unsignedInteger('maceration_days')->nullable();
-            $table->text('notes')->nullable();
+            $table->string('accord', 120)->nullable();
+            $table->text('summary')->nullable();
+            $table->text('description')->nullable();
+            $table->string('language', 2)->default('ar');
             $table->string('status', 16)->default('published');
             $table->boolean('is_featured')->default(false);
+            $table->boolean('is_seeded')->default(false);
             $table->unsignedInteger('views')->default(0);
+            $table->unsignedInteger('batch_count')->default(0);
+            $table->unsignedInteger('observation_count')->default(0);
             $table->decimal('rating_avg', 3, 2)->default(0);
             $table->unsignedInteger('rating_count')->default(0);
+            $table->timestamp('last_observed_at')->nullable();
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
 

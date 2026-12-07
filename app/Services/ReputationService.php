@@ -32,11 +32,22 @@ class ReputationService
             ->where('status', Review::STATUS_PUBLISHED)
             ->count();
 
+        $observations = $user->observations()->where('is_seeded', false)->count();
+        $batches = $user->batches()->where('is_seeded', false)->count();
+        $sourcesAdded = \App\Models\Source::query()
+            ->where('sourceable_type', 'batch')
+            ->whereIn('sourceable_id', $user->batches()->select('id'))
+            ->where('is_seeded', false)
+            ->count();
+
         $oilsCreated = $user->oils()->count();
         $offersCreated = $user->offers()->count();
 
         $reputation = (int) round(
             $published->count() * 10
+            + $batches * 6
+            + $observations * 3
+            + $sourcesAdded * 4
             + $ratingsSum * 3
             + $reviewsWritten * 2
             + $oilsCreated * 5

@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\AttributeValue;
+use App\Models\Batch;
+use App\Models\Experiment;
 use App\Models\Formula;
 use App\Models\Oil;
 use App\Models\OilOffer;
@@ -40,6 +43,12 @@ class AppServiceProvider extends ServiceProvider
             'oil' => Oil::class,
             'offer' => OilOffer::class,
             'review' => Review::class,
+            'batch' => Batch::class,
+            'observation' => \App\Models\Observation::class,
+            'experiment' => Experiment::class,
+            'attribute' => AttributeValue::class,
+            'revision' => \App\Models\Revision::class,
+            'source' => \App\Models\Source::class,
         ]);
 
         RateLimiter::for('posting', function (Request $request) {

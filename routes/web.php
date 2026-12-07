@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\AttributeAdminController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MergeController;
 use App\Http\Controllers\Admin\FormulaModerationController;
 use App\Http\Controllers\Admin\HouseAdminController;
 use App\Http\Controllers\Admin\ReportAdminController;
@@ -9,7 +11,10 @@ use App\Http\Controllers\Admin\SectionAdminController;
 use App\Http\Controllers\Admin\UserAdminController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\BatchController;
+use App\Http\Controllers\ExperimentController;
 use App\Http\Controllers\FormulaController;
+use App\Http\Controllers\LookupController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HouseController;
 use App\Http\Controllers\LocaleController;
@@ -33,6 +38,13 @@ Route::get('/oils/{slug}', [OilController::class, 'show'])->name('oils.show');
 
 Route::get('/formulas', [FormulaController::class, 'index'])->name('formulas.index');
 Route::get('/formulas/{formula}', [FormulaController::class, 'show'])->name('formulas.show');
+Route::get('/formulas/{formula}/batches/{batchSlug}', [BatchController::class, 'show'])->scopeBindings()->name('batches.show');
+
+Route::get('/experiments', [ExperimentController::class, 'index'])->name('experiments.index');
+Route::get('/experiments/{experiment}', [ExperimentController::class, 'show'])->name('experiments.show');
+
+Route::get('/lookup/oils', [LookupController::class, 'oils'])->middleware('throttle:search')->name('lookup.oils');
+Route::get('/lookup/offers', [LookupController::class, 'offers'])->middleware('throttle:search')->name('lookup.offers');
 
 Route::get('/houses', [HouseController::class, 'index'])->name('houses.index');
 Route::get('/houses/{slug}', [HouseController::class, 'show'])->name('houses.show');
@@ -57,6 +69,14 @@ Route::middleware(['auth', 'not-banned'])->group(function () {
     Route::get('/formulas/{formula}/edit', [FormulaController::class, 'edit'])->name('formulas.edit');
     Route::put('/formulas/{formula}', [FormulaController::class, 'update'])->middleware('throttle:posting')->name('formulas.update');
     Route::delete('/formulas/{formula}', [FormulaController::class, 'destroy'])->name('formulas.destroy');
+
+    Route::get('/formulas/{formula}/batches/create/new', [BatchController::class, 'create'])->name('batches.create');
+    Route::post('/formulas/{formula}/batches', [BatchController::class, 'store'])->middleware('throttle:posting')->name('batches.store');
+    Route::get('/formulas/{formula}/batches/{batchSlug}/edit', [BatchController::class, 'edit'])->name('batches.edit');
+    Route::put('/formulas/{formula}/batches/{batchSlug}', [BatchController::class, 'update'])->middleware('throttle:posting')->name('batches.update');
+    Route::delete('/formulas/{formula}/batches/{batchSlug}', [BatchController::class, 'destroy'])->name('batches.destroy');
+    Route::post('/formulas/{formula}/batches/{batchSlug}/observations', [BatchController::class, 'storeObservation'])->middleware('throttle:reviews')->name('observations.store');
+    Route::post('/formulas/{formula}/experiments', [ExperimentController::class, 'attach'])->middleware('throttle:posting')->name('experiments.attach');
 
     Route::get('/oils/create/new', [OilController::class, 'create'])->name('oils.create');
     Route::post('/oils', [OilController::class, 'store'])->middleware('throttle:posting')->name('oils.store');
@@ -92,6 +112,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/sections', [SectionAdminController::class, 'store'])->name('sections.store');
     Route::put('/sections/{section}', [SectionAdminController::class, 'update'])->name('sections.update');
     Route::delete('/sections/{section}', [SectionAdminController::class, 'destroy'])->name('sections.destroy');
+
+    Route::get('/merge', [MergeController::class, 'index'])->name('merge.index');
+    Route::post('/merge/oils', [MergeController::class, 'mergeOils'])->name('merge.oils');
+    Route::post('/merge/offers', [MergeController::class, 'mergeOffers'])->name('merge.offers');
+
+    Route::get('/attributes', [AttributeAdminController::class, 'index'])->name('attributes.index');
+    Route::patch('/attributes/{definition}', [AttributeAdminController::class, 'promote'])->name('attributes.promote');
 
     Route::get('/houses', [HouseAdminController::class, 'index'])->name('houses.index');
     Route::patch('/houses/{house}/verify', [HouseAdminController::class, 'toggleVerify'])->name('houses.verify');

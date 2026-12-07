@@ -11,9 +11,8 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Str;
 
 #[Fillable([
-    'slug', 'title', 'author_id', 'section_id', 'oil_id', 'oil_percent', 'alcohol_type',
-    'alcohol_percent', 'water_percent', 'additives', 'maceration_days', 'notes', 'status',
-    'is_featured', 'published_at',
+    'slug', 'title', 'author_id', 'section_id', 'oil_id', 'accord', 'summary', 'description',
+    'language', 'status', 'is_featured', 'is_seeded', 'published_at',
 ])]
 class Formula extends Model
 {
@@ -27,14 +26,14 @@ class Formula extends Model
     {
         return [
             'is_featured' => 'boolean',
+            'is_seeded' => 'boolean',
             'published_at' => 'datetime',
-            'oil_percent' => 'float',
-            'alcohol_percent' => 'float',
-            'water_percent' => 'float',
+            'last_observed_at' => 'datetime',
             'rating_avg' => 'float',
             'rating_count' => 'integer',
             'views' => 'integer',
-            'maceration_days' => 'integer',
+            'batch_count' => 'integer',
+            'observation_count' => 'integer',
         ];
     }
 
@@ -53,14 +52,19 @@ class Formula extends Model
         return $this->belongsTo(Oil::class);
     }
 
-    public function ingredients(): HasMany
+    public function batches(): HasMany
     {
-        return $this->hasMany(FormulaIngredient::class)->orderBy('position')->orderBy('id');
+        return $this->hasMany(Batch::class)->orderBy('mixed_on')->orderBy('id');
     }
 
-    public function reviews(): MorphMany
+    public function attributes(): MorphMany
     {
-        return $this->morphMany(Review::class, 'reviewable');
+        return $this->morphMany(AttributeValue::class, 'attributable');
+    }
+
+    public function sources(): MorphMany
+    {
+        return $this->morphMany(Source::class, 'sourceable');
     }
 
     public function scopePublished(Builder $query): Builder
@@ -95,11 +99,21 @@ class Formula extends Model
 
     public function excerpt(int $length = 140): string
     {
-        return Str::limit(trim(strip_tags((string) $this->notes)), $length);
+        return Str::limit(trim(strip_tags((string) ($this->summary ?: $this->description))), $length);
     }
 
     public function isPublished(): bool
     {
         return $this->status === self::STATUS_PUBLISHED;
+    }
+
+    public function latestBatch(): ?Batch
+    {
+        return $this->batches->sortByDesc(fn (Batch $b) => $b->mixed_on ?? $b->created_at)->first();
+    }
+
+    public function primaryBatch(): ?Batch
+    {
+        return $this->batches->first();
     }
 }
