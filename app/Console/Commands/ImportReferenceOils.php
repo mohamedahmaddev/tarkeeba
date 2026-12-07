@@ -48,20 +48,30 @@ class ImportReferenceOils extends Command
             return self::SUCCESS;
         }
 
+        $this->dropDuplicateReferenceRows();
+
         $handle = fopen($path, 'r');
         fgetcsv($handle);
-        $known = Oil::query()->where('is_reference', true)->pluck('slug')->flip();
+        // Skip by material identity (name + CAS), not by slug: an earlier boot may
+        // have created the same material under a suffixed slug, and a slug check
+        // would then import it a second time.
+        $known = Oil::query()->where('is_reference', true)
+            ->get(['name', 'cas'])
+            ->mapWithKeys(fn ($oil) => [$this->identity($oil->name, $oil->cas) => true]);
         $taken = Oil::query()->pluck('slug')->flip();
         $rows = [];
         $added = 0;
 
         while (($line = fgetcsv($handle)) !== false) {
             [$name, $cas, $labels] = array_pad($line, 3, '');
-            $slug = $this->slugFor($name, $cas, $taken);
+            $identity = $this->identity($name, $cas);
 
-            if ($known->has($slug)) {
+            if ($known->has($identity)) {
                 continue;
             }
+
+            $known[$identity] = true;
+            $slug = $this->slugFor($name, $cas, $taken);
 
             [$family, $note] = $this->describe($labels);
 
@@ -139,5 +149,60 @@ class ImportReferenceOils extends Command
             : 'مادة عطرية مدخل مرجعي من بيانات pyrfume، من غير وصف عائلي مسجل، مش معروضة للبيع.';
 
         return [$family, $note];
+    }
+
+    private function identity(string $name, ?string $cas): string
+    {
+        return mb_strtolower(trim($name)).'|'.trim((string) $cas);
+    }
+
+    /**
+     * Remove reference rows that duplicate a material already present under the
+     * same name and CAS. Only rows with no offers, no formula components and no
+     * reviews are removed, so nothing a person contributed is touched.
+     */
+    private function dropDuplicateReferenceRows(): void
+    {
+        $dupes = \Illuminate\Support\Facades\DB::table('oils')
+            ->where('is_reference', true)
+            ->select('name', 'cas')
+            ->groupBy('name', 'cas')
+            ->havingRaw('count(*) > 1')
+            ->get();
+
+        $removed = 0;
+
+        foreach ($dupes as $dupe) {
+            $ids = \Illuminate\Support\Facades\DB::table('oils')
+                ->where('name', $dupe->name)
+                ->when($dupe->cas === null,
+                    fn ($q) => $q->whereNull('cas'),
+                    fn ($q) => $q->where('cas', $dupe->cas))
+                ->orderBy('id')
+                ->pluck('id')
+                ->all();
+
+            array_shift($ids); // keep the oldest row
+
+            foreach ($ids as $id) {
+                $used = \Illuminate\Support\Facades\DB::table('oil_offers')->where('oil_id', $id)->exists()
+                    || \Illuminate\Support\Facades\DB::table('batch_components')->where('oil_id', $id)->exists()
+                    || \Illuminate\Support\Facades\DB::table('reviews')
+                        ->where('reviewable_id', $id)
+                        ->where('reviewable_type', 'oil')
+                        ->exists();
+
+                if ($used) {
+                    continue;
+                }
+
+                \Illuminate\Support\Facades\DB::table('oils')->where('id', $id)->delete();
+                $removed++;
+            }
+        }
+
+        if ($removed > 0) {
+            $this->info('Duplicate reference rows removed: '.$removed);
+        }
     }
 }
