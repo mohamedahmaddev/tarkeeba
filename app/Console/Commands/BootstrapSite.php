@@ -32,6 +32,11 @@ class BootstrapSite extends Command
             $this->info('Seeded the Q&A samples.');
         }
 
+        if (! User::query()->where('is_team', true)->exists()) {
+            $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentSeeder', '--force' => true]);
+            $this->info('Seeded the team accounts and their questions.');
+        }
+
         app(BadgeService::class)->ensureDefinitions();
 
         return self::SUCCESS;

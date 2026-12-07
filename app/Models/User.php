@@ -26,6 +26,7 @@ class User extends Authenticatable
             'banned_at' => 'datetime',
             'is_admin' => 'boolean',
             'is_seeded' => 'boolean',
+            'is_team' => 'boolean',
             'observations_count' => 'integer',
             'reputation' => 'integer',
             'rating_avg' => 'float',

@@ -20,6 +20,9 @@
             @if ($question->is_seeded)
                 <span class="chip chip-soft">{{ __('qa.show.sample_notice') === '' ? 'sample' : 'sample' }}</span>
             @endif
+            @if ($question->user?->is_team)
+                <span class="chip chip-gold" title="{{ __('site.team.tooltip') }}">{{ __('site.team.chip') }}</span>
+            @endif
             @if ($question->accepted_answer_id)
                 <span class="chip chip-ok"><x-icon name="check" :size="12" /> {{ __('qa.show.accepted_chip') }}</span>
             @endif

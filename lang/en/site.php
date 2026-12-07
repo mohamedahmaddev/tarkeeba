@@ -381,4 +381,9 @@ return [
     'misc' => [
         'not_set' => 'Not set',
     ],
+
+    'team' => [
+        'chip' => 'Team',
+        'tooltip' => 'A Tarkeeba editorial account, not a maker',
+    ],
 ];
