@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Answer;
 use App\Models\Formula;
 use App\Models\Question;
+use App\Models\Tag;
 use App\Models\User;
 use App\Services\Slugger;
 use App\Services\TagService;
@@ -64,6 +65,66 @@ class TeamContentSeeder extends Seeder
         );
         $editors->forceFill(['is_team' => true, 'email_verified_at' => $editors->email_verified_at ?? now()])->save();
 
+        // The published list. The site carries exactly these editorial threads,
+        // every one built from a report a maker published; anything an older
+        // deploy created outside this list is removed so the count stays true.
+        $published = [
+            'alkhwl-96-wla-99',
+            'lyh-alatr-bytla-makr-aw-bybqa-tbqtyn-bad-ywmyn',
+            'nsba-alzyt-almnasba-lezaza-20-ml',
+            'mda-altatyq-asbwayn-wla-shhryn',
+            'zwdt-alzyt-mn-30-l35-gm-walryha-atktmt',
+            'ryha-alkhwl-lsh-qwya-bad-asbwayn-aaml-eyh',
+            'tbqa-dhnya-ala-algld-walatr-msh-bynshf',
+            'alkhwl-almythyly-arkhs-waql-ttayr-ynfa-astkhdmh',
+            'nsba-25-wbrdh-alfwhan-dayf',
+            'eyh-alnsba-alsh-lkl-nwa-atr-barfan-wedp-wedt',
+            'ezaza-50-ml-10-ml-zyt-w40-ml-khwl-alnsba-dy-sh',
+            'zywt-algama-alahmr-20-gm-lkl-50-ml-wla-35-40-gm-lkl-100-ml',
+            'khwl-maqm-alydyn-998-ynfa-llatr',
+            'altatyq-fy-altlaga-sh-wla-ghlt',
+            'khwl-190-proof-mmswh-yany-eyh',
+            'alzyt-qad-8-saaat-ala-alwrq-wsaaa-wahda-ala-algld-lyh',
+            'fqdt-hasa-alshm-bad-kza-tgrba-aaml-eyh',
+            'is-96-or-99-ethanol-the-right-base-for-a-spray',
+            'why-does-my-spray-turn-cloudy-and-separate-into-layers',
+            'how-long-should-a-blend-rest-before-it-is-worth-judging',
+            'skin-redness-after-spraying-what-usually-causes-it',
+            'what-concentration-should-each-type-actually-be-parfum-edp-edt',
+            'should-i-keep-the-bottle-in-the-fridge-while-it-rests',
+            'is-hand-sanitiser-alcohol-at-998-usable',
+            '200-proof-alcohol-killed-my-projection-why',
+            'is-a-14-ratio-safe-with-strong-oils',
+            'how-much-real-perfume-is-in-a-ready-made-oil-cut-with-dpg',
+            'the-alcohol-smell-is-still-there-after-four-days',
+            'the-oil-sticks-to-my-skin-and-never-dries',
+            'my-vodka-blend-went-cloudy-and-separated',
+        ];
+
+        Question::query()
+            ->whereIn('user_id', [$team->id, $asker->id, $editors->id])
+            ->whereNotIn('slug', $published)
+            ->get()
+            ->each(function (Question $question): void {
+                $question->delete();
+            });
+
+        // One concept, one tag: fold an English plural that opened its own row
+        // back into the tag it belongs to.
+        $canonical = Tag::query()->where('name', 'موردين')->first();
+        $stray = Tag::query()->whereIn('name_en', ['suppliers', 'supplier'])->whereKeyNot($canonical?->id ?? 0)->get();
+        foreach ($stray as $duplicate) {
+            if ($canonical) {
+                foreach ($duplicate->questions as $question) {
+                    $question->tags()->syncWithoutDetaching([$canonical->id]);
+                }
+            }
+            $duplicate->questions()->detach();
+            $duplicate->delete();
+        }
+
+        $tags->refreshCounts();
+
         // Idempotent: if the team already has questions, there is nothing to do.
         if (Question::query()->whereIn('user_id', [$team->id, $asker->id, $editors->id])->exists()) {
             return;
@@ -118,7 +179,7 @@ class TeamContentSeeder extends Seeder
                 'tags' => ['تعتيق', 'نسب'],
                 'formula' => 'عود هندي نيش',
                 'answers' => [
-                    ["الأرضية اللي الناس متجمعة عليها: أسبوعين حد أدنى، وشهر هو الجواب الشائع. العرف المصري 45–60 يوم، والهواة الغربيين الدقيقين بيقولوا شهرين.\n\nاللي بيبيعوا بعد 3 أيام هما الشاذة، وغالبًا نفس الناس اللي بتستخدم كحول ميثيلي و«مظهر» بدل تعتيق حقيقي.\n\nقاعدة عملية: جرب الخلطة بعد أسبوعين، وسجّل، وبعد شهر كمان. لو الريحة اتغيرت، لسه بتتعتى. في المثال المرفق، العود الهندي اتعتنى 45 يوم وده اللي طلع أحسن نتيجة."],
+                    ["الأرضية اللي الناس متجمعة عليها: أسبوعين حد أدنى، وشهر هو الجواب الشائع. العرف المصري 45–60 يوم، والهواة الغربيين الدقيقين بيقولوا شهرين.\n\nوفي بلاغ واحد من السوق المصري التعتيق 3 أيام بس، وده الشاذ وسط كل البلاغات.\n\nقاعدة عملية: جرب الخلطة بعد أسبوعين، وسجّل، وبعد شهر كمان. لو الريحة اتغيرت، لسه بتتعتى. "],
                 ],
             ],
             [

@@ -62,7 +62,7 @@ class SitemapController extends Controller
             $urls[] = ['loc' => $question->url(), 'lastmod' => $question->updated_at?->toDateString(), 'priority' => '0.7'];
         }
 
-        foreach (Tag::query()->get() as $tag) {
+        foreach (Tag::query()->where('questions_count', '>', 0)->get() as $tag) {
             $urls[] = ['loc' => $tag->url(), 'lastmod' => $tag->updated_at?->toDateString(), 'priority' => '0.4'];
         }
 

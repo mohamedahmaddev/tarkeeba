@@ -24,10 +24,18 @@ class TagService
             $slug = $this->slugger->base($name);
 
             // A tag is matched by its Arabic name or by its English alias, so a
-            // thread tagged "alcohol" lands on the same tag as "كحول".
+            // thread tagged "alcohol" lands on the same tag as "كحول". The
+            // plural is tried too, so "suppliers" does not open a second tag
+            // beside "supplier".
+            $candidates = [$name];
+            if (preg_match('/^[\x20-\x7E]+$/', $name)) {
+                $candidates[] = rtrim($name, 's');
+                $candidates[] = $name.'s';
+            }
+
             $tag = Tag::query()
-                ->where('name', $name)
-                ->orWhere('name_en', $name)
+                ->whereIn('name', $candidates)
+                ->orWhereIn('name_en', $candidates)
                 ->first();
 
             if (! $tag) {
