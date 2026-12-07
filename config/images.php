@@ -47,12 +47,12 @@ return [
             'license_url' => 'https://creativecommons.org/licenses/by-sa/3.0/',
             'source_url' => 'https://commons.wikimedia.org/wiki/File:Olibanum_resin.jpg',
         ],
-        'attar' => [
-            'title' => 'Camel skin perfume bottles from Kannauj',
-            'author' => 'David Prasad',
-            'license' => 'CC BY-SA 2.0',
-            'license_url' => 'https://creativecommons.org/licenses/by-sa/2.0/',
-            'source_url' => 'https://commons.wikimedia.org/wiki/File:Camel_skin_Perfume_Bottles_from_Kannauj.jpg',
+        'attar_shop' => [
+            'title' => 'Perfume bottles at a shop near Charminar, Hyderabad',
+            'author' => 'Dev Jadiya',
+            'license' => 'CC BY-SA 4.0',
+            'license_url' => 'https://creativecommons.org/licenses/by-sa/4.0/',
+            'source_url' => 'https://commons.wikimedia.org/wiki/File:Perfume_bottles_displayed_at_a_shop_near_Charminar_in_Hyderabad,_India.jpg',
         ],
         'glass' => [
             'title' => 'Laboratory glassware',
@@ -80,7 +80,7 @@ return [
     ],
 
     'banners' => [
-        'formulas' => ['photo' => 'attar', 'image' => '/assets/img/banner-formulas.jpg'],
+        'formulas' => ['photo' => 'attar_shop', 'image' => '/assets/img/banner-formulas.jpg'],
         'experiments' => ['photo' => 'glass', 'image' => '/assets/img/banner-experiments.jpg'],
         'oils' => ['photo' => 'bottle', 'image' => '/assets/img/banner-oils.jpg'],
     ],
