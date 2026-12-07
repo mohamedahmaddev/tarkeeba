@@ -9,6 +9,7 @@ return [
         'home' => 'Home',
         'sections' => 'Sections',
         'oils' => 'Oils',
+        'alcohols' => 'Alcohol',
         'formulas' => 'Formulas',
         'houses' => 'Houses',
         'people' => 'Contributors',

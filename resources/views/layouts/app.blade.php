@@ -58,6 +58,7 @@
             <a href="{{ route('questions.index') }}" class="{{ request()->routeIs('questions.*') ? 'active' : '' }}">{{ __('qa.nav.questions') }}</a>
             <a href="{{ route('formulas.index') }}" class="{{ request()->routeIs('formulas.*') ? 'active' : '' }}">{{ __('site.nav.formulas') }}</a>
             <a href="{{ route('oils.index') }}" class="{{ request()->routeIs('oils.*') ? 'active' : '' }}">{{ __('site.nav.oils') }}</a>
+            <a href="{{ route('alcohols.index') }}" class="{{ request()->routeIs('alcohols.*') ? 'active' : '' }}">{{ __('site.nav.alcohols') }}</a>
             <a href="{{ route('sections.index') }}" class="{{ request()->routeIs('sections.*') ? 'active' : '' }}">{{ __('site.nav.sections') }}</a>
             <a href="{{ route('houses.index') }}" class="{{ request()->routeIs('houses.*') ? 'active' : '' }}">{{ __('site.nav.houses') }}</a>
             <a href="{{ route('tags.index') }}" class="{{ request()->routeIs('tags.*') ? 'active' : '' }}">{{ __('qa.nav.tags') }}</a>
