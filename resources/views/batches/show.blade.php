@@ -47,9 +47,9 @@
                 @foreach ($batch->components as $component)
                     <tr>
                         <td><span class="chip tiny">{{ $component->roleLabel() }}</span></td>
-                        <td dir="auto">{{ $component->name ?: $component->oil?->displayName() ?: $component->offer?->label() ?: '—' }}</td>
+                        <td dir="auto">{{ $component->name ?: $component->oil?->displayName() ?: $component->offer?->label() ?: __('site.misc.not_set') }}</td>
                         <td dir="auto">{{ $component->amountAsWritten() }}</td>
-                        <td>{{ $component->percent_derived !== null ? rtrim(rtrim(number_format((float) $component->percent_derived, 2), '0'), '.').'%' : '—' }}</td>
+                        <td>{{ $component->percent_derived !== null ? rtrim(rtrim(number_format((float) $component->percent_derived, 2), '0'), '.').'%' : __('site.misc.not_set') }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -85,7 +85,7 @@
     @forelse ($batch->observations as $observation)
         <div class="review">
             <div class="review-head">
-                <b>{{ $observation->observed_at?->format('Y-m-d') ?? '—' }}</b>
+                <b>{{ $observation->observed_at?->format('Y-m-d') ?? __('site.misc.not_set') }}</b>
                 @if ($observation->days_after_mix !== null)<span class="tiny muted">{{ __('site.observation.days_after', ['days' => $observation->days_after_mix]) }}</span>@endif
                 @if ($observation->longevity_hours !== null)<span class="chip tiny">{{ __('site.observation.longevity') }}: {{ $observation->longevity_hours }}</span>@endif
                 @if ($observation->projection)<span class="chip tiny">{{ __('site.observation.projection') }}: {{ $observation->projection }}</span>@endif
@@ -158,9 +158,9 @@
                     @foreach ($batch->revisions as $revision)
                         <tr>
                             <td>{{ $revision->created_at->format('Y-m-d H:i') }}</td>
-                            <td>{{ $revision->user?->name ?? '—' }}</td>
+                            <td>{{ $revision->user?->name ?? __('site.misc.not_set') }}</td>
                             <td dir="auto">
-                                {{ $revision->reason ?: '—' }}
+                                {{ $revision->reason ?: __('site.misc.not_set') }}
                                 <details class="small muted">
                                     <summary>{{ __('site.common.details') }}</summary>
                                     <pre class="small" dir="ltr" style="white-space:pre-wrap">{{ json_encode($revision->snapshot, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) }}</pre>

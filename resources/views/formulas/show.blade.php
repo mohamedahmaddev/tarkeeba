@@ -95,12 +95,12 @@
                                     {{ $component->name ?: $component->offer->label() }}
                                     <span class="tiny muted">{{ $component->offer->house?->displayName() }}</span>
                                 @else
-                                    {{ $component->name ?: '—' }}
+                                    {{ $component->name ?: __('site.misc.not_set') }}
                                 @endif
                                 @if ($component->note)<div class="tiny muted" dir="auto">{{ $component->note }}</div>@endif
                             </td>
                             <td dir="auto">{{ $component->amountAsWritten() }}</td>
-                            <td>{{ $component->percent_derived !== null ? rtrim(rtrim(number_format((float) $component->percent_derived, 2), '0'), '.').'%' : '—' }}</td>
+                            <td>{{ $component->percent_derived !== null ? rtrim(rtrim(number_format((float) $component->percent_derived, 2), '0'), '.').'%' : __('site.misc.not_set') }}</td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -139,7 +139,7 @@
         @forelse ($batch->observations as $observation)
             <div class="review">
                 <div class="review-head">
-                    <b>{{ $observation->observed_at?->format('Y-m-d') ?? '—' }}</b>
+                    <b>{{ $observation->observed_at?->format('Y-m-d') ?? __('site.misc.not_set') }}</b>
                     @if ($observation->days_after_mix !== null)
                         <span class="tiny muted">{{ __('site.observation.days_after', ['days' => $observation->days_after_mix]) }}</span>
                     @endif
@@ -170,7 +170,7 @@
             <h3 class="mt-3">{{ __('site.batch.revisions') }}</h3>
             <ul class="small muted">
                 @foreach ($batch->revisions as $revision)
-                    <li>{{ $revision->created_at->format('Y-m-d H:i') }} · {{ $revision->user?->name ?? '—' }} · {{ $revision->reason }}</li>
+                    <li>{{ $revision->created_at->format('Y-m-d H:i') }} · {{ $revision->user?->name ?? __('site.misc.not_set') }} · {{ $revision->reason }}</li>
                 @endforeach
             </ul>
         @endif

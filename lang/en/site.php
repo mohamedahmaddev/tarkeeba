@@ -377,4 +377,8 @@ return [
         'source' => 'Source',
         'back' => 'Back to the home page',
     ],
+
+    'misc' => [
+        'not_set' => 'Not set',
+    ],
 ];

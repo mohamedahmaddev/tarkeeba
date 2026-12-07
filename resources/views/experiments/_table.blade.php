@@ -15,11 +15,11 @@
             @foreach ($batches as $batch)
                 <tr>
                     <td><a href="{{ $batch->url() }}">{{ $batch->labelText() }}</a></td>
-                    <td>{{ $batch->oilSharePercent() !== null ? rtrim(rtrim(number_format((float) $batch->oilSharePercent(), 2), '0'), '.').'%' : '—' }}</td>
-                    <td>{{ $batch->alcoholSharePercent() !== null ? rtrim(rtrim(number_format((float) $batch->alcoholSharePercent(), 2), '0'), '.').'%' : '—' }}</td>
-                    <td>{{ $batch->alcohol_abv !== null ? $batch->alcohol_abv.'%' : '—' }}</td>
-                    <td>{{ $batch->rest_days ?? '—' }}</td>
-                    <td>{{ $batch->observations->last()?->longevity_hours ?? '—' }}</td>
+                    <td>{{ $batch->oilSharePercent() !== null ? rtrim(rtrim(number_format((float) $batch->oilSharePercent(), 2), '0'), '.').'%' : __('site.misc.not_set') }}</td>
+                    <td>{{ $batch->alcoholSharePercent() !== null ? rtrim(rtrim(number_format((float) $batch->alcoholSharePercent(), 2), '0'), '.').'%' : __('site.misc.not_set') }}</td>
+                    <td>{{ $batch->alcohol_abv !== null ? $batch->alcohol_abv.'%' : __('site.misc.not_set') }}</td>
+                    <td>{{ $batch->rest_days ?? __('site.misc.not_set') }}</td>
+                    <td>{{ $batch->observations->last()?->longevity_hours ?? __('site.misc.not_set') }}</td>
                     <td class="small" dir="auto">{{ \Illuminate\Support\Str::limit($batch->observations->last()?->verdict, 90) }}</td>
                 </tr>
             @endforeach

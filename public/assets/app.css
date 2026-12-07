@@ -707,3 +707,6 @@ html[data-theme="light"] { --bar-bg: rgba(255, 255, 255, .97); }
 /* directional glyphs follow the writing direction */
 .dir-arrow { display: inline-block; }
 [dir="rtl"] .dir-arrow { transform: scaleX(-1); }
+
+.ratio-none { font-size: .74rem; font-weight: 500; color: var(--muted); }
+.ratio b { line-height: 1.2; }

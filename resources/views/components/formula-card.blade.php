@@ -14,10 +14,32 @@
             <a class="chip" href="{{ $formula->oil->url() }}">{{ $formula->oil->displayName() }}</a>
         @endif
     </div>
+    @php $batch = $formula->batches->first(); @endphp
     <div class="ratios">
-        <div class="ratio"><b>{{ optional($formula->batches->first())->oilSharePercent() !== null ? rtrim(rtrim(number_format((float) $formula->batches->first()->oilSharePercent(), 2), '0'), '.') . '%' : '—' }}</b><span>{{ __('site.roles.oil') }}</span></div>
-        <div class="ratio"><b>{{ optional($formula->batches->first())->alcoholSharePercent() !== null ? rtrim(rtrim(number_format((float) $formula->batches->first()->alcoholSharePercent(), 2), '0'), '.') . '%' : '—' }}</b><span>{{ __('site.roles.alcohol') }}</span></div>
-        <div class="ratio"><b>{{ optional($formula->batches->first())->rest_days ?? '—' }}</b><span>{{ __('site.batch.rest_days') }}</span></div>
+        <div class="ratio">
+            @if ($batch?->oilSharePercent() !== null)
+                <b>{{ rtrim(rtrim(number_format((float) $batch->oilSharePercent(), 2), '0'), '.') }}%</b>
+            @else
+                <b class="ratio-none">{{ __('site.misc.not_set') }}</b>
+            @endif
+            <span>{{ __('site.roles.oil') }}</span>
+        </div>
+        <div class="ratio">
+            @if ($batch?->alcoholSharePercent() !== null)
+                <b>{{ rtrim(rtrim(number_format((float) $batch->alcoholSharePercent(), 2), '0'), '.') }}%</b>
+            @else
+                <b class="ratio-none">{{ __('site.misc.not_set') }}</b>
+            @endif
+            <span>{{ __('site.roles.alcohol') }}</span>
+        </div>
+        <div class="ratio">
+            @if ($batch?->rest_days !== null)
+                <b>{{ $batch->rest_days }}</b>
+            @else
+                <b class="ratio-none">{{ __('site.misc.not_set') }}</b>
+            @endif
+            <span>{{ __('site.batch.rest_days') }}</span>
+        </div>
     </div>
     <div class="card-foot">
         <a class="row small" href="{{ $formula->author->url() }}" style="gap:.45rem">
