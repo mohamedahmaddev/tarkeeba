@@ -267,7 +267,7 @@ return [
         'seeded_account' => 'Seeded accounts cannot rate. They exist to show documented examples.',
         'banned' => 'This account is blocked from posting.',
         'own_content_review' => 'You cannot review content you published yourself.',
-        'spam_suspected' => 'That looks like spam. Try wording it differently.',
+        'spam_suspected' => 'Give it a moment and submit again. The form arrived faster than a person could fill it, and that is all this is.',
         'not_found' => 'Page not found.',
         'forbidden' => 'You are not allowed to do that.',
         'throttled' => 'Too many attempts in a short time. Please wait.',
