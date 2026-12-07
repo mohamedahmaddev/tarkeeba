@@ -375,6 +375,7 @@ return [
         'credits' => 'Image credits',
     ],
     'credits' => [
+        'page_title' => 'Credits and sources',
         'data_title' => 'Data sources',
         'data_intro' => 'The material names, CAS numbers and odour families in the oil library come from open data. The short note beside each oil is our own wording, written from the odour labels, not copied from Leffingwell or Good Scents text.',
         'data_license' => 'Released under the MIT licence: reuse and commercial use are allowed with attribution.',

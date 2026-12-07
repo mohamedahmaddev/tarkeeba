@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', __('site.credits.title'))
+@section('title', __('site.credits.page_title'))
 
 @section('content')
 <div class="row-between">
