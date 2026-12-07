@@ -89,5 +89,10 @@ return [
         'rg-alezaza-20-thanya-bdl-6-shhor',
         'tlata-shhor-tatyq-afdl-ntiga',
         'almthbat-mafish-bahth-ylem',
+        'creed-silver-khwl-mtaa-wla-alalmia',
+        'btda-99-w-nsah-ala-ghyr-tatyq',
+        'altatyq-kma-yarifoh-al-san3',
+        'nsba-30-wla-aqal-nsba-momkna',
+        'ipm-wla-mpg-frk',
     ],
 ];
