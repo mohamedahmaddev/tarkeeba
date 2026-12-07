@@ -388,6 +388,12 @@ return [
         'back' => 'Back to the home page',
     ],
 
+    'safety' => [
+        'ratios_title' => 'About the percentages here',
+        'ratios_body' => 'The percentages you see on Tarkeeba are ratios makers report from their own practice. They are not a recommendation that a given percentage is safe to use. Nothing on the site means a percentage is safe for skin or that a product may be sold. Safe-use limits depend on the specific material and the type of product, so the source to trust is the supplier documentation for your intended use.',
+        'reference_scope' => 'A CAS number or a reference entry means the material is recorded here as a record only: it is not evidence that it suits cosmetics, it is not a stock item, and it is not a supplier offer.',
+    ],
+
     'misc' => [
         'not_set' => 'Not set',
     ],

@@ -44,6 +44,8 @@
     @endif
 </div>
 
+<p class="small muted mt-3" style="margin:0;max-width:70ch">{{ __('site.safety.ratios_body') }}</p>
+
 @if ($experiment)
     <section class="mt-4">
         <div class="section-head">

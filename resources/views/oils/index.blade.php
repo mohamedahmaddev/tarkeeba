@@ -7,6 +7,7 @@
     <div>
         <h1 style="margin-block-end:.2rem">{{ __('site.oil.plural') }}</h1>
         <p class="muted" style="margin:0">{{ __('site.oil.compare_hint') }}</p>
+        <p class="small muted mt-2" style="margin:0;max-width:70ch">{{ __('site.safety.reference_scope') }}</p>
     </div>
     @auth
         <a class="btn btn-gold" href="{{ route('oils.create') }}">{{ __('site.actions.add_oil') }}</a>

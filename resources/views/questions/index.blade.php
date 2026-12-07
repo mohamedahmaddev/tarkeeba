@@ -7,6 +7,7 @@
     <div>
         <h1 style="margin-block-end:.2rem">{{ __('qa.index.title') }}</h1>
         <p class="muted" style="margin:0">{{ __('qa.index.lead') }}</p>
+        <p class="small muted mt-2" style="margin:0;max-width:70ch">{{ __('site.safety.ratios_body') }}</p>
     </div>
     @auth
         <a class="btn btn-gold" href="{{ route('questions.create') }}"><x-icon name="plus" :size="16" /> {{ __('qa.nav.ask') }}</a>

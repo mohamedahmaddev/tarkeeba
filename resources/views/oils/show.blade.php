@@ -40,6 +40,7 @@
         </div>
         <h2 class="mt-2" style="margin-block-end:.3rem">{{ __('site.oil.reference_heading') }}</h2>
         <p class="small muted" style="margin:0">{{ __('site.oil.reference_body') }}</p>
+        <p class="small mt-2" style="margin:0">{{ __('site.safety.reference_scope') }}</p>
         <p class="small muted mt-2" style="margin:0">{{ __('site.oil.reference_credit') }}</p>
     </section>
 @else
