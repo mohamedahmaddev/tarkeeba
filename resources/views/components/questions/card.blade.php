@@ -16,7 +16,7 @@
     </div>
     <div class="qa-row-body">
         <h3 class="qa-row-title">
-            <a href="{{ $question->url() }}">{{ $question->title }}</a>
+            <a href="{{ $question->url() }}" dir="auto">{{ $question->title }}</a>
             @if ($question->is_seeded)
                 <span class="chip chip-soft">{{ __('qa.show.sample_notice') === '' ? 'sample' : 'sample' }}</span>
             @endif
