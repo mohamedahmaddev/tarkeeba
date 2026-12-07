@@ -10,13 +10,14 @@ class TagController extends Controller
     public function index(): View
     {
         return view('tags.index', [
+            // The stored count is refreshed on every boot, so it is the one to
+            // trust here. Recounting per row collided with the column name on
+            // Postgres, which is why this page broke on the live database.
             'tags' => Tag::query()
-                ->withCount('questions')
+                ->where('questions_count', '>', 0)
                 ->orderByDesc('questions_count')
                 ->orderBy('name')
-                ->get()
-                ->filter(fn (Tag $tag) => $tag->questions_count > 0)
-                ->values(),
+                ->get(),
             'seo' => ['title' => __('qa.tags.title'), 'description' => __('qa.tags.lead')],
         ]);
     }
