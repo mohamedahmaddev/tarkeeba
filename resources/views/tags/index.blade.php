@@ -12,7 +12,7 @@
     <div class="tag-cloud mt-3">
         @foreach ($tags as $tag)
             <a class="tag-card" href="{{ $tag->url() }}">
-                <span class="tag-name" dir="auto"><x-icon name="tag" :size="14" /> {{ $tag->name() }}</span>
+                <span class="tag-name" dir="auto">{{ $tag->name() }}</span>
                 <span class="tiny muted">{{ __('qa.tags.count', ['count' => $tag->questions_count]) }}</span>
             </a>
         @endforeach

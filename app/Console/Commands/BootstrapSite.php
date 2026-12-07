@@ -35,6 +35,7 @@ class BootstrapSite extends Command
         // The team seeder is idempotent: it creates the editorial accounts if
         // they are missing and returns straight away when they already posted.
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentSeeder', '--force' => true]);
+        $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentMoreSeeder', '--force' => true]);
 
         app(BadgeService::class)->ensureDefinitions();
 
