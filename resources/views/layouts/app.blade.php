@@ -12,6 +12,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     @include('partials.seo')
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="192x192" href="/brand/icon-192.png">
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+    <meta name="theme-color" content="#14201C">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,16 +24,24 @@
 <body>
 <header class="site-header">
     <div class="container header-inner">
-        <a class="brand" href="{{ route('home') }}">
-            <span class="brand-name">{{ $siteName }}</span>
-            <span class="brand-tag">{{ $tagline }}</span>
+        <a class="brand" href="{{ route('home') }}" aria-label="{{ $siteName }}">
+            <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <path d="M 90 50 L 70 84.64 L 30 84.64 L 10 50 L 30 15.36 L 70 15.36 Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/>
+                <path d="M 50 35 C 55.86 43.68 59.77 52.98 59.77 56.23 A 9.77 9.77 0 0 1 40.23 56.23 C 40.23 52.98 44.14 43.68 50 35 Z" fill="var(--brand-drop)"/>
+            </svg>
+            <span class="brand-text">
+                <span class="brand-name">{{ $siteName }}</span>
+                <span class="brand-tag">{{ $tagline }}</span>
+            </span>
         </a>
 
         <nav class="nav">
+            <a href="{{ route('questions.index') }}" class="{{ request()->routeIs('questions.*') ? 'active' : '' }}">{{ __('qa.nav.questions') }}</a>
             <a href="{{ route('formulas.index') }}" class="{{ request()->routeIs('formulas.*') ? 'active' : '' }}">{{ __('site.nav.formulas') }}</a>
             <a href="{{ route('oils.index') }}" class="{{ request()->routeIs('oils.*') ? 'active' : '' }}">{{ __('site.nav.oils') }}</a>
             <a href="{{ route('sections.index') }}" class="{{ request()->routeIs('sections.*') ? 'active' : '' }}">{{ __('site.nav.sections') }}</a>
             <a href="{{ route('houses.index') }}" class="{{ request()->routeIs('houses.*') ? 'active' : '' }}">{{ __('site.nav.houses') }}</a>
+            <a href="{{ route('tags.index') }}" class="{{ request()->routeIs('tags.*') ? 'active' : '' }}">{{ __('qa.nav.tags') }}</a>
             <a href="{{ route('people.index') }}" class="{{ request()->routeIs('people.*') ? 'active' : '' }}">{{ __('site.nav.people') }}</a>
             <a href="{{ route('locale.update', $locale === 'en' ? 'ar' : 'en') }}" class="chip">{{ __('site.nav.language') }}</a>
         </nav>
@@ -71,6 +82,7 @@
         <div class="row small">
             <a href="{{ route('sections.index') }}">{{ __('site.nav.sections') }}</a>
             <a href="{{ route('formulas.index') }}">{{ __('site.nav.formulas') }}</a>
+            <a href="{{ route('questions.index') }}">{{ __('qa.nav.questions') }}</a>
             <a href="{{ route('people.index') }}">{{ __('site.nav.people') }}</a>
             <a href="{{ route('pages.rules') }}">{{ __('site.footer.rules') }}</a>
         </div>

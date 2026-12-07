@@ -2,9 +2,12 @@
 
 namespace App\Services;
 
+use App\Models\Answer;
 use App\Models\Formula;
+use App\Models\Question;
 use App\Models\Review;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Reputation is earned from real activity only: published formulas, the
@@ -43,6 +46,24 @@ class ReputationService
         $oilsCreated = $user->oils()->count();
         $offersCreated = $user->offers()->count();
 
+        // Q&A: votes on the questions and answers this member wrote, and the
+        // answers other people marked as the one that solved it.
+        $questionVoteScore = (int) DB::table('votes')
+            ->join('questions', 'questions.id', '=', 'votes.votable_id')
+            ->where('votes.votable_type', (new Question)->getMorphClass())
+            ->where('questions.user_id', $user->id)
+            ->sum(DB::raw('case when votes.value > 0 then 5 else -2 end'));
+
+        $answerVoteScore = (int) DB::table('votes')
+            ->join('answers', 'answers.id', '=', 'votes.votable_id')
+            ->where('votes.votable_type', (new Answer)->getMorphClass())
+            ->where('answers.user_id', $user->id)
+            ->sum(DB::raw('case when votes.value > 0 then 10 else -2 end'));
+
+        $questionsAsked = Question::query()->where('user_id', $user->id)->count();
+        $answersWritten = Answer::query()->where('user_id', $user->id)->count();
+        $acceptedAnswers = Answer::query()->where('user_id', $user->id)->where('is_accepted', true)->count();
+
         $reputation = (int) round(
             $published->count() * 10
             + $batches * 6
@@ -52,6 +73,11 @@ class ReputationService
             + $reviewsWritten * 2
             + $oilsCreated * 5
             + $offersCreated * 2
+            + $questionVoteScore
+            + $answerVoteScore
+            + $questionsAsked * 2
+            + $answersWritten * 3
+            + $acceptedAnswers * 15
         );
 
         $user->forceFill([
@@ -60,6 +86,9 @@ class ReputationService
             'reviews_count' => $reviewsWritten,
             'rating_count' => $ratingsCount,
             'rating_avg' => $ratingsCount > 0 ? round($ratingsSum / $ratingsCount, 2) : 0,
+            'questions_count' => $questionsAsked,
+            'answers_count' => $answersWritten,
+            'accepted_answers_count' => $acceptedAnswers,
         ])->save();
     }
 }

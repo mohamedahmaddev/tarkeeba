@@ -17,10 +17,23 @@
         <span class="chip">{{ __('site.person.tiers.'.$person->tier()) }}</span>
         <span class="chip">{{ $person->formulas_count }} {{ __('site.person.formulas_count') }}</span>
         <span class="chip">{{ $person->reviews_count }} {{ __('site.review.plural') }}</span>
+        <span class="chip">{{ $person->questions_count }} {{ __('qa.person.questions') }}</span>
+        <span class="chip">{{ $person->answers_count }} {{ __('qa.person.answers') }}</span>
+        @if ($person->accepted_answers_count > 0)
+            <span class="chip chip-ok">{{ $person->accepted_answers_count }} {{ __('qa.person.accepted') }}</span>
+        @endif
         @if ($person->rating_count > 0)
             <x-stars :value="$person->rating_avg" :count="$person->rating_count" />
         @endif
     </div>
+
+    @if ($person->badges->isNotEmpty())
+        <div class="row mt-2" style="gap:.4rem">
+            @foreach ($person->badges as $badge)
+                <x-badge-pill :badge="$badge" />
+            @endforeach
+        </div>
+    @endif
 
     @if ($person->bio)
         <p class="prose mt-2" dir="auto">{{ $person->bio }}</p>

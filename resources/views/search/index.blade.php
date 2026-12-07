@@ -14,8 +14,8 @@
         <label for="type">{{ __('site.filters.section') }}</label>
         <select id="type" name="type">
             <option value="">{{ __('site.search.all') }}</option>
-            @foreach (['formulas' => 'formula.plural', 'oils' => 'oil.plural', 'people' => 'person.plural'] as $key => $label)
-                <option value="{{ $key }}" @selected($type === $key)>{{ __($label === 'formula.plural' ? 'site.formula.plural' : ($label === 'oil.plural' ? 'site.oil.plural' : 'site.person.plural')) }}</option>
+            @foreach (['questions' => 'qa', 'formulas' => 'formula.plural', 'oils' => 'oil.plural', 'people' => 'person.plural'] as $key => $label)
+                <option value="{{ $key }}" @selected($type === $key)>{{ $label === 'qa' ? __('qa.nav.questions') : __($label === 'formula.plural' ? 'site.formula.plural' : ($label === 'oil.plural' ? 'site.oil.plural' : 'site.person.plural')) }}</option>
             @endforeach
         </select>
     </div>
@@ -35,6 +35,17 @@
     <p class="muted mt-3">{{ __('site.search.placeholder') }}</p>
 @else
     <p class="muted mt-3">{{ __('site.search.results_for') }}: <strong class="gold">{{ $results['term'] }}</strong></p>
+
+    @if (isset($results['questions']) && $results['questions']->isNotEmpty())
+        <section class="mt-2">
+            <div class="section-head"><h2>{{ __('qa.nav.questions') }}</h2></div>
+            <div class="qa-list">
+                @foreach ($results['questions'] as $question)
+                    <x-questions.card :question="$question" />
+                @endforeach
+            </div>
+        </section>
+    @endif
 
     @if ($results['formulas']->isNotEmpty())
         <section class="mt-2">

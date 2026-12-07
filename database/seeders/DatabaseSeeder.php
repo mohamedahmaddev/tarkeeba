@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             CatalogSeeder::class,
             FormulaSeeder::class,
             CommunitySeeder::class,
+            QaSeeder::class,
             ReviewSeeder::class,
             AggregateSeeder::class,
         ]);

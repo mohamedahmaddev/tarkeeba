@@ -1,0 +1,150 @@
+@extends('layouts.app')
+
+@section('title', $question->title)
+
+@section('content')
+<article class="qa-question">
+    <h1>{{ $question->title }}</h1>
+
+    <div class="row-between qa-meta">
+        <div class="row" style="gap:.5rem">
+            <x-author-line :user="$question->user" :date="$question->created_at" :label="__('qa.show.asked')" />
+        </div>
+        <div class="row tiny muted" style="gap:.75rem">
+            <span class="row" style="gap:.25rem"><x-icon name="eye" :size="14" /> {{ $question->views }}</span>
+            <span class="row" style="gap:.25rem"><x-icon name="message" :size="14" /> {{ $question->answers_count }}</span>
+        </div>
+    </div>
+
+    @if ($question->is_seeded)
+        <div class="notice notice-soft"><x-icon name="alert" :size="16" /><span>{{ __('qa.show.sample_notice') }}</span></div>
+    @endif
+
+    <div class="qa-body">
+        <x-vote-box :votable="$question" type="question" :my-vote="$myQuestionVote" />
+        <div class="qa-body-text">
+            <div class="prose" dir="auto">{!! nl2br(e($question->body)) !!}</div>
+
+            @if ($question->formula)
+                <div class="attached-formula">
+                    <span class="tiny muted">{{ __('qa.show.attach_formula') }}</span>
+                    <a href="{{ $question->formula->url() }}" class="row" style="gap:.35rem">
+                        <x-icon name="flask" :size="15" /> {{ $question->formula->title }}
+                    </a>
+                </div>
+            @endif
+
+            <div class="row" style="gap:.4rem;margin-block-start:.75rem">
+                @foreach ($question->tags as $tag)
+                    <x-tag-chip :tag="$tag" />
+                @endforeach
+            </div>
+
+            <div class="row tiny mt-2" style="gap:.75rem">
+                <x-share :title="$question->title" :url="$question->url()" />
+                @auth
+                    @if ((int) auth()->id() === (int) $question->user_id || auth()->user()->isAdmin())
+                        <a class="btn btn-plain btn-sm" href="{{ route('questions.edit', $question->slug) }}"><x-icon name="edit" :size="14" /> {{ __('site.actions.edit') }}</a>
+                        <form method="post" action="{{ route('questions.destroy', $question->slug) }}" onsubmit="return confirm('{{ __('qa.show.delete_confirm') }}')">
+                            @csrf @method('delete')
+                            <button class="btn btn-plain btn-sm" type="submit"><x-icon name="trash" :size="14" /> {{ __('site.actions.delete') }}</button>
+                        </form>
+                    @endif
+                @endauth
+            </div>
+        </div>
+    </div>
+</article>
+
+<section class="mt-4">
+    <div class="section-head">
+        <h2>{{ __('qa.show.answers') }} <span class="muted">({{ $answers->count() }})</span></h2>
+    </div>
+
+    @forelse ($answers as $answer)
+        <article class="qa-answer {{ $answer->is_accepted ? 'is-accepted' : '' }}" id="answer-{{ $answer->id }}">
+            @if ($answer->is_accepted)
+                <div class="accepted-banner">
+                    <x-icon name="check-circle" :size="16" /> {{ __('qa.show.accepted') }}
+                </div>
+            @endif
+            <div class="qa-body">
+                <x-vote-box :votable="$answer" type="answer" :my-vote="$myAnswerVotes[$answer->id] ?? 0" />
+                <div class="qa-body-text">
+                    <div class="prose" dir="auto">{!! nl2br(e($answer->body)) !!}</div>
+
+                    @if ($answer->formula)
+                        <div class="attached-formula">
+                            <span class="tiny muted">{{ __('qa.show.attach_formula') }}</span>
+                            <a href="{{ $answer->formula->url() }}" class="row" style="gap:.35rem">
+                                <x-icon name="flask" :size="15" /> {{ $answer->formula->title }}
+                            </a>
+                        </div>
+                    @endif
+
+                    <div class="row-between mt-2">
+                        <x-author-line :user="$answer->user" :date="$answer->created_at" />
+                        <div class="row tiny" style="gap:.5rem">
+                            @if ($answer->is_seeded)
+                                <span class="chip chip-soft">sample</span>
+                            @endif
+                            @if ($canAccept)
+                                <form method="post" action="{{ route('answers.accept', ['question' => $question->slug, 'answer' => $answer->id]) }}">
+                                    @csrf
+                                    <button class="btn btn-sm {{ $answer->is_accepted ? 'btn-ghost' : 'btn-gold' }}" type="submit">
+                                        <x-icon name="check" :size="14" />
+                                        {{ $answer->is_accepted ? __('qa.show.unaccept') : __('qa.show.accept') }}
+                                    </button>
+                                </form>
+                            @endif
+                            @auth
+                                @if ((int) auth()->id() === (int) $answer->user_id || auth()->user()->isAdmin())
+                                    <form method="post" action="{{ route('answers.destroy', $answer->id) }}" onsubmit="return confirm('{{ __('qa.show.delete_confirm') }}')">
+                                        @csrf @method('delete')
+                                        <button class="btn btn-plain btn-sm" type="submit"><x-icon name="trash" :size="13" /></button>
+                                    </form>
+                                @endif
+                            @endauth
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    @empty
+        <p class="muted">{{ __('qa.show.no_answers') }}</p>
+    @endforelse
+
+    <div class="card mt-3" id="answer-form">
+        <h3>{{ __('qa.show.your_answer') }}</h3>
+        @auth
+            <form method="post" action="{{ route('answers.store', $question->slug) }}">
+                @csrf
+                <div class="field">
+                    <textarea name="body" rows="6" required minlength="20" placeholder="{{ __('qa.show.answer_placeholder') }}">{{ old('body') }}</textarea>
+                    @error('body') <div class="error">{{ $message }}</div> @enderror
+                </div>
+                <div class="field">
+                    <label for="formula_slug">{{ __('qa.show.formula_pick') }}</label>
+                    <input id="formula_slug" name="formula_slug" value="{{ old('formula_slug') }}" placeholder="slug">
+                    <div class="tiny muted">{{ __('qa.show.attach_formula_hint') }}</div>
+                </div>
+                <button class="btn btn-gold" type="submit">{{ __('qa.show.post_answer') }}</button>
+            </form>
+        @else
+            <p class="muted">{{ __('qa.show.login_to_answer') }}</p>
+            <a class="btn btn-gold" href="{{ route('login') }}">{{ __('site.nav.login') }}</a>
+        @endauth
+    </div>
+</section>
+
+@if ($related->isNotEmpty())
+    <section class="mt-4">
+        <div class="section-head"><h2>{{ __('qa.show.related') }}</h2></div>
+        <div class="qa-list">
+            @foreach ($related as $item)
+                <x-questions.card :question="$item" />
+            @endforeach
+        </div>
+    </section>
+@endif
+@endsection

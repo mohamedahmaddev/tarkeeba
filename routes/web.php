@@ -12,6 +12,8 @@ use App\Http\Controllers\Admin\UserAdminController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\BatchController;
+use App\Http\Controllers\AnswerController;
+use App\Http\Controllers\EnglishPathController;
 use App\Http\Controllers\ExperimentController;
 use App\Http\Controllers\FormulaController;
 use App\Http\Controllers\LookupController;
@@ -19,6 +21,9 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HouseController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\OilController;
+use App\Http\Controllers\QuestionController;
+use App\Http\Controllers\TagController;
+use App\Http\Controllers\VoteController;
 use App\Http\Controllers\PersonController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ReviewController;
@@ -29,6 +34,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/lang/{locale}', [LocaleController::class, 'update'])->name('locale.update');
+
+// A shareable English URL: /en and /en/anything land on the same page in English.
+Route::get('/en/{path?}', EnglishPathController::class)->where('path', '.*')->name('english.path');
+
+Route::get('/questions', [QuestionController::class, 'index'])->name('questions.index');
+Route::get('/questions/{question}', [QuestionController::class, 'show'])->name('questions.show');
+Route::get('/tags', [TagController::class, 'index'])->name('tags.index');
+Route::get('/tags/{tag}', [TagController::class, 'show'])->name('tags.show');
 
 Route::get('/sections', [SectionController::class, 'index'])->name('sections.index');
 Route::get('/sections/{slug}', [SectionController::class, 'show'])->name('sections.show');
@@ -84,6 +97,18 @@ Route::middleware(['auth', 'not-banned'])->group(function () {
 
     Route::get('/houses/create/new', [HouseController::class, 'create'])->name('houses.create');
     Route::post('/houses', [HouseController::class, 'store'])->middleware('throttle:posting')->name('houses.store');
+
+    Route::get('/questions/create/new', [QuestionController::class, 'create'])->name('questions.create');
+    Route::post('/questions', [QuestionController::class, 'store'])->middleware('throttle:posting')->name('questions.store');
+    Route::get('/questions/{question}/edit', [QuestionController::class, 'edit'])->name('questions.edit');
+    Route::put('/questions/{question}', [QuestionController::class, 'update'])->middleware('throttle:posting')->name('questions.update');
+    Route::delete('/questions/{question}', [QuestionController::class, 'destroy'])->name('questions.destroy');
+
+    Route::post('/questions/{question}/answers', [AnswerController::class, 'store'])->middleware('throttle:posting')->name('answers.store');
+    Route::post('/questions/{question}/answers/{answer}/accept', [AnswerController::class, 'accept'])->name('answers.accept');
+    Route::delete('/answers/{answer}', [AnswerController::class, 'destroy'])->name('answers.destroy');
+
+    Route::post('/votes/{type}/{id}', VoteController::class)->middleware('throttle:reviews')->name('votes.store');
 
     Route::post('/reviews/{type}/{id}', [ReviewController::class, 'store'])->middleware('throttle:reviews')->name('reviews.store');
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');

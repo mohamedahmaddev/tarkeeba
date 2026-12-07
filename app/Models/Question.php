@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Support\Str;
+
+class Question extends Model
+{
+    protected $fillable = [
+        'user_id', 'title', 'slug', 'body', 'formula_id', 'views',
+        'votes_count', 'answers_count', 'accepted_answer_id', 'is_seeded',
+        'status', 'last_activity_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_seeded' => 'boolean',
+            'views' => 'integer',
+            'votes_count' => 'integer',
+            'answers_count' => 'integer',
+            'last_activity_at' => 'datetime',
+        ];
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function formula(): BelongsTo
+    {
+        return $this->belongsTo(Formula::class);
+    }
+
+    public function answers(): HasMany
+    {
+        return $this->hasMany(Answer::class);
+    }
+
+    public function acceptedAnswer(): BelongsTo
+    {
+        return $this->belongsTo(Answer::class, 'accepted_answer_id');
+    }
+
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class);
+    }
+
+    public function votes(): MorphMany
+    {
+        return $this->morphMany(Vote::class, 'votable');
+    }
+
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query->where('status', 'published');
+    }
+
+    public function url(): string
+    {
+        return route('questions.show', $this->slug);
+    }
+
+    public function excerpt(int $limit = 180): string
+    {
+        return Str::limit(trim(preg_replace('/\s+/u', ' ', strip_tags((string) $this->body))), $limit);
+    }
+
+    /** Answers with the accepted one first, then by score. */
+    public function orderedAnswers()
+    {
+        return $this->answers()
+            ->with(['user.badges', 'formula'])
+            ->orderByDesc('is_accepted')
+            ->orderByDesc('votes_count')
+            ->orderBy('id')
+            ->get();
+    }
+}

@@ -19,7 +19,7 @@
         return $canonical.(str_contains($canonical, '?') ? '&' : '?').'lang='.$lang;
     };
 
-    $ogImage = $seo['image'] ?? url('/assets/og-default.png');
+    $ogImage = $seo['image'] ?? url($locale === 'en' ? '/assets/og-default-en.png' : '/assets/og-default.png');
     $ogType = $seo['type'] ?? 'website';
     $jsonLd = $seo['jsonld'] ?? [];
 

@@ -61,3 +61,42 @@
         });
     }
 })();
+
+// Votes: submit in place so the page does not jump.
+(function () {
+    document.addEventListener('submit', function (event) {
+        const form = event.target.closest('[data-vote-form]');
+        if (!form || !window.fetch) return;
+
+        event.preventDefault();
+        const box = form.closest('[data-vote-box]');
+        const button = event.submitter;
+        const value = button ? button.value : '1';
+
+        fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': form.querySelector('input[name="_token"]').value,
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ value: Number(value) }),
+            credentials: 'same-origin',
+        })
+            .then(function (response) {
+                if (!response.ok) throw new Error('vote failed');
+                return response.json();
+            })
+            .then(function (data) {
+                if (!box) return;
+                const count = box.querySelector('[data-vote-count]');
+                if (count) count.textContent = data.count;
+                box.querySelectorAll('.vote-btn').forEach(function (btn) {
+                    btn.classList.toggle('is-on', Number(btn.value) === Number(data.value));
+                });
+            })
+            .catch(function () {
+                form.submit();
+            });
+    });
+})();

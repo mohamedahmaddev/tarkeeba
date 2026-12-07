@@ -49,6 +49,8 @@ class AppServiceProvider extends ServiceProvider
             'attribute' => AttributeValue::class,
             'revision' => \App\Models\Revision::class,
             'source' => \App\Models\Source::class,
+            'question' => \App\Models\Question::class,
+            'answer' => \App\Models\Answer::class,
         ]);
 
         RateLimiter::for('posting', function (Request $request) {

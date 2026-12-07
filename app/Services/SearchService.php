@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\House;
+use App\Models\Question;
 use App\Models\Section;
 use App\Repositories\Contracts\FormulaRepositoryInterface;
 use App\Repositories\Contracts\OilRepositoryInterface;
@@ -19,7 +20,7 @@ class SearchService
     ) {}
 
     /**
-     * @return array{term: string, formulas: Collection, oils: Collection, people: Collection, houses: Collection}
+     * @return array{term: string, questions: Collection, formulas: Collection, oils: Collection, people: Collection, houses: Collection}
      */
     public function run(string $term, ?string $type = null, ?Section $section = null): array
     {
@@ -27,7 +28,7 @@ class SearchService
         $empty = new Collection;
 
         if ($term === '') {
-            return ['term' => '', 'formulas' => $empty, 'oils' => $empty, 'people' => $empty, 'houses' => $empty];
+            return ['term' => '', 'questions' => $empty, 'formulas' => $empty, 'oils' => $empty, 'people' => $empty, 'houses' => $empty];
         }
 
         $sectionIds = $section?->descendantIds() ?? [];
@@ -35,6 +36,19 @@ class SearchService
         $formulas = $this->formulas->paginate(['q' => $term, 'section_ids' => $sectionIds], 20)->getCollection();
         $oils = $this->oils->paginate(['q' => $term, 'section_ids' => $sectionIds], 20)->getCollection();
         $people = $this->users->search($term, 12);
+
+        $questions = Question::query()
+            ->published()
+            ->where(function (Builder $query) use ($term) {
+                $like = '%'.mb_strtolower($term).'%';
+                $query->whereRaw('lower(title) like ?', [$like])
+                    ->orWhereRaw('lower(body) like ?', [$like])
+                    ->orWhereHas('answers', fn ($answers) => $answers->whereRaw('lower(body) like ?', [$like]));
+            })
+            ->with(['user', 'tags'])
+            ->orderByDesc('votes_count')
+            ->limit(15)
+            ->get();
 
         $like = '%'.mb_strtolower($term).'%';
         $houses = House::query()
@@ -46,10 +60,11 @@ class SearchService
             ->get();
 
         return match ($type) {
-            'formulas' => ['term' => $term, 'formulas' => $formulas, 'oils' => $empty, 'people' => $empty, 'houses' => $empty],
-            'oils' => ['term' => $term, 'formulas' => $empty, 'oils' => $oils, 'people' => $empty, 'houses' => $empty],
-            'people' => ['term' => $term, 'formulas' => $empty, 'oils' => $empty, 'people' => $people, 'houses' => $empty],
-            default => ['term' => $term, 'formulas' => $formulas, 'oils' => $oils, 'people' => $people, 'houses' => $houses],
+            'questions' => ['term' => $term, 'questions' => $questions, 'formulas' => $empty, 'oils' => $empty, 'people' => $empty, 'houses' => $empty],
+            'formulas' => ['term' => $term, 'questions' => $empty, 'formulas' => $formulas, 'oils' => $empty, 'people' => $empty, 'houses' => $empty],
+            'oils' => ['term' => $term, 'questions' => $empty, 'formulas' => $empty, 'oils' => $oils, 'people' => $empty, 'houses' => $empty],
+            'people' => ['term' => $term, 'questions' => $empty, 'formulas' => $empty, 'oils' => $empty, 'people' => $people, 'houses' => $empty],
+            default => ['term' => $term, 'questions' => $questions, 'formulas' => $formulas, 'oils' => $oils, 'people' => $people, 'houses' => $houses],
         };
     }
 }

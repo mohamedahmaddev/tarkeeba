@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Batch;
 use App\Models\Formula;
+use App\Models\Question;
 use App\Models\House;
 use App\Models\Oil;
 use App\Models\Section;
+use App\Models\Tag;
 use App\Models\User;
 use Illuminate\Http\Response;
 
@@ -23,6 +26,8 @@ class SitemapController extends Controller
             route('houses.index'),
             route('people.index'),
             route('pages.rules'),
+            route('questions.index'),
+            route('tags.index'),
         ];
 
         foreach ($static as $url) {
@@ -39,6 +44,26 @@ class SitemapController extends Controller
 
         foreach (Formula::query()->published()->get() as $formula) {
             $urls[] = ['loc' => $formula->url(), 'lastmod' => $formula->updated_at?->toDateString(), 'priority' => '0.9'];
+        }
+
+        foreach (Batch::query()->with('formula')->whereHas('formula')->get() as $batch) {
+            if (! $batch->formula) {
+                continue;
+            }
+
+            $urls[] = [
+                'loc' => route('batches.show', ['formula' => $batch->formula->slug, 'batchSlug' => $batch->slug]),
+                'lastmod' => $batch->updated_at?->toDateString(),
+                'priority' => '0.8',
+            ];
+        }
+
+        foreach (Question::query()->published()->get() as $question) {
+            $urls[] = ['loc' => $question->url(), 'lastmod' => $question->updated_at?->toDateString(), 'priority' => '0.7'];
+        }
+
+        foreach (Tag::query()->get() as $tag) {
+            $urls[] = ['loc' => $tag->url(), 'lastmod' => $tag->updated_at?->toDateString(), 'priority' => '0.4'];
         }
 
         foreach (House::query()->get() as $house) {
@@ -64,6 +89,7 @@ class SitemapController extends Controller
             'Disallow: /register',
             'Disallow: /search',
             'Disallow: /lang/',
+            'Disallow: /questions/create',
             '',
             'Sitemap: '.url('/sitemap.xml'),
             '',
