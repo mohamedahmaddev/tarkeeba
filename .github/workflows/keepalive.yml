@@ -1,0 +1,25 @@
+name: keepalive
+
+# Render's free plan sleeps the service after a quiet period, and the first
+# visitor then waits through migrations and seeders while the platform answers
+# 500. One light request every ten minutes keeps the container awake.
+# GitHub does not bill Actions minutes for scheduled runs on public repos.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the health endpoint
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 https://tarkeeba.onrender.com/up || echo 000)
+            echo "attempt $i -> $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 30
+          done
+          exit 0
