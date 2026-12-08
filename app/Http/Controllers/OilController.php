@@ -44,6 +44,7 @@ class OilController extends Controller
             'oils' => $this->oils->paginate($filters),
             'filters' => $filters,
             'families' => Oil::query()->published()->whereNotNull('family')->distinct()->orderBy('family')->pluck('family'),
+            'aliases' => \App\Support\OilAliases::expand($filters['q']),
         ]);
     }
 

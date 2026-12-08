@@ -3,6 +3,7 @@
 namespace App\Repositories\Eloquent;
 
 use App\Models\Oil;
+use App\Support\OilAliases;
 use App\Models\Section;
 use App\Repositories\Contracts\OilRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -25,11 +26,19 @@ class EloquentOilRepository implements OilRepositoryInterface
 
         if (! empty($filters['q'])) {
             $like = '%'.mb_strtolower(trim((string) $filters['q'])).'%';
-            $query->where(function (Builder $inner) use ($like) {
+            $aliases = OilAliases::expand((string) $filters['q']);
+
+            $query->where(function (Builder $inner) use ($like, $aliases) {
                 $inner->whereRaw('lower(name) like ?', [$like])
                     ->orWhereRaw('lower(coalesce(name_en, \'\')) like ?', [$like])
                     ->orWhereRaw('lower(coalesce(origin, \'\')) like ?', [$like])
                     ->orWhereRaw('lower(coalesce(cas, \'\')) like ?', [$like]);
+
+                foreach ($aliases as $alias) {
+                    $aliasLike = '%'.mb_strtolower($alias).'%';
+                    $inner->orWhereRaw('lower(name) like ?', [$aliasLike])
+                        ->orWhereRaw('lower(coalesce(name_en, \'\')) like ?', [$aliasLike]);
+                }
             });
         }
 

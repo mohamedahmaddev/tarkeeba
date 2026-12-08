@@ -49,7 +49,12 @@
     <button class="btn btn-ghost" type="submit">{{ __('site.actions.filter') }}</button>
 </form>
 
-<p class="small muted mt-3">{{ __('site.filters.results', ['count' => number_format($oils->total())]) }}</p>
+<p class="small muted mt-3">
+    {{ __('site.filters.results', ['count' => number_format($oils->total())]) }}
+    @if (! empty($aliases))
+        <span class="muted">— {{ __('site.filters.also_searching', ['terms' => implode(' · ', $aliases)]) }}</span>
+    @endif
+</p>
 
 <div class="grid grid-3">
     @forelse ($oils as $oil)

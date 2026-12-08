@@ -249,6 +249,7 @@ return [
         'scope_offers' => 'Sold in Egypt',
         'scope_reference' => 'Reference only',
         'results' => ':count results',
+        'also_searching' => 'also searching for: :terms',
     ],
     'admin' => [
         'title' => 'Admin',

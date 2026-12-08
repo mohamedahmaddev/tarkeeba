@@ -249,6 +249,7 @@ return [
         'scope_offers' => 'زيوت بتتباع في مصر',
         'scope_reference' => 'مراجع بس',
         'results' => ':count نتيجة',
+        'also_searching' => 'بندور كمان على: :terms',
     ],
     'admin' => [
         'title' => 'لوحة الإدارة',
