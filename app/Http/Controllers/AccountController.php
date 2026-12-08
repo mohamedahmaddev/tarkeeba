@@ -21,6 +21,10 @@ class AccountController extends Controller
      * to the account by a foreign key cascade; comments are attached by type
      * and id, so they are removed here instead of being left pointing at a
      * thread that no longer exists.
+     *
+     * Known follow-up, recorded in docs/follow-ups.md: once real members are
+     * on the site, this should anonymise the account and keep the threads
+     * rather than deleting other people's answers and comments with them.
      */
     public function destroy(Request $request): RedirectResponse
     {
