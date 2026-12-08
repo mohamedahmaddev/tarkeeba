@@ -48,10 +48,16 @@ class ImportEwPerfumes extends Command
         while (($row = fgetcsv($handle)) !== false) {
             $data = array_combine($header, $row);
             $slug = trim((string) ($data['slug'] ?? ''));
-            $name = trim((string) ($data['name'] ?? ''));
+            $name = trim(html_entity_decode((string) ($data['name'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
 
             if ($slug === '' || $name === '') {
                 continue;
+            }
+
+            $inspired = trim((string) ($data['inspired_by'] ?? ''));
+
+            if ($inspired !== '' && $inspired === $name) {
+                $inspired = '';
             }
 
             $oil = Oil::query()->firstOrNew(['slug' => $slug]);
@@ -66,7 +72,7 @@ class ImportEwPerfumes extends Command
             $oil->fill([
                 'name' => $name,
                 'kind' => ($data['kind'] ?? 'clone') === 'raw' ? 'raw' : 'clone',
-                'inspired_by' => trim((string) ($data['inspired_by'] ?? '')) !== '' ? trim((string) $data['inspired_by']) : null,
+                'inspired_by' => $inspired !== '' ? $inspired : null,
                 'section_id' => $section->id,
                 'is_published' => true,
             ]);

@@ -54,13 +54,21 @@ class ImportHamedOils extends Command
                 continue;
             }
 
+            $name = trim(html_entity_decode((string) ($data['name'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            $inspired = trim((string) ($data['inspired_by'] ?? ''));
+
+            // A row whose "inspired by" repeats its own name tells the reader nothing.
+            if ($inspired !== '' && $inspired === $name) {
+                $inspired = '';
+            }
+
             $oil = Oil::query()->firstOrNew(['slug' => $slug]);
             $exists = $oil->exists;
 
             $oil->fill([
-                'name' => trim((string) $data['name']),
+                'name' => $name,
                 'kind' => ($data['kind'] ?? 'raw') === 'raw' ? 'raw' : 'clone',
-                'inspired_by' => ($data['inspired_by'] ?? '') !== '' ? trim((string) $data['inspired_by']) : null,
+                'inspired_by' => $inspired !== '' ? $inspired : null,
                 'section_id' => $section->id,
                 'is_published' => true,
             ]);

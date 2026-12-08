@@ -34,7 +34,12 @@
     </div>
     @if (($oil->kind ?? 'raw') === 'clone')
         <p class="small muted" style="margin:.6rem 0 0" dir="auto">
-            تركيب (جوكر) مستوحى من عطر <strong>{{ $oil->inspired_by ?: $oil->displayName() }}</strong>، مش النسخة الأصلية.
+            @if ($oil->inspired_by && $oil->inspired_by !== $oil->name)
+                تركيب (جوكر) مستوحى من عطر <strong>{{ $oil->inspired_by }}</strong>، مش النسخة الأصلية.
+                الاسم اللي فوق هو اسم التركيبة زي ما بتتباع في المحلات المصرية، مش منتج من الشركة الأصلية.
+            @else
+                تركيب (جوكر) على غرار عطر معروف، مش النسخة الأصلية ولا منتج من الشركة اللي عملت العطر الأصلي.
+            @endif
         </p>
     @endif
     @if ($oil->description)
