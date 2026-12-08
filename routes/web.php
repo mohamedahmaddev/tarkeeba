@@ -185,6 +185,7 @@ Route::get('/makers', [\App\Http\Controllers\MakerController::class, 'index'])->
 Route::get('/makers/{slug}', [\App\Http\Controllers\MakerController::class, 'show'])->name('makers.show');
 Route::post('/makers/{slug}/reviews', [\App\Http\Controllers\MakerController::class, 'review'])->middleware('auth')->name('makers.review');
 Route::delete('/makers/{slug}/reviews', [\App\Http\Controllers\MakerController::class, 'deleteReview'])->middleware('auth')->name('makers.review.delete');
+Route::post('/account/delete', [\App\Http\Controllers\AccountController::class, 'destroy'])->middleware('auth')->name('account.delete');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
