@@ -77,6 +77,12 @@
 
         <div class="row" style="gap:.4rem">
             @auth
+                @php $unread = auth()->user()->unreadNotifications()->count(); @endphp
+                <a class="btn btn-plain btn-sm" href="{{ route('notifications.index') }}">
+                    <x-icon name="message" :size="15" />
+                    {{ __('site.notify.short') }}@if ($unread > 0) ({{ $unread }})@endif
+                </a>
+                <a class="btn btn-ghost btn-sm" href="{{ route('saved.index') }}">{{ __('site.save.short') }}</a>
                 <a class="btn btn-ghost btn-sm" href="{{ auth()->user()->url() }}">{{ __('site.nav.profile') }}</a>
                 @if (auth()->user()->isAdmin())
                     <a class="btn btn-plain btn-sm" href="{{ route('admin.dashboard') }}">{{ __('site.nav.admin') }}</a>

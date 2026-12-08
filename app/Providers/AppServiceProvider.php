@@ -38,6 +38,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        foreach ([\App\Models\Question::class, \App\Models\Answer::class, \App\Models\Formula::class] as $model) {
+            $model::created(function ($entity) {
+                app(\App\Services\FollowerNotifier::class)->handle($entity);
+            });
+        }
+
         Relation::enforceMorphMap([
             'formula' => Formula::class,
             'oil' => Oil::class,
@@ -51,6 +57,7 @@ class AppServiceProvider extends ServiceProvider
             'source' => \App\Models\Source::class,
             'question' => \App\Models\Question::class,
             'answer' => \App\Models\Answer::class,
+            'user' => \App\Models\User::class,
         ]);
 
         RateLimiter::for('posting', function (Request $request) {

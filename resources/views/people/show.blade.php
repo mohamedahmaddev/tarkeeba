@@ -39,7 +39,7 @@
         <p class="prose mt-2" dir="auto">{{ $person->bio }}</p>
     @endif
 
-    <div class="mt-2"><x-share :title="$person->name" /></div>
+    <div class="mt-2 row" style="gap:.5rem"><x-follow-button :user="$person" /><x-share :title="$person->name" /></div>
 
     <div class="tiny muted mt-2">{{ __('site.person.joined') }} {{ $person->created_at?->isoFormat('LL') }}</div>
 </div>

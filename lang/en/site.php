@@ -419,6 +419,7 @@ return [
     ],
 
     'save' => [
+        'short' => 'Saved',
         'title' => 'Saved',
         'lead' => 'The formulas and questions you saved are here.',
         'save_label' => 'Save',
@@ -427,6 +428,24 @@ return [
         'removed' => 'Removed from your list.',
         'empty_formulas' => 'No saved formulas yet.',
         'empty_questions' => 'No saved questions yet.',
+    ],
+
+    'follow' => [
+        'follow' => 'Follow',
+        'following' => 'Following',
+        'done' => 'You are now following this person.',
+        'stopped' => 'You stopped following this person.',
+        'self' => 'You cannot follow yourself.',
+    ],
+
+    'notify' => [
+        'title' => 'Notifications',
+        'lead' => 'When someone you follow posts a question, an answer or a formula, it shows up here.',
+        'short' => 'Alerts',
+        'clear' => 'Clear all',
+        'empty' => 'No notifications yet.',
+        'cleared' => 'Notifications cleared.',
+        'kinds' => ['question' => 'posted a new question', 'answer' => 'answered a question', 'formula' => 'published a new formula'],
     ],
 
     'misc' => [

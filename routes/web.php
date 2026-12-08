@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\ReviewModerationController;
 use App\Http\Controllers\Admin\SectionAdminController;
 use App\Http\Controllers\Admin\UserAdminController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\FollowController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\SaveController;
 use App\Http\Controllers\SavedController;
 use App\Http\Controllers\Auth\NewPasswordController;
@@ -87,6 +89,9 @@ Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->midd
 Route::middleware('auth')->group(function () {
     Route::get('/saved', [SavedController::class, 'index'])->name('saved.index');
     Route::post('/saves/{type}/{id}', [SaveController::class, 'toggle'])->middleware('throttle:reviews')->name('saves.toggle');
+    Route::post('/follow/{user}', [FollowController::class, 'toggle'])->middleware('throttle:reviews')->name('follows.toggle');
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/clear', [NotificationController::class, 'clear'])->name('notifications.clear');
 });
 
 Route::middleware(['auth', 'not-banned'])->group(function () {
