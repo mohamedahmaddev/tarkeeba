@@ -37,6 +37,9 @@
             @if ($maker->name_en)
                 <p class="muted" style="margin:0 0 .5rem;font-size:.85rem">{{ $maker->name_en }}</p>
             @endif
+            <p style="margin:0 0 .5rem;font-size:.8rem">
+                <span class="chip">{{ $maker->kind === 'shop' ? 'محل / تاجر' : 'براند' }}</span>
+            </p>
             @if ($maker->known_for)
                 <p style="margin:0 0 .5rem">{{ $maker->known_for }}</p>
             @endif
@@ -44,7 +47,8 @@
             <p class="muted" style="margin:.5rem 0 0;font-size:.85rem">
                 {{ $makerArea['name'] ?? 'أونلاين' }} ·
                 {{ $maker->reviews_count > 0 ? $maker->reviews_count.' تقييم' : 'لسه مفيش تقييمات' }}
-                · {{ count($maker->sources ?? []) }} مصدر
+                @php($sourcedCount = collect($maker->sources ?? [])->whereNotNull('url')->count())
+                · {{ $sourcedCount > 0 ? $sourcedCount.' مصدر' : 'بترشيح من صاحب الموقع' }}
             </p>
         </article>
     @empty

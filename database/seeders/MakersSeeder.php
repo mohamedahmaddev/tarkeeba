@@ -108,6 +108,43 @@ class MakersSeeder extends Seeder
             $makers[] = $entry;
         }
 
+        // Shops and traders: the businesses that actually sit in the perfume
+        // streets. Kind is separate from brands so "صنّاع" is never blurred.
+        $fragguide = ['label' => 'دليل شركات زيوت العطور في مصر', 'url' => 'https://www.fragguide.com/2020/08/fragrance-companies-in-egypt-1.html'];
+        $ownerPick = ['label' => 'بترشيح من صاحب الموقع', 'url' => null];
+
+        $shops = [
+            ['slug' => 'hamed-perfumes', 'name' => 'حامد للعطور', 'name_en' => 'Hamed', 'area_slug' => 'al-game3-al-ahmar',
+                'bio' => "من المحلات اللي دليل شركات الزيوت بذكرها في شارع الجامع الأحمر، ومذكور إنها موزع لبيوت زيوت فرنسية وألمانية.",
+                'known_for' => 'تاجر زيوت في شارع الجامع الأحمر.', 'sources' => [$fragguide]],
+            ['slug' => 'matwaa-perfumes', 'name' => 'مطاوع للعطور', 'name_en' => 'Matwaa', 'area_slug' => 'al-game3-al-ahmar',
+                'bio' => "محل في شارع الجامع الأحمر، والدليل بيذكره كموزع لبيت زيوت فرنسي.",
+                'known_for' => 'تاجر زيوت في شارع الجامع الأحمر.', 'sources' => [$fragguide]],
+            ['slug' => 'makkah-perfumes', 'name' => 'عطور مكة المكرمة', 'name_en' => 'Makkah Perfumes', 'area_slug' => 'al-game3-al-ahmar',
+                'bio' => "من المحلات اللي الدليل بيذكرها في شارع الجامع الأحمر، وبيذكرها كموزع لأكتر من بيت زيوت.",
+                'known_for' => 'تاجر زيوت في شارع الجامع الأحمر.', 'sources' => [$fragguide]],
+            ['slug' => 'bahbah-perfumes', 'name' => 'عطور بحبح', 'name_en' => 'Bahbah', 'area_slug' => 'al-game3-al-ahmar',
+                'bio' => "محل في شارع الجامع الأحمر، والدليل بيذكره كموزع لبيوت زيوت فرنسية وإسبانية.",
+                'known_for' => 'تاجر زيوت في شارع الجامع الأحمر.', 'sources' => [$fragguide]],
+            ['slug' => 'mawardi-perfumes', 'name' => 'عطور الماوردي', 'name_en' => 'Mawardi', 'area_slug' => 'el-azhar',
+                'bio' => "الدليل بيذكر عطور الماوردي في الأزهر كموزع لبيت زيوت فرنسي.",
+                'known_for' => 'تاجر زيوت في الأزهر.', 'sources' => [$fragguide]],
+            ['slug' => 'elsherkasy', 'name' => 'الشركسي', 'name_en' => null, 'area_slug' => 'al-game3-al-ahmar',
+                'bio' => "من المحلات اللي صاحب الموقع ذكرها بنفسه في شارع الجامع الأحمر. لسه مفيش مصدر عام بنقدر نشاور عليه، فالسطر ده بترشيحه هو مش مصدر خارجي.",
+                'known_for' => 'تاجر في شارع الجامع الأحمر (بترشيح من صاحب الموقع).', 'sources' => [$ownerPick]],
+            ['slug' => 'shahenda', 'name' => 'شاهندة', 'name_en' => null, 'area_slug' => 'al-game3-al-ahmar',
+                'bio' => "من المحلات اللي صاحب الموقع ذكرها بنفسه في شارع الجامع الأحمر. لسه مفيش مصدر عام، والسطر ده بترشيحه هو.",
+                'known_for' => 'تاجر في شارع الجامع الأحمر (بترشيح من صاحب الموقع).', 'sources' => [$ownerPick]],
+            ['slug' => 'arwa', 'name' => 'أروى', 'name_en' => null, 'area_slug' => 'al-game3-al-ahmar',
+                'bio' => "من المحلات اللي صاحب الموقع ذكرها بنفسه في شارع الجامع الأحمر. لسه مفيش مصدر عام، والسطر ده بترشيحه هو.",
+                'known_for' => 'تاجر في شارع الجامع الأحمر (بترشيح من صاحب الموقع).', 'sources' => [$ownerPick]],
+        ];
+
+        foreach ($shops as $shop) {
+            $shop['kind'] = 'shop';
+            $makers[] = $shop;
+        }
+
         foreach ($makers as $maker) {
             Maker::query()->updateOrCreate(
                 ['slug' => $maker['slug']],

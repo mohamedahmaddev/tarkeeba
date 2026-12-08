@@ -8,7 +8,7 @@
         <h1 style="margin-block-end:.15rem">{{ $maker->name }}</h1>
         <p class="muted" style="margin:0">
             @if ($maker->name_en){{ $maker->name_en }} · @endif
-            براند مصري
+            {{ $maker->kind === 'shop' ? 'محل / تاجر عطور' : 'براند مصري' }}
             @if ($area) · <a href="{{ route('pages.areas') }}">{{ $area['name'] }}</a>@endif
         </p>
     </div>
@@ -27,7 +27,12 @@
         <p class="muted" style="margin:1rem 0 0;font-size:.85rem">
             المصادر:
             @foreach ($maker->sources as $source)
-                <a href="{{ $source['url'] }}" target="_blank" rel="noopener nofollow">{{ $source['label'] }}</a>@if (! $loop->last) · @endif
+                @if (! empty($source['url']))
+                    <a href="{{ $source['url'] }}" target="_blank" rel="noopener nofollow">{{ $source['label'] }}</a>
+                @else
+                    <span>{{ $source['label'] }}</span>
+                @endif
+                @if (! $loop->last) · @endif
             @endforeach
         </p>
     @endif
