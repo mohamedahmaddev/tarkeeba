@@ -47,6 +47,8 @@
     @endif
 </div>
 
+@include('oils._codes', ['oil' => $oil])
+
 @if (($oil->kind ?? 'raw') === 'clone')
     @include('oils._clone-houses', ['cloneHouses' => \App\Support\CloneHouses::for($oil)])
 @endif

@@ -144,6 +144,7 @@ class QuestionController extends Controller
             'formula' => $request->string('formula')->toString() !== ''
                 ? Formula::query()->where('slug', $request->string('formula')->toString())->first()
                 : null,
+            'codeName' => $request->string('code')->toString() ?: null,
             'seo' => ['title' => __('qa.form.title'), 'noindex' => true],
         ]);
     }

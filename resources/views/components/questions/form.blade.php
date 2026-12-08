@@ -1,4 +1,4 @@
-@props(['question' => null, 'formulaSlug' => null])
+@props(['question' => null, 'formulaSlug' => null, 'codeName' => null])
 @php
     $editing = $question !== null;
     $action = $editing ? route('questions.update', $question->slug) : route('questions.store');
@@ -30,7 +30,7 @@
 
     <div class="field">
         <label for="title">{{ __('qa.form.title_label') }}</label>
-        <input id="title" name="title" required minlength="10" maxlength="180" value="{{ old('title', $question->title ?? '') }}">
+        <input id="title" name="title" required minlength="10" maxlength="180" value="{{ old('title', $question->title ?? ($codeName ? $codeName.' — ' : '')) }}">
         <div class="tiny muted">{{ __('qa.form.title_hint') }}</div>
         @error('title') <div class="error">{{ $message }}</div> @enderror
     </div>

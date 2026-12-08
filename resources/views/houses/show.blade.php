@@ -26,6 +26,21 @@
     @endif
 </div>
 
+@php($houseCodes = \App\Models\CodeHouseMatch::query()->where('house_id', $house->id)->with('code')->orderBy('position')->get())
+@if ($houseCodes->isNotEmpty())
+    <section class="mt-4">
+        <div class="section-head"><h2>{{ __('codes.title') }}</h2></div>
+        <div class="row" style="gap:.4rem;flex-wrap:wrap">
+            @foreach ($houseCodes as $match)
+                @if ($match->code)
+                    <a class="chip chip-gold" href="{{ $match->code->url() }}">{{ $match->code->name() }}</a>
+                @endif
+            @endforeach
+        </div>
+        <p class="small mt-2"><a href="{{ route('codes.index', ['house' => $house->slug]) }}">{{ __('codes.labels.all') }}</a></p>
+    </section>
+@endif
+
 <section class="mt-4">
     <div class="section-head"><h2>{{ __('site.house.offers') }}</h2></div>
     <div class="table-wrap">

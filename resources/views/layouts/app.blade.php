@@ -56,6 +56,7 @@
 
         <nav class="nav">
             <a href="{{ route('questions.index') }}" class="{{ request()->routeIs('questions.*') ? 'active' : '' }}">{{ __('qa.nav.questions') }}</a>
+            <a href="{{ route('codes.index') }}" class="{{ request()->routeIs('codes.*') ? 'active' : '' }}">{{ __('codes.nav') }}</a>
             <a href="{{ route('formulas.index') }}" class="{{ request()->routeIs('formulas.*') ? 'active' : '' }}">{{ __('site.nav.formulas') }}</a>
             <a href="{{ route('oils.index') }}" class="{{ request()->routeIs('oils.*') ? 'active' : '' }}">{{ __('site.nav.oils') }}</a>
             <a href="{{ route('alcohols.index') }}" class="{{ request()->routeIs('alcohols.*') ? 'active' : '' }}">{{ __('site.nav.alcohols') }}</a>

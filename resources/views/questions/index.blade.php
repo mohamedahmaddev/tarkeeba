@@ -65,4 +65,13 @@
         @endforeach
     </div>
 </section>
+
+<section class="mt-4">
+    <div class="section-head"><h2>{{ __('codes.title') }}</h2></div>
+    <p class="small" style="margin:0" dir="auto">{{ __('codes.lead') }}</p>
+    <div class="row mt-2" style="gap:.5rem;flex-wrap:wrap">
+        <a class="btn btn-plain btn-sm" href="{{ route('codes.index') }}">{{ __('codes.labels.all') }}</a>
+        <a class="btn btn-plain btn-sm" href="{{ route('guide.troubleshooting') }}">{{ __('codes.labels.guide') }}</a>
+    </div>
+</section>
 @endsection

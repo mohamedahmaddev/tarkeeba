@@ -19,6 +19,11 @@ class House extends Model
         return $this->hasMany(OilOffer::class);
     }
 
+    public function codeMatches(): HasMany
+    {
+        return $this->hasMany(CodeHouseMatch::class);
+    }
+
     public function displayName(?string $locale = null): string
     {
         $locale ??= app()->getLocale();

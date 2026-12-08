@@ -11,6 +11,10 @@
         <div class="notice notice-soft"><x-icon name="flask" :size="16" /><span>{{ $formula->title }}</span></div>
     @endif
 
-    <x-questions.form :question="null" :formula-slug="$formula?->slug" />
+    @if (! empty($codeName))
+        <div class="notice notice-soft"><x-icon name="tag" :size="16" /><span>{{ __('codes.labels.code') }}: {{ $codeName }}</span></div>
+    @endif
+
+    <x-questions.form :question="null" :formula-slug="$formula?->slug" :code-name="$codeName ?? null" />
 </div>
 @endsection

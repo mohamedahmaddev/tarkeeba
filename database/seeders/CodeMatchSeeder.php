@@ -1,0 +1,238 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\House;
+use App\Models\PerfumeCode;
+use Illuminate\Database\Seeder;
+
+/**
+ * Which house makers name as closest for a given original code, taken from
+ * the public group «مستلزمات وعطور الجامع الاحمر». Every row says how strong
+ * its evidence is: a head-to-head comparison, a repeated answer, one answer,
+ * candidates with no winner, a mention with no verdict, or an open question.
+ * Nothing here is a member's wording: the notes are our own summary.
+ */
+class CodeMatchSeeder extends Seeder
+{
+    private const SOURCE = 'مجموعة الجامع الاحمر العامة، ٨ ديسمبر ٢٠٢٦';
+
+    public function run(): void
+    {
+        foreach ($this->codes() as $position => $code) {
+            $record = PerfumeCode::query()->updateOrCreate(
+                ['slug' => $code['slug']],
+                [
+                    'name' => $code['name'],
+                    'name_en' => $code['name_en'] ?? null,
+                    'evidence' => $code['evidence'],
+                    'note_ar' => $code['note_ar'] ?? null,
+                    'note_en' => $code['note_en'] ?? null,
+                    'source_note' => self::SOURCE,
+                    'is_seeded' => true,
+                    'position' => $position + 1,
+                ]
+            );
+
+            $record->matches()->delete();
+
+            foreach ($code['matches'] ?? [] as $index => $match) {
+                $record->matches()->create([
+                    'house_id' => $this->houseId($match[0]),
+                    'house_name' => $match[0],
+                    'ratio' => $match[1] ?? null,
+                    'ratio_percent' => $match[2] ?? null,
+                    'stance' => $match[3] ?? 'candidate',
+                    'mentions' => $match[4] ?? 1,
+                    'note_ar' => $match[5] ?? null,
+                    'note_en' => $match[6] ?? null,
+                    'is_seeded' => true,
+                    'position' => $index + 1,
+                ]);
+            }
+        }
+    }
+
+    private function houseId(string $name): ?int
+    {
+        $base = trim(preg_replace('/\s+(الفاخر|السوبر)$/u', '', $name));
+
+        return House::query()
+            ->where('name', $name)
+            ->orWhere('name', $base)
+            ->value('id');
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function codes(): array
+    {
+        return [
+            [
+                'slug' => 'sauvage',
+                'name' => 'سوفاج',
+                'name_en' => 'Sauvage',
+                'evidence' => 'comparison',
+                'note_ar' => 'منشور واحد بيقارن أداء البيوت ببعضها، وفيه ١٩ زوج بيت/نسبة؛ اللي فوق هو اللي كان ظاهر في القراية.',
+                'note_en' => 'One post comparing houses against each other, listing 19 house/percentage pairs; the ones above are what the read captured.',
+                'matches' => [
+                    ['لوزي', '21%', 21, 'closest'],
+                    ['فروما السوبر', '15%', 15, 'closest'],
+                    ['Ese', '5%', 5, 'closest'],
+                    ['موليهاوزن الفاخر', '4%', 4, 'closest'],
+                    ['جيفودان', '1%', 1, 'closest'],
+                ],
+            ],
+            [
+                'slug' => 'rosendo-mateo',
+                'name' => 'روسنتو ماتيو',
+                'name_en' => 'Rosendo Mateu',
+                'evidence' => 'comparison',
+                'note_ar' => 'نفس شكل المقارنة: البيوت مرتّبة بالأداء، وكل بيت جنبه النسبة اللي بتشتغل عنده.',
+                'note_en' => 'The same comparison format: houses ranked by performance with the percentage that works for each.',
+                'matches' => [
+                    ['لابرون', '38%', 38, 'closest'],
+                    ['اكسبريشن', '9%', 9, 'closest'],
+                    ['لارين', '9%', 9, 'closest'],
+                    ['موليهاوزن الفاخر', '9%', 9, 'closest'],
+                    ['ساجا', '2%', 2, 'closest'],
+                ],
+            ],
+            [
+                'slug' => 'good-fire',
+                'name' => 'جود فاير',
+                'name_en' => 'Good Fire',
+                'evidence' => 'repeated',
+                'note_ar' => 'النسبة مكتوبة ٢٠ لكل ١٠٠، والكلام اتكرر في بوست تاني.',
+                'note_en' => 'The ratio is written as 20 parts per 100, and the answer repeats in a second thread.',
+                'matches' => [
+                    ['لابرون', '20/100', 20, 'closest', 2],
+                ],
+            ],
+            [
+                'slug' => 'el-thaer',
+                'name' => 'الثائر',
+                'name_en' => 'El Thaer',
+                'evidence' => 'repeated',
+                'note_ar' => '٢٨٪ اتقالت لدفعة شتا بتتعتيق شهر قبل الحكم. وفي عضو تاني جرب ٢٥٪ وقال مفيش ثبات ولا فواحان، فالنسبتين مكتوبين هنا.',
+                'note_en' => '28% was quoted for a winter batch aged a month before judging. Another member mixed 25% and reported neither longevity nor projection, so both figures are shown.',
+                'matches' => [
+                    ['لابرون', '28%', 28, 'closest', 1, 'لدفعة شتا بتتعتيق شهر.'],
+                    ['لابرون', '25%', 25, 'far', 1, 'صاحبها قال مفيش ثبات ولا فواحان.'],
+                ],
+            ],
+            [
+                'slug' => 'invictus-elixir',
+                'name' => 'انفكتوس اليكسير',
+                'name_en' => 'Invictus Elixir',
+                'evidence' => 'candidates',
+                'note_ar' => 'بيتين بنسبة مختلفة: واحد نظيف بس خفيف ومحتاج نسبة عالية، والتاني تقيل وثابت بعد شهر تعتيق.',
+                'note_en' => 'Two houses at different strengths: one clean but light and needing a high percentage, the other heavy and stable after a month.',
+                'matches' => [
+                    ['ابرا', 'عالي، من غير نسبة محددة', null, 'closest', 1, 'نظيف بس خفيف، ومحتاج نسبة عالية.'],
+                    ['لابرون', '٢٠٪ بالكتير', 20, 'closest', 1, 'تقيل وثابت بعد شهر تعتيق.'],
+                ],
+            ],
+            [
+                'slug' => 'alexandria-2',
+                'name' => 'الكسندريا 2',
+                'name_en' => 'Alexandria 2',
+                'evidence' => 'single',
+                'note_ar' => 'اتسأل عنه مع ريكاب وعود نوار، والرقم الوحيد اللي اتقال هو ٢٥٪.',
+                'note_en' => 'Asked together with Recap and Oud Noir; the only figure given was 25%.',
+                'matches' => [
+                    ['لوزي', '25%', 25, 'closest'],
+                ],
+            ],
+            [
+                'slug' => 'olympia',
+                'name' => 'اوليمبيا',
+                'name_en' => 'Olympia',
+                'evidence' => 'candidates',
+                'note_ar' => 'إجابتين مختلفتين: بيت مع تعتيق شهرين، وبيت تاني من غير نسبة. مفيش فايز.',
+                'note_en' => 'Two different answers: one house with two months of aging, another with no percentage. No winner.',
+                'matches' => [
+                    ['لوتس', null, null, 'candidate', 1, 'مع تعتيق شهرين.'],
+                    ['التاج الملكي', null, null, 'candidate'],
+                ],
+            ],
+            [
+                'slug' => 'lomal-elixir',
+                'name' => 'لومال الكسير',
+                'name_en' => 'Lomal Elixir',
+                'evidence' => 'candidates',
+                'note_ar' => 'بيت بيتوصف بكود عالي وتشابه فوق ٩٥٪، وبيت تاني بيتوصف بأنه بعيد. موليهاوزن اتسأل عنه ومفيش إجابة محفوظة.',
+                'note_en' => 'One house reported as a high code above 95% match, another called far off. Molyhausen was asked about with no answer captured.',
+                'matches' => [
+                    ['جولدن مان', null, null, 'closest', 1, 'كود عالي، تشابه فوق ٩٥٪.'],
+                    ['زاميش', null, null, 'far', 1, 'اتوصف بأنه بعيد عن الأصلي.'],
+                ],
+            ],
+            [
+                'slug' => 'valentino-extra-dose',
+                'name' => 'فلانتينو اكسترا دوز (حريمي)',
+                'name_en' => 'Valentino Extra Dose',
+                'evidence' => 'candidates',
+                'note_ar' => 'بيت اتسمى مباشرة، وبيت تاني اتسمى لعيلة سيمفوني / بورن إن روما إنتنس بنسبة ٢٥٪.',
+                'note_en' => 'One house named directly, another named for the Symphonie / Born in Roma Intense family at 25%.',
+                'matches' => [
+                    ['جولدن مان', null, null, 'closest'],
+                    ['لابرون', '25%', 25, 'candidate', 1, 'لعيلة سيمفوني / بورن إن روما إنتنس.'],
+                ],
+            ],
+            [
+                'slug' => 'bianco-latte',
+                'name' => 'بيانكو لاتيه',
+                'name_en' => 'Bianco Latte',
+                'evidence' => 'single',
+                'note_ar' => 'بيت واحد اتقال، وبيوصفوه إنه ممتاز، من غير بديل تاني.',
+                'note_en' => 'One house named, described as excellent, with no second option.',
+                'matches' => [
+                    ['لوزي', null, null, 'closest'],
+                ],
+            ],
+            [
+                'slug' => 'harsh-flame',
+                'name' => 'هرش لهب',
+                'name_en' => 'Harsh Flame',
+                'evidence' => 'mentioned',
+                'note_ar' => 'اللي اتكتب سؤال عن نسخة البيت، والردود كانت اهتمام مش حكم على القرب.',
+                'note_en' => 'What was written is a question about that house\'s version; the replies were interest, not verdicts on closeness.',
+                'matches' => [
+                    ['Ese', null, null, 'candidate'],
+                ],
+            ],
+            [
+                'slug' => 'imperial-valley',
+                'name' => 'امبريال فالي',
+                'name_en' => 'Imperial Valley',
+                'evidence' => 'candidates',
+                'note_ar' => 'أكتر سؤال بيتكرر في القراية: أنهي بيت وبكام. بيت اتسمى الأول، وبيت تاني بعده، وإجابة تالتة حوّلت السؤال لمورد في السوق مش لبيت.',
+                'note_en' => 'The most repeated question in the read: which house, and at what price. One house named first, another second, and a third answer pointed at a market supplier rather than a house.',
+                'matches' => [
+                    ['لابرون', null, null, 'closest'],
+                    ['اتراكتيف', null, null, 'candidate'],
+                ],
+            ],
+            [
+                'slug' => 'nakos',
+                'name' => 'ناكوس',
+                'name_en' => 'Nakos',
+                'evidence' => 'candidates',
+                'note_ar' => 'التلات بيوت اتقالوا كترشيحات في إجابة واحدة، من غير ما حد يرجّح واحد.',
+                'note_en' => 'All three houses were offered as candidates in one answer, with no winner.',
+                'matches' => [
+                    ['لارين', null, null, 'candidate'],
+                    ['لوزي', null, null, 'candidate'],
+                    ['جولدن مان', null, null, 'candidate'],
+                ],
+            ],
+            ['slug' => 'amwag-silver-oud', 'name' => 'امواج سيلفر عود', 'name_en' => 'Amwag Silver Oud', 'evidence' => 'open', 'note_ar' => 'اتسأل عنه ومفيش إجابة محفوظة.'],
+            ['slug' => 'black-xs', 'name' => 'بلاك x.s', 'name_en' => 'Black XS', 'evidence' => 'open', 'note_ar' => 'اتسأل عنه في بوست مع تلات أكواد تانية، ومفيش إجابة محفوظة.'],
+            ['slug' => 'lapidus', 'name' => 'لابيدوس', 'name_en' => 'Lapidus', 'evidence' => 'open', 'note_ar' => 'اتسأل عنه ومفيش إجابة محفوظة.'],
+            ['slug' => 'pink-sugar', 'name' => 'بينك شوجر', 'name_en' => 'Pink Sugar', 'evidence' => 'open', 'note_ar' => 'اتسأل عنه ومفيش إجابة محفوظة.'],
+            ['slug' => 'arabian-tonka', 'name' => 'اربيان تونكا', 'name_en' => 'Arabian Tonka', 'evidence' => 'open', 'note_ar' => 'اتسأل عنه ومفيش إجابة محفوظة.'],
+            ['slug' => 'le-male', 'name' => 'لو ميل', 'name_en' => 'Le Male', 'evidence' => 'open', 'note_ar' => 'اتسأل عنه ومفيش إجابة محفوظة.'],
+            ['slug' => 'black-afgano', 'name' => 'بلاك افغانو', 'name_en' => 'Black Afgano', 'evidence' => 'open', 'note_ar' => 'اتسأل عنه ومفيش إجابة محفوظة.'],
+        ];
+    }
+}

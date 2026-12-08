@@ -960,3 +960,15 @@ html[data-theme="light"] .card-hover:hover {
 .dup-form select { max-width: 100%; }
 .dup-suggest-list { margin: .35rem 0; padding-inline-start: 1.1rem; display: grid; gap: .2rem; font-size: .88rem; }
 .dup-notice a { color: var(--gold-soft); }
+
+/* ---------- codes table, guide ---------- */
+.codes-list { display: grid; gap: 1rem; margin-block-start: .75rem; }
+.code-card h3 { font-size: 1.05rem; }
+.code-card h3 a { color: var(--text); }
+.open-codes { display: grid; gap: .5rem; margin-block-start: .6rem; }
+.open-code {
+    display: flex; align-items: center; justify-content: space-between; gap: .6rem;
+    padding: .55rem .8rem; border-radius: var(--radius-sm);
+    background: var(--panel); border: 1px dashed var(--line);
+}
+.open-code a strong { color: var(--gold-soft); }

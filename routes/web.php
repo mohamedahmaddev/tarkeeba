@@ -69,6 +69,9 @@ Route::get('/lookup/offers', [LookupController::class, 'offers'])->middleware('t
 
 Route::get('/houses', [HouseController::class, 'index'])->name('houses.index');
 Route::get('/houses/{slug}', [HouseController::class, 'show'])->name('houses.show');
+Route::get('/codes', [\App\Http\Controllers\CodeController::class, 'index'])->name('codes.index');
+Route::get('/codes/{code}', [\App\Http\Controllers\CodeController::class, 'show'])->name('codes.show');
+Route::get('/guide/troubleshooting', [\App\Http\Controllers\GuideController::class, 'troubleshooting'])->name('guide.troubleshooting');
 
 Route::get('/people', [PersonController::class, 'index'])->name('people.index');
 Route::get('/people/{user:username}', [PersonController::class, 'show'])->name('people.show');
