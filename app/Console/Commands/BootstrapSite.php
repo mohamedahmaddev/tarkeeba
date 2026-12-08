@@ -35,6 +35,7 @@ class BootstrapSite extends Command
 
         $this->call('oils:import-reference');
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\AlcoholTypesSeeder', '--force' => true]);
+        $this->call('db:seed', ['--class' => 'Database\\Seeders\\MakersSeeder', '--force' => true]);
 
         app(BadgeService::class)->ensureDefinitions();
 
