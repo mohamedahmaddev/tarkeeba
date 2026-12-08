@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class CodeHouseMatch extends Model
 {
     protected $fillable = [
-        'perfume_code_id', 'house_id', 'house_name', 'ratio', 'ratio_percent',
+        'perfume_code_id', 'house_id', 'house_name', 'ratio', 'ratio_percent', 'ratio_kind',
         'stance', 'mentions', 'note_ar', 'note_en', 'is_seeded', 'position',
     ];
 
@@ -29,6 +29,11 @@ class CodeHouseMatch extends Model
     public function house(): BelongsTo
     {
         return $this->belongsTo(House::class);
+    }
+
+    public function isPollShare(): bool
+    {
+        return $this->ratio_kind === 'poll_share';
     }
 
     public function isFar(): bool

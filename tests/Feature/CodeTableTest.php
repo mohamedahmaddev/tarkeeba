@@ -27,18 +27,41 @@ class CodeTableTest extends TestCase
             ->assertStatus(200)
             ->assertSee('سوفاج')
             ->assertSee('لوزي')
-            ->assertSee('21%')
-            ->assertSee(__('codes.source'));
+            ->assertSee(__('codes.source'))
+            ->assertSee(__('codes.numbers.lead'));
     }
 
-    public function test_a_code_page_shows_the_house_and_the_ratio(): void
+    public function test_a_poll_code_shows_vote_shares_and_never_a_mixing_ratio(): void
     {
         $this->get('/codes/sauvage')
             ->assertStatus(200)
             ->assertSee('سوفاج')
             ->assertSee('لوزي')
-            ->assertSee('21%')
-            ->assertSee(__('codes.evidence.comparison'));
+            ->assertSee(__('codes.evidence.poll'))
+            ->assertSee(__('codes.labels.poll_share'))
+            ->assertSee('21% من الأصوات')
+            ->assertSee(__('codes.labels.poll_options', ['count' => 24]))
+            ->assertDontSee(__('codes.labels.mixing'));
+
+        $code = PerfumeCode::query()->where('slug', 'sauvage')->firstOrFail();
+
+        $this->assertSame(24, $code->poll_options);
+        $this->assertSame(0, $code->mixingMatches()->count());
+        $this->assertTrue($code->pollMatches()->every(fn ($match) => $match->isPollShare()));
+    }
+
+    public function test_a_mixing_code_shows_its_ratio_and_no_poll_share(): void
+    {
+        $this->get('/codes/good-fire')
+            ->assertStatus(200)
+            ->assertSee(__('codes.labels.mixing'))
+            ->assertSee('20/100')
+            ->assertDontSee(__('codes.labels.poll_share'));
+
+        $code = PerfumeCode::query()->where('slug', 'good-fire')->firstOrFail();
+
+        $this->assertSame(0, $code->pollMatches()->count());
+        $this->assertSame('20/100', $code->mixingMatches()->first()->ratio);
     }
 
     public function test_a_code_with_no_answer_is_shown_as_open(): void

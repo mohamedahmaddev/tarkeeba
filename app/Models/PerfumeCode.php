@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PerfumeCode extends Model
 {
+    public const EVIDENCE_POLL = 'poll';
+
     public const EVIDENCE_COMPARISON = 'comparison';
 
     public const EVIDENCE_REPEATED = 'repeated';
@@ -19,12 +21,12 @@ class PerfumeCode extends Model
 
     protected $fillable = [
         'slug', 'name', 'name_en', 'evidence', 'note_ar', 'note_en',
-        'source_note', 'is_seeded', 'position',
+        'source_note', 'is_seeded', 'position', 'poll_options',
     ];
 
     protected function casts(): array
     {
-        return ['is_seeded' => 'boolean'];
+        return ['is_seeded' => 'boolean', 'poll_options' => 'integer'];
     }
 
     public function getRouteKeyName(): string
@@ -35,6 +37,21 @@ class PerfumeCode extends Model
     public function matches(): HasMany
     {
         return $this->hasMany(CodeHouseMatch::class)->orderBy('position')->orderBy('id');
+    }
+
+    public function pollMatches()
+    {
+        return $this->matches->filter(fn (CodeHouseMatch $match) => $match->isPollShare())->values();
+    }
+
+    public function mixingMatches()
+    {
+        return $this->matches->reject(fn (CodeHouseMatch $match) => $match->isPollShare())->values();
+    }
+
+    public function hasPoll(): bool
+    {
+        return $this->pollMatches()->isNotEmpty();
     }
 
     public function isOpen(): bool

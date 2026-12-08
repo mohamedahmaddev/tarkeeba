@@ -972,3 +972,5 @@ html[data-theme="light"] .card-hover:hover {
     background: var(--panel); border: 1px dashed var(--line);
 }
 .open-code a strong { color: var(--gold-soft); }
+
+.code-sub { font-size: .9rem; margin-block: .9rem .2rem; color: var(--gold-soft); }

@@ -31,6 +31,7 @@ class CodeMatchSeeder extends Seeder
                     'source_note' => self::SOURCE,
                     'is_seeded' => true,
                     'position' => $position + 1,
+                    'poll_options' => $code['poll_options'] ?? null,
                 ]
             );
 
@@ -42,6 +43,7 @@ class CodeMatchSeeder extends Seeder
                     'house_name' => $match[0],
                     'ratio' => $match[1] ?? null,
                     'ratio_percent' => $match[2] ?? null,
+                    'ratio_kind' => $match[7] ?? 'mixing',
                     'stance' => $match[3] ?? 'candidate',
                     'mentions' => $match[4] ?? 1,
                     'note_ar' => $match[5] ?? null,
@@ -55,7 +57,7 @@ class CodeMatchSeeder extends Seeder
 
     private function houseId(string $name): ?int
     {
-        $base = trim(preg_replace('/\s+(الفاخر|السوبر)$/u', '', $name));
+        $base = trim(preg_replace('/\s+(الفاخر|السوبر|برفيوم HQ)$/u', '', $name));
 
         return House::query()
             ->where('name', $name)
@@ -71,30 +73,34 @@ class CodeMatchSeeder extends Seeder
                 'slug' => 'sauvage',
                 'name' => 'سوفاج',
                 'name_en' => 'Sauvage',
-                'evidence' => 'comparison',
-                'note_ar' => 'منشور واحد بيقارن أداء البيوت ببعضها، وفيه ١٩ زوج بيت/نسبة؛ اللي فوق هو اللي كان ظاهر في القراية.',
-                'note_en' => 'One post comparing houses against each other, listing 19 house/percentage pairs; the ones above are what the read captured.',
+                'evidence' => 'poll',
+                'poll_options' => 24,
+                'note_ar' => 'استفتاء في المجموعة على أفضل بيت للكود، فيه ٢٤ خيار. الأرقام دي حصة كل بيت من أصوات التصويت، مش نسب خلط، والباقي ٣٪ وأقل.',
+                'note_en' => "A group poll on the best house for this code, with 24 options. The numbers are each house's share of the votes, not mixing ratios; the rest sit at 3% and below.",
                 'matches' => [
-                    ['لوزي', '21%', 21, 'closest'],
-                    ['فروما السوبر', '15%', 15, 'closest'],
-                    ['Ese', '5%', 5, 'closest'],
-                    ['موليهاوزن الفاخر', '4%', 4, 'closest'],
-                    ['جيفودان', '1%', 1, 'closest'],
+                    ['لوزي', '21%', 21, 'closest', 1, null, null, 'poll_share'],
+                    ['فيلامورا', '20%', 20, 'closest', 1, null, null, 'poll_share'],
+                    ['فروما السوبر', '16%', 16, 'closest', 1, null, null, 'poll_share'],
+                    ['ادوريشن بريميم', '8%', 8, 'closest', 1, null, null, 'poll_share'],
+                    ['Ese', '5%', 5, 'candidate', 1, null, null, 'poll_share'],
+                    ['اسنس برفيوم HQ', '5%', 5, 'candidate', 1, null, null, 'poll_share'],
+                    ['اتراكتيف', '4%', 4, 'candidate', 1, null, null, 'poll_share'],
+                    ['موليهاوزن الفاخر', '4%', 4, 'candidate', 1, null, null, 'poll_share'],
                 ],
             ],
             [
                 'slug' => 'rosendo-mateo',
                 'name' => 'روسنتو ماتيو',
                 'name_en' => 'Rosendo Mateu',
-                'evidence' => 'comparison',
-                'note_ar' => 'نفس شكل المقارنة: البيوت مرتّبة بالأداء، وكل بيت جنبه النسبة اللي بتشتغل عنده.',
-                'note_en' => 'The same comparison format: houses ranked by performance with the percentage that works for each.',
+                'evidence' => 'poll',
+                'note_ar' => 'استفتاء تاني على أفضل بيت للكود. الأرقام حصة أصوات، مش نسب خلط، وعدد خيارات الاستفتاء مش متسجل في القراية.',
+                'note_en' => 'Another poll on the best house for the code. The numbers are vote shares, not mixing ratios; the number of options was not captured.',
                 'matches' => [
-                    ['لابرون', '38%', 38, 'closest'],
-                    ['اكسبريشن', '9%', 9, 'closest'],
-                    ['لارين', '9%', 9, 'closest'],
-                    ['موليهاوزن الفاخر', '9%', 9, 'closest'],
-                    ['ساجا', '2%', 2, 'closest'],
+                    ['لابرون', '38%', 38, 'closest', 1, null, null, 'poll_share'],
+                    ['اكسبريشن', '9%', 9, 'closest', 1, null, null, 'poll_share'],
+                    ['لارين', '9%', 9, 'closest', 1, null, null, 'poll_share'],
+                    ['موليهاوزن الفاخر', '9%', 9, 'closest', 1, null, null, 'poll_share'],
+                    ['ساجا', '2%', 2, 'candidate', 1, null, null, 'poll_share'],
                 ],
             ],
             [
