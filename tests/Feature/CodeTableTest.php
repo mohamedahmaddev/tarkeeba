@@ -39,15 +39,29 @@ class CodeTableTest extends TestCase
             ->assertSee('لوزي')
             ->assertSee(__('codes.evidence.poll'))
             ->assertSee(__('codes.labels.poll_share'))
-            ->assertSee('21% من الأصوات')
+            ->assertSee('آراء الأعضاء')
+            ->assertSee('21% من آراء الأعضاء')
             ->assertSee(__('codes.labels.poll_options', ['count' => 24]))
             ->assertDontSee(__('codes.labels.mixing'));
 
         $code = PerfumeCode::query()->where('slug', 'sauvage')->firstOrFail();
 
         $this->assertSame(24, $code->poll_options);
+        $this->assertSame(24, $code->pollMatches()->count());
         $this->assertSame(0, $code->mixingMatches()->count());
         $this->assertTrue($code->pollMatches()->every(fn ($match) => $match->isPollShare()));
+    }
+
+    public function test_a_small_poll_says_how_small_it_is(): void
+    {
+        $this->get('/codes/rosendo-mateo')
+            ->assertStatus(200)
+            ->assertSee('روسنتو ماتيو 5')
+            ->assertSee('عينة صغيرة: ٣ أصوات بس')
+            ->assertSee('38% من آراء الأعضاء')
+            ->assertDontSee(__('codes.labels.mixing'));
+
+        $this->assertSame(9, PerfumeCode::query()->where('slug', 'rosendo-mateo')->firstOrFail()->pollMatches()->count());
     }
 
     public function test_a_mixing_code_shows_its_ratio_and_no_poll_share(): void

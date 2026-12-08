@@ -21,7 +21,7 @@ class PerfumeCode extends Model
 
     protected $fillable = [
         'slug', 'name', 'name_en', 'evidence', 'note_ar', 'note_en',
-        'source_note', 'is_seeded', 'position', 'poll_options',
+        'source_note', 'is_seeded', 'position', 'poll_options', 'poll_sample',
     ];
 
     protected function casts(): array

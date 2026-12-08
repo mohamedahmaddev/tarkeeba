@@ -8,7 +8,7 @@ return [
     'caveat' => 'Only comments Facebook shows without expanding "view more comments" were read, so a missing answer means it was not captured, not that it does not exist.',
     'numbers' => [
         'lead' => 'Two numbers can look alike and mean different things. A share in a group poll means members voted for that house at that share of the votes; it does not mean you mix at that number. A mixing ratio is the share of oil in the bottle, it is what you mix with, and it is shown here in its own table.',
-        'poll_note' => 'The numbers below are vote shares in a poll, not mixing ratios.',
+        'poll_note' => "The numbers below are members' votes in a poll, not mixing ratios.",
         'mixing_note' => 'These are mixing ratios quoted in comments: the share of oil in the bottle.',
     ],
     'evidence' => [
@@ -52,8 +52,8 @@ return [
         'poll_chip' => 'Vote shares',
         'poll' => 'Group poll',
         'poll_options' => ':count options in the poll',
-        'poll_share' => 'Vote share',
-        'share_value' => ':value of the votes',
+        'poll_share' => "Members' votes",
+        'share_value' => ":value of members' votes",
         'mixing' => 'Mixing ratios from comments',
         'mixing_ratio' => 'Mixing ratio',
         'filter_active' => 'Showing codes for:',

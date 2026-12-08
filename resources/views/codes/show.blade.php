@@ -19,7 +19,7 @@
             <span>{{ __('codes.numbers.lead') }}</span>
         </div>
 
-        <h2 class="code-sub">{{ __('codes.labels.poll') }}@if ($code->poll_options) <span class="muted">· {{ __('codes.labels.poll_options', ['count' => $code->poll_options]) }}</span>@endif</h2>
+        <h2 class="code-sub">{{ __('codes.labels.poll') }}@if ($code->poll_options) <span class="muted">· {{ __('codes.labels.poll_options', ['count' => $code->poll_options]) }}</span>@endif @if ($code->poll_sample) <span class="muted">· {{ $code->poll_sample }}</span>@endif</h2>
         <p class="small muted" dir="auto">{{ __('codes.numbers.poll_note') }}</p>
         <div class="table-wrap">
             <table class="table">
@@ -27,7 +27,6 @@
                     <tr>
                         <th>{{ __('codes.labels.house') }}</th>
                         <th>{{ __('codes.labels.poll_share') }}</th>
-                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -41,7 +40,6 @@
                                 @endif
                             </td>
                             <td>{{ __('codes.labels.share_value', ['value' => $match->ratio]) }}</td>
-                            <td><span class="chip chip-soft">{{ $match->stanceLabel() }}</span></td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -59,7 +57,6 @@
                         <th>{{ __('codes.labels.house') }}</th>
                         <th>{{ __('codes.labels.mixing_ratio') }}</th>
                         <th>{{ __('codes.labels.mentions') }}</th>
-                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
