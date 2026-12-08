@@ -1,0 +1,66 @@
+@extends('layouts.app')
+
+@section('title', $maker->name)
+
+@section('content')
+<div class="row-between">
+    <div>
+        <h1 style="margin-block-end:.15rem">{{ $maker->name }}</h1>
+        <p class="muted" style="margin:0">
+            @if ($maker->name_en){{ $maker->name_en }} · @endif
+            براند مصري
+            @if ($area) · <a href="{{ route('pages.areas') }}">{{ $area['name'] }}</a>@endif
+        </p>
+    </div>
+    @if ($maker->website)
+        <a class="btn btn-ghost" href="{{ $maker->website }}" target="_blank" rel="noopener nofollow">الموقع</a>
+    @endif
+</div>
+
+<div class="card mt-3" style="padding:1rem">
+    @if ($maker->known_for)
+        <p style="margin:0 0 .75rem"><strong>معروف بإيه:</strong> {{ $maker->known_for }}</p>
+    @endif
+    <div style="line-height:1.9">{!! nl2br(e($maker->bio)) !!}</div>
+
+    @if (! empty($maker->sources))
+        <p class="muted" style="margin:1rem 0 0;font-size:.85rem">
+            المصادر:
+            @foreach ($maker->sources as $source)
+                <a href="{{ $source['url'] }}" target="_blank" rel="noopener nofollow">{{ $source['label'] }}</a>@if (! $loop->last) · @endif
+            @endforeach
+        </p>
+    @endif
+
+    <p class="muted" style="margin:.75rem 0 0;font-size:.85rem">الصفحة دي مكتوبة بإيدينا من مصادر عامة، مش من صاحب البراند، ومفيش فيها أرقام أو تركيبات من عندنا.</p>
+</div>
+
+<div class="card mt-3" style="padding:1rem">
+    <div class="row-between">
+        <h2 style="margin:0;font-size:1.05rem">تقييمات الأعضاء</h2>
+        <span class="muted" style="font-size:.9rem">
+            @if ($average !== null)
+                {{ $average }} من 5 · {{ $reviews->count() }} تقييم
+            @else
+                لسه مفيش تقييمات
+            @endif
+        </span>
+    </div>
+
+    @if ($reviews->isEmpty())
+        <p class="muted" style="margin:.75rem 0 0">محدش قيّم لحد دلوقتي. أول تقييم بييجي من عضو حقيقي بيسجل على الموقع، ومفيش تقييمات من الفريق ولا أرقام من عندنا.</p>
+    @else
+        <ul style="list-style:none;padding:0;margin:.75rem 0 0;display:grid;gap:.75rem">
+            @foreach ($reviews as $review)
+                <li style="border-block-start:1px solid rgba(0,0,0,.08);padding-block-start:.6rem">
+                    <strong>{{ $review->user?->name ?? 'عضو' }}</strong>
+                    <span class="muted">· {{ $review->rating }} من 5 · {{ $review->created_at?->format('Y-m-d') }}</span>
+                    @if ($review->body)
+                        <p style="margin:.25rem 0 0">{{ $review->body }}</p>
+                    @endif
+                </li>
+            @endforeach
+        </ul>
+    @endif
+</div>
+@endsection

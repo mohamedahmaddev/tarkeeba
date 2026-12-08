@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             QaSeeder::class,
             ReviewSeeder::class,
             AggregateSeeder::class,
+            MakersSeeder::class,
         ]);
     }
 }
