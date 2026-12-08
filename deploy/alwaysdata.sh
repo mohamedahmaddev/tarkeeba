@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
 # Deploy تركيبة on alwaysdata from the public GitHub repo.
-# Runs from the panel's scheduled task; every step prints so the task log shows
-# exactly where a run stopped.
+# Runs from the panel's scheduled task. Every step prints so the run can be
+# followed from its log.
 set -euo pipefail
 
 export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 APP_DIR="$HOME/tarkeeba"
 APP_URL="${APP_URL:-https://tarkeeba.alwaysdata.net}"
+
+# While the host is being set up the run log is readable over HTTPS so a
+# failure can be diagnosed without shell access. It holds no secrets, and the
+# line is removed once the deploy works.
+LOG="$APP_DIR/public/deploy.log"
+mkdir -p "$APP_DIR/public" 2>/dev/null || true
+exec > >(tee -a "$LOG") 2>&1
+echo "== run $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 echo "== step: source"
 if [ -d "$APP_DIR/.git" ]; then
@@ -21,15 +29,18 @@ fi
 echo "commit: $(git rev-parse --short HEAD)"
 
 echo "== step: composer"
+echo "php: $(command -v php || echo none) $(php -v 2>&1 | head -1)"
 if command -v composer >/dev/null 2>&1; then
   COMPOSER_BIN="composer"
 elif [ -f "$HOME/composer.phar" ]; then
   COMPOSER_BIN="php $HOME/composer.phar"
 else
-  php -r "copy('https://getcomposer.org/installer','/tmp/ci.php');" >/dev/null
-  php /tmp/ci.php --install-dir="$HOME" --filename=composer.phar >/dev/null
+  php -r "copy('https://getcomposer.org/installer','/tmp/ci.php');"
+  php /tmp/ci.php --install-dir="$HOME" --filename=composer.phar
   COMPOSER_BIN="php $HOME/composer.phar"
 fi
+echo "composer: $COMPOSER_BIN"
+$COMPOSER_BIN --version || true
 $COMPOSER_BIN install --no-dev --optimize-autoloader --no-interaction --no-progress
 
 echo "== step: env"
@@ -54,7 +65,7 @@ else
 fi
 
 echo "== step: storage"
-mkdir -p storage/app/public storage/framework/{cache/data,sessions,views} storage/logs bootstrap/cache
+mkdir -p storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
 [ -f database/database.sqlite ] || touch database/database.sqlite
 php artisan storage:link >/dev/null 2>&1 || true
 
@@ -64,7 +75,6 @@ php artisan site:bootstrap
 
 echo "== step: caches"
 php artisan config:cache
-php artisan route:clear >/dev/null 2>&1 || true
 php artisan view:cache
 
 echo "== done: $(git rev-parse --short HEAD)"
