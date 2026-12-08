@@ -258,14 +258,6 @@ table.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 }
 .flash-error { border-color: rgba(240, 138, 138, .35); background: rgba(240, 138, 138, .1); color: var(--danger); }
 
-.pager { display: flex; gap: .4rem; justify-content: center; align-items: center; margin-block: 2rem; flex-wrap: wrap; }
-.pager a, .pager span {
-    padding: .38rem .8rem; border-radius: 999px; border: 1px solid var(--line-soft);
-    color: var(--muted); font-size: .85rem; min-width: 2.2rem; text-align: center;
-}
-.pager .current { border-color: var(--line); color: var(--gold-soft); background: rgba(224, 180, 99, .1); }
-.pager .disabled { opacity: .35; }
-
 .site-footer { margin-block-start: 4rem; border-block-start: 1px solid var(--line-soft); padding-block: 2rem; color: var(--muted); font-size: .85rem; }
 .footer-inner { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
 
@@ -925,5 +917,16 @@ html[data-theme="light"] .card-hover:hover {
 }
 .pager-btn:hover { border-color: var(--line); background: var(--panel-strong); }
 .pager-btn.is-off { opacity: .45; pointer-events: none; }
-.pager-info { font-size: .85rem; color: var(--muted); }
+.pager-info { flex-basis: 100%; text-align: center; font-size: .78rem; color: var(--muted); }
 .pager svg { width: 1rem; height: 1rem; }
+.pager-nums { display: inline-flex; align-items: center; gap: .25rem; flex-wrap: wrap; justify-content: center; }
+.pager-num, .pager-btn.is-current { min-width: 2.1rem; justify-content: center; padding-inline: .45rem; font-variant-numeric: tabular-nums; }
+.pager-btn.is-current { border-color: var(--line); background: rgba(224, 180, 99, .14); color: var(--gold-soft); font-weight: 600; pointer-events: none; }
+.pager-gap { color: var(--muted); font-size: .8rem; padding-inline: .1rem; }
+.pager-last { font-size: .8rem; }
+@media (max-width: 480px) {
+    .pager { gap: .3rem; }
+    .pager-btn { padding: .3rem .5rem; font-size: .78rem; }
+    .pager-nums { gap: .2rem; }
+    .pager-num, .pager-btn.is-current { min-width: 1.9rem; padding-inline: .35rem; }
+}

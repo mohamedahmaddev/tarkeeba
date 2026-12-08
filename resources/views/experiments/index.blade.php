@@ -21,5 +21,5 @@
     @endforelse
 </div>
 
-<div class="mt-4">{{ $experiments->links('pagination.simple') }}</div>
+<div class="mt-4"><x-pagination :paginator="$experiments" /></div>
 @endsection

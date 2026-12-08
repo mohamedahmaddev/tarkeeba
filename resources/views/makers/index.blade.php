@@ -65,5 +65,5 @@
     @endforelse
 </div>
 
-<div class="mt-3">{{ $makers->links('pagination.simple') }}</div>
+<div class="mt-3"><x-pagination :paginator="$makers" /></div>
 @endsection

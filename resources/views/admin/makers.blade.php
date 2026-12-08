@@ -87,5 +87,5 @@
     </table>
 </div>
 
-<div class="mt-2">{{ $makers->links('pagination.simple') }}</div>
+<div class="mt-2"><x-pagination :paginator="$makers" /></div>
 @endsection
