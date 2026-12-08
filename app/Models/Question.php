@@ -87,11 +87,16 @@ class Question extends Model
     public function orderedAnswers()
     {
         return $this->answers()
-            ->with(['user.badges', 'formula'])
+            ->with(['user.badges', 'formula', 'comments.user'])
             ->orderByDesc('is_accepted')
             ->orderByDesc('votes_count')
             ->orderBy('id')
             ->get();
+    }
+
+    public function comments(): MorphMany
+    {
+        return $this->morphMany(Comment::class, 'commentable')->oldest();
     }
 
     public function followers(): BelongsToMany

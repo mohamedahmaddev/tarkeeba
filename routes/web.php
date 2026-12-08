@@ -128,6 +128,9 @@ Route::middleware(['auth', 'not-banned'])->group(function () {
     Route::post('/questions/{question}/answers/{answer}/accept', [AnswerController::class, 'accept'])->name('answers.accept');
     Route::delete('/answers/{answer}', [AnswerController::class, 'destroy'])->name('answers.destroy');
 
+    Route::post('/comments/{type}/{id}', [\App\Http\Controllers\CommentController::class, 'store'])->middleware('throttle:posting')->name('comments.store');
+    Route::delete('/comments/{comment}', [\App\Http\Controllers\CommentController::class, 'destroy'])->name('comments.destroy');
+
     Route::post('/votes/{type}/{id}', VoteController::class)->middleware('throttle:reviews')->name('votes.store');
 
     Route::post('/reviews/{type}/{id}', [ReviewController::class, 'store'])->middleware('throttle:reviews')->name('reviews.store');

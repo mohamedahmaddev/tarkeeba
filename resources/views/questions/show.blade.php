@@ -40,6 +40,8 @@
                 @endforeach
             </div>
 
+            <x-comments :commentable="$question" :comments="$question->comments" />
+
             <div class="row tiny mt-2" style="gap:.75rem">
                 <x-share :title="$question->title" :url="$question->url()" />
                 <x-save-button type="question" :id="$question->id" />
@@ -109,6 +111,8 @@
                             @endauth
                         </div>
                     </div>
+
+                    <x-comments :commentable="$answer" :comments="$answer->comments" />
                 </div>
             </div>
         </article>

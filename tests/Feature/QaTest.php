@@ -19,6 +19,28 @@ class QaTest extends TestCase
         $this->seed();
     }
 
+    private function ask(string $slug = 'qa-test-question', bool $seeded = false): Question
+    {
+        $user = $this->member();
+
+        if ($seeded) {
+            $user->forceFill(['is_seeded' => true])->save();
+        }
+
+        $question = Question::create([
+            'user_id' => $user->id,
+            'title' => 'سؤال اختبار عن التعتيق',
+            'slug' => $slug,
+            'body' => 'نص السؤال بالتفصيل الكافي للاختبار هنا.',
+        ]);
+
+        if ($seeded) {
+            $question->forceFill(['is_seeded' => true])->save();
+        }
+
+        return $question->refresh();
+    }
+
     private function member(string $name = 'عضو اختبار'): User
     {
         return User::query()->create([
@@ -32,7 +54,9 @@ class QaTest extends TestCase
 
     public function test_public_can_read_questions_and_tags(): void
     {
-        $question = Question::query()->firstOrFail();
+        $question = $this->ask('public-read-question');
+        $tag = Tag::query()->firstOrCreate(['name' => 'مسك'], ['slug' => 'misk']);
+        $question->tags()->syncWithoutDetaching([$tag->id]);
 
         $this->get('/questions')->assertStatus(200);
         $this->get($question->url())->assertStatus(200)->assertSee($question->title);
@@ -45,7 +69,7 @@ class QaTest extends TestCase
     public function test_guest_cannot_post(): void
     {
         $this->post('/questions', [])->assertRedirect('/login');
-        $question = Question::query()->firstOrFail();
+        $question = $this->ask('guest-post-question');
         $this->post('/questions/'.$question->slug.'/answers', [])->assertRedirect('/login');
     }
 
@@ -132,7 +156,7 @@ class QaTest extends TestCase
 
     public function test_sample_accounts_cannot_vote_and_samples_carry_no_votes(): void
     {
-        $question = Question::query()->where('is_seeded', true)->firstOrFail();
+        $question = $this->ask('seeded-vote-question', true);
         $sampleUser = $question->user;
 
         $this->assertTrue($sampleUser->is_seeded);
@@ -144,7 +168,7 @@ class QaTest extends TestCase
 
     public function test_sitemap_carries_questions_and_batches(): void
     {
-        $question = Question::query()->firstOrFail();
+        $question = $this->ask('sitemap-question');
 
         $response = $this->get('/sitemap.xml')->assertStatus(200);
         $response->assertSee($question->url());

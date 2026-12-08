@@ -79,7 +79,7 @@ class QuestionController extends Controller
             $request->session()->put('question.viewed.'.$question->id, true);
         }
 
-        $question->load(['user.badges', 'tags', 'formula']);
+        $question->load(['user.badges', 'tags', 'formula', 'comments.user']);
 
         $answers = $question->orderedAnswers();
         $viewer = $request->user();

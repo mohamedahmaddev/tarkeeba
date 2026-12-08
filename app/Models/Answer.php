@@ -35,6 +35,11 @@ class Answer extends Model
         return $this->belongsTo(Formula::class);
     }
 
+    public function comments(): MorphMany
+    {
+        return $this->morphMany(Comment::class, 'commentable')->oldest();
+    }
+
     public function votes(): MorphMany
     {
         return $this->morphMany(Vote::class, 'votable');
