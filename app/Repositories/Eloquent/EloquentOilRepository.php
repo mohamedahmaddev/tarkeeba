@@ -43,6 +43,11 @@ class EloquentOilRepository implements OilRepositoryInterface
             });
         }
 
+        if ($plainQuery !== '') {
+            // The whole phrase the person typed first, then the rest.
+            $query->orderByRaw('case when search_text like ? then 0 else 1 end', ['%'.$plainQuery.'%']);
+        }
+
         $scope = (string) ($filters['scope'] ?? '');
 
         if ($scope === 'offers') {
