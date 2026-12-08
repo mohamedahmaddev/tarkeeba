@@ -7,6 +7,7 @@ use App\Models\Formula;
 use App\Models\Question;
 use App\Models\House;
 use App\Models\Oil;
+use App\Models\Maker;
 use App\Models\Section;
 use App\Models\Tag;
 use App\Models\User;
@@ -28,10 +29,16 @@ class SitemapController extends Controller
             route('pages.rules'),
             route('questions.index'),
             route('tags.index'),
+            route('pages.areas'),
+            route('makers.index'),
         ];
 
         foreach ($static as $url) {
             $urls[] = ['loc' => $url, 'lastmod' => now()->toDateString(), 'priority' => '0.8'];
+        }
+
+        foreach (Maker::query()->orderBy('name')->get() as $maker) {
+            $urls[] = ['loc' => $maker->url(), 'lastmod' => $maker->updated_at?->toDateString(), 'priority' => '0.7'];
         }
 
         foreach (Section::query()->active()->get() as $section) {
