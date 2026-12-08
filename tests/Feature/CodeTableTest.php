@@ -147,4 +147,20 @@ class CodeTableTest extends TestCase
         $this->assertSame('Perfume codes: which house is closest', __('codes.title'));
         $this->assertSame('Codes', __('codes.nav'));
     }
+
+    public function test_the_guide_explains_projection_and_the_imperial_price_is_shown(): void
+    {
+        $this->get('/guide/troubleshooting')
+            ->assertStatus(200)
+            ->assertSee(__('guide.troubleshooting.mechanism_title'))
+            ->assertSee('التركيز العالي هو اللي بيكتم الفواحان')
+            ->assertSee(__('guide.troubleshooting.mechanism_alt_title'))
+            ->assertSee('باندا مست');
+
+        $this->get('/codes/imperial-valley')
+            ->assertStatus(200)
+            ->assertSee('اتراكتيف')
+            ->assertSee('٨١٠٠')
+            ->assertSee('٥٠ جم');
+    }
 }

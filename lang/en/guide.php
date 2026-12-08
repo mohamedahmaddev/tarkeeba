@@ -11,6 +11,18 @@ return [
             'The concentration is too high for that particular oil, so it closes up instead of projecting.',
             'Not enough aging: some judge within days, and the result changes after weeks.',
         ],
+        'mechanism_title' => 'Why projection drops when you add more oil',
+        'mechanism_body' => 'The clearest answer in the thread explains the opposite of what people expect: a weak oil pushes you to raise the concentration to hold the scent, and the higher concentration is what mutes the projection. So "add more oil" can be the cause. Three other causes are named in the same answer: the alcohol, too little aging, and ratios that were never set properly. They move together, which is why changing one thing usually does not fix it.',
+        'mechanism_test_title' => 'How to test instead of guessing',
+        'mechanism_test' => [
+            'Small trial batches, not a full bottle on the first try.',
+            'A different oil code from the one you use.',
+            'More than one alcohol type, one after the other.',
+            'More than one concentration, say 15, 20 and 25.',
+            'A month of aging before judging, then compare.',
+        ],
+        'mechanism_alt_title' => 'Alcohols named when the usual ones failed',
+        'mechanism_alt' => 'Three brands came up in that same thread for someone who had already tried another alcohol with the same result. That asker had also tried 96% alcohol, other ratios and other alcohols, which is why the answer moved past "change the alcohol" to a wider set of causes.',
         'ask_title' => 'The questions asked before answering',
         'ask_lead' => 'Before answering "good longevity, no projection", people ask for these, written out:',
         'ask_items' => [

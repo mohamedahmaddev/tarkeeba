@@ -14,6 +14,19 @@
         @endforeach
     </ul>
 
+    <h2 class="mt-3">{{ __('guide.troubleshooting.mechanism_title') }}</h2>
+    <p class="prose" dir="auto">{{ __('guide.troubleshooting.mechanism_body') }}</p>
+
+    <h3 class="mt-2">{{ __('guide.troubleshooting.mechanism_test_title') }}</h3>
+    <ul class="prose" dir="auto">
+        @foreach (__('guide.troubleshooting.mechanism_test') as $step)
+            <li>{{ $step }}</li>
+        @endforeach
+    </ul>
+
+    <h3 class="mt-2">{{ __('guide.troubleshooting.mechanism_alt_title') }}</h3>
+    <p class="prose" dir="auto">{{ __('guide.troubleshooting.mechanism_alt') }}</p>
+
     <h2 class="mt-3">{{ __('guide.troubleshooting.ask_title') }}</h2>
     <p class="small muted" dir="auto">{{ __('guide.troubleshooting.ask_lead') }}</p>
     <ul class="prose" dir="auto">

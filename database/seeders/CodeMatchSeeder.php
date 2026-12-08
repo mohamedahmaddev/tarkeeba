@@ -190,11 +190,11 @@ class CodeMatchSeeder extends Seeder
                 'name' => 'لومال الكسير',
                 'name_en' => 'Lomal Elixir',
                 'evidence' => 'candidates',
-                'note_ar' => 'بيت بيتوصف بكود عالي وتشابه فوق ٩٥٪، وبيت تاني بيتوصف بأنه بعيد. موليهاوزن اتسأل عنه ومفيش إجابة محفوظة.',
-                'note_en' => 'One house reported as a high code above 95% match, another called far off. Molyhausen was asked about with no answer captured.',
+                'note_ar' => 'واحد عنده الأصلي بيقول إن جولدن مان بكود عالي فوق ٩٥٪ شايل الفانيليا الحلوة اللي في الأصلي، وإن زاميش فيه نوتة حادة مش عارف يجيبها منين. وواحد تاني عنده الأصلي بيستخدم زاميش ودولبرج. يعني في بيت متقدم في النقاش، بس ده أنف واحد قصاد أنف تاني، مش ترتيب.',
+                'note_en' => 'Someone who owns the original says the high جولدن مان code carries the original sweet vanilla and that زاميش has a harsh note he cannot place; another owner of the original uses زاميش and Dolberg. One house leads that thread, but it is one nose against another, not a ranking.',
                 'matches' => [
-                    ['جولدن مان', null, null, 'closest', 1, 'كود عالي، تشابه فوق ٩٥٪.'],
-                    ['زاميش', null, null, 'far', 1, 'اتوصف بأنه بعيد عن الأصلي.'],
+                    ['جولدن مان', null, null, 'closest', 1, 'كود عالي فوق ٩٥٪، والفانيليا الحلوة بتاعة الأصلي بتبان فيه.'],
+                    ['زاميش', null, null, 'candidate', 1, 'مستخدم عند واحد عنده الأصلي، وفي رأي تاني فيه نوتة حادة.'],
                 ],
             ],
             [
@@ -236,11 +236,11 @@ class CodeMatchSeeder extends Seeder
                 'name' => 'امبريال فالي',
                 'name_en' => 'Imperial Valley',
                 'evidence' => 'candidates',
-                'note_ar' => 'أكتر سؤال بيتكرر في القراية: أنهي بيت وبكام. بيت اتسمى الأول، وبيت تاني بعده، وإجابة تالتة حوّلت السؤال لمورد في السوق مش لبيت.',
-                'note_en' => 'The most repeated question in the read: which house, and at what price. One house named first, another second, and a third answer pointed at a market supplier rather than a house.',
+                'note_ar' => 'أول اقتراح كان لابرون، وبعدين اتراكتيف اتسمى أحسن امبريال في السوق من واحد جرّبه بنفسه، واتكرر مرتين. أول سعر حقيقي في اللي اتجمع ٨١٠٠، والبيع من ٥٠ جم وطالع، ومش واضح السعر لكام جرام بالظبط. مفيش نسبة خلط متسجلة لأي بيت.',
+                'note_en' => 'لابرون was the first suggestion, then اتراكتيف was called the best Imperial on the market by someone reporting first-hand use, and named twice. The first real price in the pull is 8100, sold from 50 g upward, with the weight behind that price not stated. No mixing ratio is recorded for either house.',
                 'matches' => [
-                    ['لابرون', null, null, 'closest'],
-                    ['اتراكتيف', null, null, 'candidate'],
+                    ['اتراكتيف', null, null, 'closest', 2, 'أحسن امبريال في السوق حسب تجربة مباشرة، واتسمى مرتين.'],
+                    ['لابرون', null, null, 'candidate', 1, 'الاقتراح الأول قبل ما اتراكتيف يتسمى.'],
                 ],
             ],
             [
