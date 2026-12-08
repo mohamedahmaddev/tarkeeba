@@ -77,7 +77,7 @@
 
         <div class="row" style="gap:.4rem">
             @auth
-                @php $unread = auth()->user()->unreadNotifications()->count(); @endphp
+                @php $unread = auth()->user()->unreadAlertsCount(); @endphp
                 <a class="btn btn-plain btn-sm" href="{{ route('notifications.index') }}">
                     <x-icon name="message" :size="15" />
                     {{ __('site.notify.short') }}@if ($unread > 0) ({{ $unread }})@endif

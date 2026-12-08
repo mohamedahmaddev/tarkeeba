@@ -138,6 +138,18 @@ class User extends Authenticatable
         $this->notify(new \App\Notifications\ResetPasswordNotification($token));
     }
 
+    /**
+     * Unread in-app alerts, safe to call even before the notifications table exists.
+     */
+    public function unreadAlertsCount(): int
+    {
+        if (! \Illuminate\Support\Facades\Schema::hasTable('notifications')) {
+            return 0;
+        }
+
+        return $this->unreadNotifications()->count();
+    }
+
     public function followers(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(\App\Models\Follow::class, 'followed_id');
