@@ -162,6 +162,16 @@ class OilAliases
                 ? mb_strpos($term, $arabic) !== false
                 : (in_array($arabic, $words, true) || (mb_strlen($arabic) >= 4 && mb_strpos($term, $arabic) !== false));
 
+            // A few typed letters are enough: "نعن" should already find mint.
+            if (! $hit) {
+                foreach ($words as $word) {
+                    if (mb_strlen($word) >= 2 && mb_strpos($arabic, $word) === 0) {
+                        $hit = true;
+                        break;
+                    }
+                }
+            }
+
             if (! $hit) {
                 continue;
             }
