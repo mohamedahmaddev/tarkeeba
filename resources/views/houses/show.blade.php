@@ -43,7 +43,7 @@
                     <tr>
                         <td><a href="{{ $offer->oil->url() }}">{{ $offer->oil->displayName() }}</a></td>
                         <td>{{ $offer->label ?: __('site.misc.not_set') }}</td>
-                        <td>{{ $offer->price !== null ? number_format($offer->price, 2).' '.$offer->currency : __('site.misc.not_set') }}</td>
+                        <td>{{ $offer->price !== null ? number_format($offer->price, 2).' '.$offer->currency : '' }}</td>
                         <td><x-stars :value="$offer->rating_avg" :count="$offer->rating_count" /></td>
                     </tr>
                 @empty

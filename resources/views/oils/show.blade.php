@@ -77,7 +77,7 @@
                             @if ($offer->concentration)<span class="chip tiny">{{ $offer->concentration }}</span>@endif
                         </td>
                         <td>{{ $offer->size_ml ?? '—' }}</td>
-                        <td>{{ $offer->price !== null ? number_format($offer->price, 2).' '.$offer->currency : '—' }}</td>
+                        <td>{{ $offer->price !== null ? number_format($offer->price, 2).' '.$offer->currency : '' }}</td>
                         <td><x-stars :value="$offer->rating_avg" :count="$offer->rating_count" /></td>
                         <td>
                             @if ($offer->url)
@@ -119,7 +119,7 @@
                         <input id="size_ml" type="number" name="size_ml" min="1" max="5000">
                     </div>
                     <div class="field">
-                        <label for="price">{{ __('site.oil.price') }}</label>
+                        <label for="price">{{ __('site.oil.price') }} <span class="small muted">(اختياري)</span></label>
                         <input id="price" type="number" step="0.01" name="price" min="0">
                     </div>
                     <div class="field">
@@ -167,6 +167,7 @@
                 <x-formula-card :formula="$formula" />
             @endforeach
         </div>
+        <p class="mt-3"><a class="btn btn-ghost btn-sm" href="{{ route('formulas.index', ['oil_id' => $oil->id]) }}">كل التركيبات اللي فيها {{ $oil->displayName() }}</a></p>
     </section>
 @endif
 @endsection

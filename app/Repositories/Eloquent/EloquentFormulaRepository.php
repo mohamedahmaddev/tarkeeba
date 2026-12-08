@@ -54,12 +54,29 @@ class EloquentFormulaRepository implements FormulaRepositoryInterface
 
     public function forOil(Oil $oil, int $limit = 6): Collection
     {
-        return Formula::query()->published()
-            ->where('oil_id', $oil->id)
-            ->with(['author', 'section'])
-            ->latest('published_at')
+        $query = Formula::query()->published()->with(['author', 'section']);
+
+        $this->whereUsesOil($query, (int) $oil->id);
+
+        return $query
+            ->orderByDesc('rating_count')
+            ->orderByDesc('rating_avg')
+            ->orderByDesc('observation_count')
+            ->orderByDesc('published_at')
             ->limit($limit)
             ->get();
+    }
+
+    /**
+     * A formula uses an oil either as the oil it is built around or as one of
+     * the components in one of its batches. Both count as a real link.
+     */
+    private function whereUsesOil(Builder $query, int $oilId): void
+    {
+        $query->where(function (Builder $inner) use ($oilId) {
+            $inner->where('oil_id', $oilId)
+                ->orWhereHas('batches.components', fn (Builder $components) => $components->where('oil_id', $oilId));
+        });
     }
 
     public function findBySlug(string $slug): ?Formula
@@ -97,7 +114,7 @@ class EloquentFormulaRepository implements FormulaRepositoryInterface
         }
 
         if (! empty($filters['oil_id'])) {
-            $query->where('oil_id', (int) $filters['oil_id']);
+            $this->whereUsesOil($query, (int) $filters['oil_id']);
         }
 
         if (! empty($filters['author_id'])) {
