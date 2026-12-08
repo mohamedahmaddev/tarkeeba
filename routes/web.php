@@ -171,7 +171,15 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
 Route::view('/rules', 'pages.rules')->name('pages.rules');
 Route::view('/credits', 'pages.credits')->name('pages.credits');
-Route::view('/areas', 'pages.areas')->name('pages.areas');
+Route::get('/areas', function () {
+    $areas = collect(config('areas'))->map(function (array $area) {
+        $area['makers_count'] = \App\Models\Maker::query()->where('area_slug', $area['slug'])->count();
+
+        return $area;
+    });
+
+    return view('pages.areas', ['areas' => $areas]);
+})->name('pages.areas');
 
 Route::get('/makers', [\App\Http\Controllers\MakerController::class, 'index'])->name('makers.index');
 Route::get('/makers/{slug}', [\App\Http\Controllers\MakerController::class, 'show'])->name('makers.show');

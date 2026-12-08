@@ -9,16 +9,45 @@ use Illuminate\View\View;
 
 class MakerController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $query = trim((string) $request->query('q', ''));
+        $areaSlug = (string) $request->query('area', '');
+
         $makers = Maker::query()
             ->withCount('reviews')
+            ->when($query !== '', function ($builder) use ($query) {
+                $builder->where(function ($inner) use ($query) {
+                    $inner->where('name', 'like', '%'.$query.'%')
+                        ->orWhere('name_en', 'like', '%'.$query.'%')
+                        ->orWhere('known_for', 'like', '%'.$query.'%');
+                });
+            })
+            ->when($areaSlug !== '', function ($builder) use ($areaSlug) {
+                if ($areaSlug === 'online') {
+                    $builder->whereNull('area_slug');
+                } else {
+                    $builder->where('area_slug', $areaSlug);
+                }
+            })
             ->orderBy('name')
-            ->paginate(24);
+            ->paginate(24)
+            ->withQueryString();
+
+        $areas = collect(config('areas'))->map(function (array $area) {
+            $area['makers_count'] = Maker::query()->where('area_slug', $area['slug'])->count();
+
+            return $area;
+        });
+
+        $onlineCount = Maker::query()->whereNull('area_slug')->count();
 
         return view('makers.index', [
             'makers' => $makers,
-            'areas' => config('areas'),
+            'areas' => $areas,
+            'onlineCount' => $onlineCount,
+            'q' => $query,
+            'activeArea' => $areaSlug,
             'seo' => [
                 'title' => 'صنّاع وبراندات عطور مصرية',
                 'description' => 'دليل صنّاع وبراندات العطور في مصر، كل واحد بمصدره، والتقييمات من أعضاء حقيقيين.',

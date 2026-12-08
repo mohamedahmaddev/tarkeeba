@@ -11,13 +11,19 @@
 </div>
 
 <div class="grid-2 mt-3" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem">
-    @foreach (config('areas') as $area)
+    @foreach ($areas as $area)
         <article class="card" style="padding:1rem">
             <h2 style="margin:0 0 .25rem;font-size:1.15rem">{{ $area['name'] }}</h2>
             <p class="muted" style="margin:0 0 .5rem;font-size:.9rem">{{ $area['where'] }}</p>
             <p style="margin:0 0 .5rem"><strong>بيتباع فيه إيه:</strong> {{ $area['what'] }}</p>
             <p style="margin:0 0 .5rem"><strong>ليه يهمك:</strong> {{ $area['why'] }}</p>
             <p style="margin:0 0 .5rem"><strong>نصيحة عملية:</strong> {{ $area['tip'] }}</p>
+            <p style="margin:.6rem 0 0">
+                <a class="btn btn-ghost btn-sm" href="{{ route('makers.index', ['area' => $area['slug']]) }}">أشهر صنّاع العطور في المنطقة دي</a>
+                @if (($area['makers_count'] ?? 0) > 0)
+                    <span class="muted" style="font-size:.85rem">{{ $area['makers_count'] }} صانع مربوط بالمنطقة</span>
+                @endif
+            </p>
             <p class="muted" style="margin:.5rem 0 0;font-size:.85rem">
                 المصادر:
                 @foreach ($area['sources'] as $i => $source)
