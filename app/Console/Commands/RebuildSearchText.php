@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Oil;
+use App\Models\Question;
 use Illuminate\Console\Command;
 
 /**
@@ -27,7 +28,16 @@ class RebuildSearchText extends Command
             }
         });
 
-        $this->info('Rebuilt search text for '.$count.' oils.');
+        $questions = 0;
+
+        Question::query()->orderBy('id')->chunk(200, function ($rows) use (&$questions): void {
+            foreach ($rows as $row) {
+                $row->save();
+                $questions++;
+            }
+        });
+
+        $this->info('Rebuilt search text for '.$count.' oils and '.$questions.' questions.');
 
         return self::SUCCESS;
     }

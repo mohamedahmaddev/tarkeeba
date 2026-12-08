@@ -210,4 +210,56 @@ class QuestionFlowTest extends TestCase
 
         $this->get('/search?q=oud')->assertStatus(200)->assertSee('عود');
     }
+
+    public function test_one_shared_word_in_a_short_title_is_not_offered_as_a_duplicate(): void
+    {
+        $asker = $this->member('السائل');
+        // Two real words in the new title, one of them shared: that is half
+        // the title, which used to be enough to offer a duplicate.
+        $this->question($asker, 'جودفاير مسك', 'short-title-canonical');
+
+        $author = $this->member('سائل تاني');
+
+        $this->actingAs($author)->post('/questions', [
+            'title' => 'جودفاير خالص',
+            'body' => 'سؤال قصير عن الجودفاير لوحده، مش عن المسك.',
+        ])->assertSessionMissing('near_duplicates');
+
+        $this->assertSame(2, Question::query()->count());
+    }
+
+    public function test_an_old_thread_is_still_offered_as_a_duplicate(): void
+    {
+        $asker = $this->member('السائل');
+        $old = $this->question($asker, 'جود فاير بيت مين الأصلي', 'old-canonical');
+        $old->forceFill(['last_activity_at' => now()->subYears(2)])->save();
+
+        // More recent activity than the old thread, so a recency window would
+        // have pushed the real answer out of view.
+        $rows = [];
+        for ($i = 1; $i <= 401; $i++) {
+            $rows[] = [
+                'user_id' => $asker->id,
+                'title' => 'سؤال متأخر رقم '.$i,
+                'slug' => 'filler-'.$i,
+                'body' => 'نص السؤال بالتفصيل الكافي للاختبار هنا.',
+                'status' => 'published',
+                'last_activity_at' => now()->subDay(),
+                'created_at' => now()->subDay(),
+                'updated_at' => now()->subDay(),
+            ];
+        }
+
+        foreach (array_chunk($rows, 100) as $chunk) {
+            \Illuminate\Support\Facades\DB::table('questions')->insert($chunk);
+        }
+
+        $author = $this->member('سائل تاني');
+
+        $this->actingAs($author)->post('/questions', [
+            'title' => 'جود فاير بيت مين الأصلي',
+            'body' => 'نفس السؤال القديم بالظبط، عايز أعرف لو فيه إجابة محدثة.',
+        ])->assertRedirect(route('questions.create'))
+            ->assertSessionHas('near_duplicates');
+    }
 }

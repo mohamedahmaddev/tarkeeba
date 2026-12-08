@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use App\Support\SearchText;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -148,5 +149,14 @@ class Question extends Model
     public function saves(): \Illuminate\Database\Eloquent\Relations\MorphMany
     {
         return $this->morphMany(\App\Models\Save::class, 'saveable');
+    }
+
+    protected static function booted(): void
+    {
+        // The folded title the duplicate check searches on. Kept in step with
+        // the title on every save so a rename cannot leave a stale copy.
+        static::saving(function (Question $question): void {
+            $question->search_text = SearchText::normalize($question->title);
+        });
     }
 }
