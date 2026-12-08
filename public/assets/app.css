@@ -477,8 +477,11 @@ html[data-theme="light"] {
 html[data-theme="light"] body {
     background:
         radial-gradient(900px 520px at 88% -8%, rgba(217, 160, 106, 0.28), transparent 62%),
-        radial-gradient(760px 460px at 4% 4%, rgba(180, 112, 58, 0.14), transparent 60%),
+        radial-gradient(760px 460px at 4% 4%, rgba(180, 112, 58, 0.16), transparent 60%),
+        radial-gradient(680px 520px at 92% 58%, rgba(47, 107, 79, 0.14), transparent 62%),
+        radial-gradient(720px 540px at 6% 82%, rgba(180, 112, 58, 0.18), transparent 64%),
         linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 58%, #F2ECDF 100%);
+    background-attachment: fixed;
 }
 
 html[data-theme="light"] .site-header {
@@ -785,4 +788,129 @@ html[data-theme="dark"] .attached-formula {
     -webkit-backdrop-filter: blur(28px) saturate(175%);
     border-color: rgba(255, 255, 255, .17);
     box-shadow: 0 30px 70px -42px rgba(0, 0, 0, .95), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+
+/* ============================================================
+   Real glass: stronger transparency and a glossy sheen on cards
+   ============================================================ */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .qa-row,
+html[data-theme="dark"] .qa-answer,
+html[data-theme="dark"] .tile,
+html[data-theme="dark"] .filter-bar,
+html[data-theme="dark"] .hero-panel,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .material,
+html[data-theme="dark"] .page-banner,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] .attached-formula,
+html[data-theme="dark"] .qa-stat-box,
+html[data-theme="dark"] .tag-card {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(158deg, rgba(255, 255, 255, .17) 0%, rgba(255, 255, 255, .055) 46%, rgba(255, 255, 255, .028) 100%);
+    backdrop-filter: blur(34px) saturate(190%);
+    -webkit-backdrop-filter: blur(34px) saturate(190%);
+    border-color: rgba(255, 255, 255, .23);
+    box-shadow:
+        0 34px 80px -46px rgba(0, 0, 0, .98),
+        inset 0 1px 0 rgba(255, 255, 255, .30),
+        inset 0 -1px 0 rgba(255, 255, 255, .06);
+}
+
+html[data-theme="dark"] .card::after,
+html[data-theme="dark"] .qa-row::after,
+html[data-theme="dark"] .tile::after,
+html[data-theme="dark"] .filter-bar::after,
+html[data-theme="dark"] .hero-panel::after,
+html[data-theme="dark"] .step-card::after,
+html[data-theme="dark"] .material::after,
+html[data-theme="dark"] .page-banner::after,
+html[data-theme="dark"] .table-wrap::after,
+html[data-theme="dark"] .qa-stat-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        linear-gradient(118deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .07) 16%, rgba(255, 255, 255, 0) 32%),
+        radial-gradient(130% 100% at 8% -18%, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 58%);
+    opacity: .95;
+}
+
+html[data-theme="dark"] .card > *,
+html[data-theme="dark"] .qa-row > *,
+html[data-theme="dark"] .tile > *,
+html[data-theme="dark"] .hero-panel > *,
+html[data-theme="dark"] .page-banner > *,
+html[data-theme="dark"] .table-wrap > * {
+    position: relative;
+    z-index: 1;
+}
+
+html[data-theme="light"] .card,
+html[data-theme="light"] .qa-row,
+html[data-theme="light"] .qa-answer,
+html[data-theme="light"] .tile,
+html[data-theme="light"] .filter-bar,
+html[data-theme="light"] .hero-panel,
+html[data-theme="light"] .step-card,
+html[data-theme="light"] .material,
+html[data-theme="light"] .page-banner,
+html[data-theme="light"] .table-wrap,
+html[data-theme="light"] .qa-stat-box,
+html[data-theme="light"] .tag-card {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(158deg, rgba(255, 255, 255, .52) 0%, rgba(255, 255, 255, .26) 52%, rgba(255, 255, 255, .18) 100%);
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    border-color: rgba(255, 255, 255, .95);
+    box-shadow:
+        0 26px 60px -38px rgba(20, 32, 28, .38),
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        inset 0 0 0 1px rgba(20, 32, 28, .045),
+        inset 0 -1px 0 rgba(20, 32, 28, .06);
+}
+
+html[data-theme="light"] .card::after,
+html[data-theme="light"] .qa-row::after,
+html[data-theme="light"] .tile::after,
+html[data-theme="light"] .hero-panel::after,
+html[data-theme="light"] .page-banner::after,
+html[data-theme="light"] .table-wrap::after,
+html[data-theme="light"] .qa-stat-box::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        linear-gradient(118deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, .45) 16%, rgba(255, 255, 255, 0) 34%),
+        radial-gradient(130% 100% at 6% -20%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 60%);
+    opacity: .95;
+}
+
+html[data-theme="light"] .card > *,
+html[data-theme="light"] .qa-row > *,
+html[data-theme="light"] .tile > *,
+html[data-theme="light"] .hero-panel > *,
+html[data-theme="light"] .page-banner > *,
+html[data-theme="light"] .table-wrap > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Keep the hover lift readable over the stronger sheen. */
+html[data-theme="dark"] .card-hover:hover {
+    background: linear-gradient(158deg, rgba(255, 255, 255, .21), rgba(255, 255, 255, .08));
+    border-color: rgba(255, 255, 255, .30);
+}
+html[data-theme="light"] .card-hover:hover {
+    background: linear-gradient(158deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .66));
 }
