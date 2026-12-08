@@ -77,8 +77,10 @@ class OilController extends Controller
                     ->whereKeyNot($oil->id)
                     ->orderByDesc('offers_count')
                     ->orderBy('name')
-                    ->limit(6)
+                    ->limit(18)
                     ->get()
+                    ->unique('name')
+                    ->take(6)
                 : collect(),
             'myReview' => $request->user()?->id
                 ? $oil->reviews()->where('user_id', $request->user()->id)->first()
