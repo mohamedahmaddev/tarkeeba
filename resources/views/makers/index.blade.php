@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'صنّاع وبراندات عطور مصرية')
+@section('title', 'محلات وتجار العطور في مصر')
 
 @section('content')
 <div class="row-between">
     <div>
-        <h1 style="margin-block-end:.2rem">صنّاع وبراندات عطور مصرية</h1>
-        <p class="muted" style="margin:0;max-width:70ch">كل اسم هنا مذكور في مصدر عام، ولينك المصدر على صفحته. الصفحات مكتوبة بإيدينا من المصادر، والتقييمات بتيجي من أعضاء حقيقيين بس.</p>
+        <h1 style="margin-block-end:.2rem">محلات وتجار العطور في مصر</h1>
+        <p class="muted" style="margin:0;max-width:70ch">محلات وتجار على الأرض في الجامع الأحمر والعتبة والحسين والأزهر، اللي الناس بتروح تشتري منهم الزيت الخام ومستلزمات التركيب. كل محل معاه مصدره، واللي لسه مفيش له مصدر مكتوب عليه إنه بترشيح من صاحب الموقع.</p>
     </div>
     <a class="btn btn-ghost" href="{{ route('pages.areas') }}">مناطق العطور</a>
 </div>
@@ -15,7 +15,7 @@
     @if ($activeArea !== '')
         <input type="hidden" name="area" value="{{ $activeArea }}">
     @endif
-    <input type="search" name="q" value="{{ $q }}" placeholder="دور بالاسم أو بالحاجة المشهورة بيها" style="max-width:22rem">
+    <input type="search" name="q" value="{{ $q }}" placeholder="دور باسم المحل أو الشارع" style="max-width:22rem">
     <button class="btn btn-ghost btn-sm" type="submit">دور</button>
     @if ($q !== '' || $activeArea !== '')
         <a class="btn btn-plain btn-sm" href="{{ route('makers.index') }}">امسح الفلتر</a>
@@ -23,8 +23,8 @@
 </form>
 
 <div class="mt-2" style="display:flex;gap:.4rem;flex-wrap:wrap">
-    <a class="chip {{ $activeArea === '' ? 'active' : '' }}" href="{{ route('makers.index', array_filter(['q' => $q ?: null])) }}">كل الصنّاع</a>
-    <a class="chip {{ $activeArea === 'online' ? 'active' : '' }}" href="{{ route('makers.index', array_filter(['area' => 'online', 'q' => $q ?: null])) }}">أونلاين ({{ $onlineCount }})</a>
+    <a class="chip {{ $activeArea === '' ? 'active' : '' }}" href="{{ route('makers.index', array_filter(['q' => $q ?: null])) }}">كل المحلات</a>
+    <a class="chip {{ $activeArea === 'online' ? 'active' : '' }}" href="{{ route('makers.index', array_filter(['area' => 'online', 'q' => $q ?: null])) }}">بلا منطقة ({{ $onlineCount }})</a>
     @foreach ($areas as $area)
         <a class="chip {{ $activeArea === $area['slug'] ? 'active' : '' }}" href="{{ route('makers.index', array_filter(['area' => $area['slug'], 'q' => $q ?: null])) }}">{{ $area['name'] }} ({{ $area['makers_count'] }})</a>
     @endforeach
@@ -37,15 +37,15 @@
             @if ($maker->name_en)
                 <p class="muted" style="margin:0 0 .5rem;font-size:.85rem">{{ $maker->name_en }}</p>
             @endif
-            <p style="margin:0 0 .5rem;font-size:.8rem">
-                <span class="chip">{{ $maker->kind === 'shop' ? 'محل / تاجر' : 'براند' }}</span>
-            </p>
+            @if ($maker->address)
+                <p class="muted" style="margin:0 0 .4rem;font-size:.85rem">{{ $maker->address }}</p>
+            @endif
             @if ($maker->known_for)
                 <p style="margin:0 0 .5rem">{{ $maker->known_for }}</p>
             @endif
             @php($makerArea = collect($areas)->firstWhere('slug', $maker->area_slug))
             <p class="muted" style="margin:.5rem 0 0;font-size:.85rem">
-                {{ $makerArea['name'] ?? 'أونلاين' }} ·
+                {{ $makerArea['name'] ?? 'سوق تاني' }} ·
                 {{ $maker->reviews_count > 0 ? $maker->reviews_count.' تقييم' : 'لسه مفيش تقييمات' }}
                 @php($sourcedCount = collect($maker->sources ?? [])->whereNotNull('url')->count())
                 · {{ $sourcedCount > 0 ? $sourcedCount.' مصدر' : 'بترشيح من صاحب الموقع' }}
@@ -54,12 +54,12 @@
     @empty
         <div class="card" style="padding:1rem">
             @if ($activeArea !== '' && $activeArea !== 'online')
-                <p class="muted" style="margin:0 0 .5rem">مفيش صانع مربوط بالمنطقة دي لحد دلوقتي. إحنا بنربط الصانع بمنطقة بس لما مصدر يقول إنه فيها.</p>
-                <a class="btn btn-ghost btn-sm" href="{{ route('makers.index') }}">شوف كل الصنّاع</a>
+                <p class="muted" style="margin:0 0 .5rem">مفيش محل مربوط بالمنطقة دي لحد دلوقتي. إحنا بنربط المحل بمنطقة بس لما عنوانه أو مصدره يقول إنه فيها.</p>
+                <a class="btn btn-ghost btn-sm" href="{{ route('makers.index') }}">شوف كل المحلات</a>
             @elseif ($q !== '')
                 <p class="muted" style="margin:0">مفيش نتايج للبحث ده.</p>
             @else
-                <p class="muted" style="margin:0">مفيش صنّاع مضافين لسه.</p>
+                <p class="muted" style="margin:0">مفيش محلات مضافة لسه.</p>
             @endif
         </div>
     @endforelse

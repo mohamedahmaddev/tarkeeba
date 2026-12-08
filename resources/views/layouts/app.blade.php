@@ -116,7 +116,7 @@
             <a href="{{ route('questions.index') }}">{{ __('qa.nav.questions') }}</a>
             <a href="{{ route('people.index') }}">{{ __('site.nav.people') }}</a>
             <a href="{{ route('pages.areas') }}">مناطق العطور</a>
-            <a href="{{ route('makers.index') }}">الصنّاع</a>
+            <a href="{{ route('makers.index') }}">المحلات والتجار</a>
             <a href="{{ route('pages.rules') }}">{{ __('site.footer.rules') }}</a>
             <a href="{{ route('pages.credits') }}">{{ __('site.credits.title') }}</a>
         </div>

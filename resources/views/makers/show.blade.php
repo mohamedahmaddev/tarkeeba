@@ -8,8 +8,9 @@
         <h1 style="margin-block-end:.15rem">{{ $maker->name }}</h1>
         <p class="muted" style="margin:0">
             @if ($maker->name_en){{ $maker->name_en }} · @endif
-            {{ $maker->kind === 'shop' ? 'محل / تاجر عطور' : 'براند مصري' }}
-            @if ($area) · <a href="{{ route('pages.areas') }}">{{ $area['name'] }}</a>@endif
+            محل / تاجر عطور
+            @if ($area) · <a href="{{ route('makers.index', ['area' => $area['slug']]) }}">{{ $area['name'] }}</a>@endif
+            @if ($maker->address) · {{ $maker->address }}@endif
         </p>
     </div>
     @if ($maker->website)

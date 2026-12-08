@@ -21,7 +21,7 @@
             <p style="margin:.6rem 0 0">
                 <a class="btn btn-ghost btn-sm" href="{{ route('makers.index', ['area' => $area['slug']]) }}">أشهر صنّاع العطور في المنطقة دي</a>
                 @if (($area['makers_count'] ?? 0) > 0)
-                    <span class="muted" style="font-size:.85rem">{{ $area['makers_count'] }} صانع مربوط بالمنطقة</span>
+                    <span class="muted" style="font-size:.85rem">{{ $area['makers_count'] }} محل وتاجر مربوط بالمنطقة</span>
                 @endif
             </p>
             <p class="muted" style="margin:.5rem 0 0;font-size:.85rem">
@@ -36,6 +36,6 @@
 
 <div class="card mt-3" style="padding:1rem">
     <h2 style="margin:0 0 .25rem;font-size:1.05rem">القسم لسه بيتبني</h2>
-    <p class="muted" style="margin:0">دلوقتي فيه أربع مناطق كل واحدة بمصدرها. المناطق التانية وصفحات الصنّاع بتتضاف واحدة واحدة، وكل اسم بنحتاج نقدر نشاور على مصدر بيقوله. لو انت صانع أو تاجر في منطقة مش مذكورة، ابعتلنا ولينك صفحتك وهنضيفها.</p>
+    <p class="muted" style="margin:0">دلوقتي فيه أربع مناطق كل واحدة بمصدرها. المناطق التانية وصفحات المحلات بتتضاف واحدة واحدة، وكل اسم بنحتاج نقدر نشاور على مصدر بيقوله. لو انت صاحب محل أو تاجر في منطقة مش مذكورة، ابعتلنا ولينك صفحتك وهنضيفها.</p>
 </div>
 @endsection

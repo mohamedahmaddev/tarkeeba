@@ -49,8 +49,8 @@ class MakerController extends Controller
             'q' => $query,
             'activeArea' => $areaSlug,
             'seo' => [
-                'title' => 'صنّاع وبراندات عطور مصرية',
-                'description' => 'دليل صنّاع وبراندات العطور في مصر، كل واحد بمصدره، والتقييمات من أعضاء حقيقيين.',
+                'title' => 'محلات وتجار العطور في مصر',
+                'description' => 'دليل محلات وتجار العطور والزيوت الخام في الجامع الأحمر والعتبة والحسين والأزهر، كل محل بمصدره.',
             ],
         ]);
     }
@@ -66,7 +66,7 @@ class MakerController extends Controller
             'area' => collect(config('areas'))->firstWhere('slug', $maker->area_slug),
             'seo' => [
                 'type' => 'website',
-                'title' => $maker->name.' - صانع عطور مصري',
+                'title' => $maker->name.' - محل عطور في مصر',
                 'description' => mb_substr((string) $maker->bio, 0, 155),
             ],
         ]);
