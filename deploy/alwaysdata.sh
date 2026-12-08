@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Deploy تركيبة on alwaysdata from the public GitHub repo.
+# Runs from the panel's scheduled task; every step prints so the task log shows
+# exactly where a run stopped.
+set -euo pipefail
+
+export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
+APP_DIR="$HOME/tarkeeba"
+APP_URL="${APP_URL:-https://tarkeeba.alwaysdata.net}"
+
+echo "== step: source"
+if [ -d "$APP_DIR/.git" ]; then
+  cd "$APP_DIR"
+  git fetch --depth 1 origin main
+  git reset --hard origin/main
+else
+  cd "$HOME"
+  git clone --depth 1 https://github.com/mohamedahmaddev/tarkeeba.git "$APP_DIR"
+  cd "$APP_DIR"
+fi
+echo "commit: $(git rev-parse --short HEAD)"
+
+echo "== step: composer"
+if command -v composer >/dev/null 2>&1; then
+  COMPOSER_BIN="composer"
+elif [ -f "$HOME/composer.phar" ]; then
+  COMPOSER_BIN="php $HOME/composer.phar"
+else
+  php -r "copy('https://getcomposer.org/installer','/tmp/ci.php');" >/dev/null
+  php /tmp/ci.php --install-dir="$HOME" --filename=composer.phar >/dev/null
+  COMPOSER_BIN="php $HOME/composer.phar"
+fi
+$COMPOSER_BIN install --no-dev --optimize-autoloader --no-interaction --no-progress
+
+echo "== step: env"
+if [ ! -f .env ]; then
+  cp .env.example .env
+  php artisan key:generate --force
+  {
+    echo "APP_ENV=production"
+    echo "APP_DEBUG=false"
+    echo "APP_URL=$APP_URL"
+    echo "DB_CONNECTION=sqlite"
+    echo "LOG_CHANNEL=daily"
+    echo "LOG_LEVEL=warning"
+    echo "SESSION_DRIVER=database"
+    echo "CACHE_STORE=database"
+    echo "QUEUE_CONNECTION=sync"
+    echo "MAIL_MAILER=log"
+  } >> .env
+  echo "created .env"
+else
+  echo "kept existing .env"
+fi
+
+echo "== step: storage"
+mkdir -p storage/app/public storage/framework/{cache/data,sessions,views} storage/logs bootstrap/cache
+[ -f database/database.sqlite ] || touch database/database.sqlite
+php artisan storage:link >/dev/null 2>&1 || true
+
+echo "== step: database"
+php artisan migrate --force
+php artisan site:bootstrap
+
+echo "== step: caches"
+php artisan config:cache
+php artisan route:clear >/dev/null 2>&1 || true
+php artisan view:cache
+
+echo "== done: $(git rev-parse --short HEAD)"
