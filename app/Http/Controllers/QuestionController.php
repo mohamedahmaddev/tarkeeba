@@ -53,7 +53,7 @@ class QuestionController extends Controller
         };
 
         return view('questions.index', [
-            'questions' => $query->paginate(15)->withQueryString(),
+            'questions' => $query->paginate(30)->withQueryString(),
             'sort' => $sort,
             'term' => $term,
             'activeTag' => $tagSlug !== '' ? Tag::query()->where('slug', $tagSlug)->first() : null,

@@ -11,15 +11,15 @@ use Illuminate\Database\Eloquent\Collection;
 
 interface FormulaRepositoryInterface
 {
-    public function paginate(array $filters, int $perPage = 12): LengthAwarePaginator;
+    public function paginate(array $filters, int $perPage = 30): LengthAwarePaginator;
 
     public function featured(int $limit = 3): Collection;
 
     public function latest(int $limit = 6): Collection;
 
-    public function forSection(Section $section, array $filters, int $perPage = 12): LengthAwarePaginator;
+    public function forSection(Section $section, array $filters, int $perPage = 30): LengthAwarePaginator;
 
-    public function forAuthor(User $author, int $perPage = 12): LengthAwarePaginator;
+    public function forAuthor(User $author, int $perPage = 30): LengthAwarePaginator;
 
     public function forOil(Oil $oil, int $limit = 6): Collection;
 

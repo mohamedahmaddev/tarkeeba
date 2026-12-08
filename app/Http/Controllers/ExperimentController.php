@@ -41,7 +41,7 @@ class ExperimentController extends Controller
     public function index(): View
     {
         return view('experiments.index', [
-            'experiments' => Experiment::query()->with(['user', 'batches'])->latest()->paginate(12),
+            'experiments' => Experiment::query()->with(['user', 'batches'])->latest()->paginate(30),
             'seo' => [
                 'title' => __('site.seo.experiments_title'),
                 'description' => __('site.seo.experiments_desc'),

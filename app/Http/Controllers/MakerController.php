@@ -31,7 +31,7 @@ class MakerController extends Controller
                 }
             })
             ->orderBy('name')
-            ->paginate(24)
+            ->paginate(30)
             ->withQueryString();
 
         $areas = collect(config('areas'))->map(function (array $area) {

@@ -14,7 +14,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 class EloquentOilRepository implements OilRepositoryInterface
 {
-    public function paginate(array $filters, int $perPage = 12): LengthAwarePaginator
+    public function paginate(array $filters, int $perPage = 30): LengthAwarePaginator
     {
         $query = Oil::query()->published()->with(['section', 'offers.house']);
 

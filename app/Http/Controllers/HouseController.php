@@ -24,7 +24,7 @@ class HouseController extends Controller
                 'title' => __('site.seo.houses_title'),
                 'description' => __('site.seo.houses_desc'),
             ],
-            'houses' => House::query()->withCount('offers')->orderBy('name')->paginate(24),
+            'houses' => House::query()->withCount('offers')->orderBy('name')->paginate(30),
         ]);
     }
 
@@ -42,7 +42,7 @@ class HouseController extends Controller
                 'description' => __('site.seo.house_desc', ['name' => $house->displayName()]),
                 'jsonld' => [Schema::organization($house)],
             ],
-            'offers' => $house->offers()->with('oil')->orderByDesc('rating_avg')->paginate(20),
+            'offers' => $house->offers()->with('oil')->orderByDesc('rating_avg')->paginate(30),
         ]);
     }
 

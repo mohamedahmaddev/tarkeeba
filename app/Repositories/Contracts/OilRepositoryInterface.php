@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 interface OilRepositoryInterface
 {
-    public function paginate(array $filters, int $perPage = 12): LengthAwarePaginator;
+    public function paginate(array $filters, int $perPage = 30): LengthAwarePaginator;
 
     public function top(int $limit = 8): Collection;
 

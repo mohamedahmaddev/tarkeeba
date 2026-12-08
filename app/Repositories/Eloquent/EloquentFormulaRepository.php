@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Collection;
 
 class EloquentFormulaRepository implements FormulaRepositoryInterface
 {
-    public function paginate(array $filters, int $perPage = 12): LengthAwarePaginator
+    public function paginate(array $filters, int $perPage = 30): LengthAwarePaginator
     {
         return $this->query($filters)->paginate($perPage)->withQueryString();
     }
@@ -38,14 +38,14 @@ class EloquentFormulaRepository implements FormulaRepositoryInterface
             ->get();
     }
 
-    public function forSection(Section $section, array $filters, int $perPage = 12): LengthAwarePaginator
+    public function forSection(Section $section, array $filters, int $perPage = 30): LengthAwarePaginator
     {
         $filters['section_ids'] = $section->descendantIds();
 
         return $this->paginate($filters, $perPage);
     }
 
-    public function forAuthor(User $author, int $perPage = 12): LengthAwarePaginator
+    public function forAuthor(User $author, int $perPage = 30): LengthAwarePaginator
     {
         return $this->query(['author_id' => $author->id, 'viewer' => request()->user()])
             ->paginate($perPage)
