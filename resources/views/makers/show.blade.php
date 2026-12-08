@@ -53,6 +53,15 @@
         </span>
     </div>
 
+    @php($myReview = auth()->check() ? $reviews->firstWhere('user_id', auth()->id()) : null)
+    @if ($myReview)
+        <form method="post" action="{{ route('makers.review.delete', $maker->slug) }}" style="margin-block-start:.5rem">
+            @csrf
+            @method('delete')
+            <button class="btn btn-plain btn-sm" type="submit">امسح تقييمي</button>
+        </form>
+    @endif
+
     @if ($reviews->isEmpty())
         <p class="muted" style="margin:.75rem 0 0">محدش قيّم لحد دلوقتي. أول تقييم بييجي من عضو حقيقي بيسجل على الموقع، ومفيش تقييمات من الفريق ولا أرقام من عندنا.</p>
     @else

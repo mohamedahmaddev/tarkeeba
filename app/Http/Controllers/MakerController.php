@@ -88,4 +88,13 @@ class MakerController extends Controller
 
         return redirect()->to($maker->url())->with('status', 'اتسجل تقييمك.');
     }
+
+    public function deleteReview(Request $request, string $slug): RedirectResponse
+    {
+        $maker = Maker::query()->where('slug', $slug)->firstOrFail();
+
+        $maker->reviews()->where('user_id', $request->user()->id)->delete();
+
+        return redirect()->to($maker->url())->with('status', 'اتشال تقييمك.');
+    }
 }
