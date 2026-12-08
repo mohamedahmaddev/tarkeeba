@@ -41,6 +41,16 @@
     <p class="muted" style="margin:.75rem 0 0;font-size:.85rem">الصفحة دي مكتوبة بإيدينا من مصادر عامة، مش من صاحب البراند، ومفيش فيها أرقام أو تركيبات من عندنا.</p>
 </div>
 
+@if ($maker->group_mentions > 0)
+    <div class="card mt-3" style="padding:1rem">
+        <h2 style="margin:0 0 .4rem;font-size:1.05rem">بيتذكر في جروبات الصنّاع</h2>
+        <p class="muted" style="margin:0;font-size:.9rem">الاسم ده اتذكر في {{ $maker->group_mentions }} بوست في جروبات تركيب العطور المصرية. دي إشارات ليه في الكلام، مش تقييمات، ومفيش هنا أي نص منقول.</p>
+        @if ($maker->group_mentions_note)
+            <p class="muted" style="margin:.4rem 0 0;font-size:.85rem">{{ $maker->group_mentions_note }}</p>
+        @endif
+    </div>
+@endif
+
 <div class="card mt-3" style="padding:1rem">
     <div class="row-between">
         <h2 style="margin:0;font-size:1.05rem">تقييمات الأعضاء</h2>

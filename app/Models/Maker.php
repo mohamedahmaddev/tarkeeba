@@ -14,6 +14,7 @@ class Maker extends Model
         return [
             'sources' => 'array',
             'is_verified' => 'boolean',
+            'group_mentions' => 'integer',
             'is_seeded' => 'boolean',
         ];
     }
