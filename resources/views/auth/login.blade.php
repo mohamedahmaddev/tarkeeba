@@ -23,6 +23,9 @@
             <button class="btn btn-gold" type="submit">{{ __('site.nav.login') }}</button>
         </form>
         <p class="small muted mt-2">
+            <a href="{{ route('password.request') }}">{{ __('site.auth.forgot_link') }}</a>
+        </p>
+        <p class="small muted mt-2">
             {{ __('site.auth.no_account') }} <a href="{{ route('register') }}">{{ __('site.nav.register') }}</a>
         </p>
     </div>
