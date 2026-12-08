@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\SearchText;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -13,6 +14,15 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Oil extends Model
 {
     protected $table = 'oils';
+
+    protected static function booted(): void
+    {
+        static::saving(function (Oil $oil): void {
+            $oil->search_text = SearchText::normalize(implode(' ', array_filter([
+                $oil->name, $oil->name_en, $oil->origin, $oil->cas,
+            ])));
+        });
+    }
 
     protected function casts(): array
     {

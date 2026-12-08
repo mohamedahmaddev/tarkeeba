@@ -4,9 +4,11 @@ namespace App\Repositories\Eloquent;
 
 use App\Models\Oil;
 use App\Support\OilAliases;
+use App\Support\SearchText;
 use App\Models\Section;
 use App\Repositories\Contracts\OilRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\LengthAwarePaginator as Paginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -24,20 +26,19 @@ class EloquentOilRepository implements OilRepositoryInterface
             $query->where('family', $filters['family']);
         }
 
-        if (! empty($filters['q'])) {
-            $like = '%'.mb_strtolower(trim((string) $filters['q'])).'%';
-            $aliases = OilAliases::expand((string) $filters['q']);
+        $plainQuery = SearchText::normalize((string) ($filters['q'] ?? ''));
 
-            $query->where(function (Builder $inner) use ($like, $aliases) {
-                $inner->whereRaw('lower(name) like ?', [$like])
-                    ->orWhereRaw('lower(coalesce(name_en, \'\')) like ?', [$like])
-                    ->orWhereRaw('lower(coalesce(origin, \'\')) like ?', [$like])
-                    ->orWhereRaw('lower(coalesce(cas, \'\')) like ?', [$like]);
+        if ($plainQuery !== '') {
+            $terms = SearchText::terms((string) $filters['q']);
+            $aliases = array_map([SearchText::class, 'normalize'], OilAliases::expand((string) $filters['q']));
 
-                foreach ($aliases as $alias) {
-                    $aliasLike = '%'.mb_strtolower($alias).'%';
-                    $inner->orWhereRaw('lower(name) like ?', [$aliasLike])
-                        ->orWhereRaw('lower(coalesce(name_en, \'\')) like ?', [$aliasLike]);
+            $query->where(function (Builder $inner) use ($plainQuery, $terms, $aliases) {
+                $inner->where('search_text', 'like', '%'.$plainQuery.'%');
+
+                foreach (array_merge($terms, $aliases) as $term) {
+                    if ($term !== '') {
+                        $inner->orWhere('search_text', 'like', '%'.$term.'%');
+                    }
                 }
             });
         }
@@ -57,7 +58,85 @@ class EloquentOilRepository implements OilRepositoryInterface
             default => $query->orderByDesc('offers_count')->orderByDesc('rating_count'),
         };
 
-        return $query->paginate($perPage)->withQueryString();
+        $page = $query->paginate($perPage)->withQueryString();
+
+        if ($plainQuery !== '' && $page->total() === 0) {
+            $fuzzy = $this->fuzzyMatches($plainQuery, $filters, $perPage);
+
+            if ($fuzzy !== null) {
+                return $fuzzy;
+            }
+        }
+
+        return $page;
+    }
+
+    /**
+     * When nothing matches exactly, look for the same words with a letter
+     * missing, added or swapped. The catalogue is small enough to score in
+     * PHP, and this keeps one search behaviour on sqlite and on Postgres.
+     */
+    private function fuzzyMatches(string $plainQuery, array $filters, int $perPage): ?LengthAwarePaginator
+    {
+        $terms = SearchText::terms($plainQuery);
+
+        if ($terms === []) {
+            return null;
+        }
+
+        $base = Oil::query()->published()->select(['id', 'name', 'name_en', 'origin', 'cas', 'search_text']);
+
+        if (! empty($filters['section_ids'])) {
+            $base->whereIn('section_id', (array) $filters['section_ids']);
+        }
+
+        if (! empty($filters['family'])) {
+            $base->where('family', $filters['family']);
+        }
+
+        $scored = [];
+
+        foreach ($base->cursor() as $oil) {
+            $haystack = (string) ($oil->search_text ?: SearchText::normalize(implode(' ', array_filter([
+                $oil->name, $oil->name_en, $oil->origin, $oil->cas,
+            ]))));
+
+            $total = 0;
+
+            foreach ($terms as $term) {
+                $score = SearchText::score($term, $haystack);
+
+                if ($score === 0) {
+                    $total = 0;
+                    break;
+                }
+
+                $total += $score;
+            }
+
+            if ($total > 0) {
+                $scored[$oil->id] = $total;
+            }
+        }
+
+        if ($scored === []) {
+            return null;
+        }
+
+        arsort($scored);
+
+        $ids = array_keys($scored);
+        $current = (int) Paginator::resolveCurrentPage();
+        $slice = array_slice($ids, ($current - 1) * $perPage, $perPage);
+
+        $items = Oil::query()->with(['section', 'offers.house'])->whereIn('id', $slice)->get()
+            ->sortBy(fn (Oil $oil) => array_search($oil->id, $slice, true))
+            ->values();
+
+        return new LengthAwarePaginator($items, count($ids), $perPage, $current, [
+            'path' => Paginator::resolveCurrentPath(),
+            'query' => request()->query(),
+        ]);
     }
 
     public function top(int $limit = 8): Collection
