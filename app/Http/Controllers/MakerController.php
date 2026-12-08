@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Maker;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class MakerController extends Controller
@@ -39,5 +41,22 @@ class MakerController extends Controller
                 'description' => mb_substr((string) $maker->bio, 0, 155),
             ],
         ]);
+    }
+
+    public function review(Request $request, string $slug): RedirectResponse
+    {
+        $maker = Maker::query()->where('slug', $slug)->firstOrFail();
+
+        $data = $request->validate([
+            'rating' => ['required', 'integer', 'min:1', 'max:5'],
+            'body' => ['nullable', 'string', 'max:1200'],
+        ]);
+
+        $maker->reviews()->updateOrCreate(
+            ['user_id' => $request->user()->id],
+            ['rating' => $data['rating'], 'body' => $data['body'] ?? null],
+        );
+
+        return redirect()->to($maker->url())->with('status', 'اتسجل تقييمك.');
     }
 }

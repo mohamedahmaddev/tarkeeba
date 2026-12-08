@@ -175,6 +175,7 @@ Route::view('/areas', 'pages.areas')->name('pages.areas');
 
 Route::get('/makers', [\App\Http\Controllers\MakerController::class, 'index'])->name('makers.index');
 Route::get('/makers/{slug}', [\App\Http\Controllers\MakerController::class, 'show'])->name('makers.show');
+Route::post('/makers/{slug}/reviews', [\App\Http\Controllers\MakerController::class, 'review'])->middleware('auth')->name('makers.review');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');

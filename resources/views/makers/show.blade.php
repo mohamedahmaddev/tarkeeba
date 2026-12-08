@@ -62,5 +62,27 @@
             @endforeach
         </ul>
     @endif
+
+    @if (session('status'))
+        <p class="muted" style="margin:.75rem 0 0">{{ session('status') }}</p>
+    @endif
+
+    @auth
+        <form method="post" action="{{ route('makers.review', $maker->slug) }}" style="margin-block-start:1rem;display:grid;gap:.5rem;max-width:34rem">
+            @csrf
+            <label style="font-size:.9rem">تقييمك
+                <select name="rating" required style="margin-inline-start:.5rem">
+                    @for ($i = 5; $i >= 1; $i--)
+                        <option value="{{ $i }}">{{ $i }}</option>
+                    @endfor
+                </select>
+            </label>
+            <textarea name="body" rows="3" maxlength="1200" placeholder="جربت إيه؟ الريحة والثبات والفوحان عاملين إيه؟"></textarea>
+            <div><button class="btn btn-gold btn-sm" type="submit">حط تقييمك</button></div>
+            <p class="muted" style="margin:0;font-size:.8rem">تقييم واحد لكل عضو، وتقدر تعدله في أي وقت.</p>
+        </form>
+    @else
+        <p class="muted" style="margin:.75rem 0 0"><a href="{{ route('login') }}">سجل دخول</a> عشان تحط تقييمك.</p>
+    @endauth
 </div>
 @endsection
