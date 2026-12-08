@@ -165,6 +165,13 @@ return [
         'none_yet' => 'No ratings yet',
         'count' => ':count reviews',
     ],
+    'account' => [
+        'delete_title' => 'Delete account',
+        'delete_lead' => 'Deleting your account removes everything you wrote with it: your questions, the answers and comments on those questions, and your own answers and comments anywhere else. This cannot be undone.',
+        'delete_confirm' => 'Are you sure? The account and everything you wrote are removed for good.',
+        'password' => 'Password',
+        'delete_button' => 'Delete my account',
+    ],
     'person' => [
         'no_questions_yet' => 'No questions yet.',
         'questions_asked' => 'Questions asked',

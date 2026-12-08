@@ -114,4 +114,24 @@
         @endforelse
     </div>
 </section>
+
+@auth
+    @if ((int) auth()->id() === (int) $person->id)
+        <section class="mt-4">
+            <div class="section-head"><h2>{{ __('site.account.delete_title') }}</h2></div>
+            <div class="card">
+                <p class="small" dir="auto">{{ __('site.account.delete_lead') }}</p>
+                <form method="post" action="{{ route('account.delete') }}" onsubmit="return confirm('{{ __('site.account.delete_confirm') }}')">
+                    @csrf
+                    <label class="small" for="account-password">{{ __('site.account.password') }}</label>
+                    <input id="account-password" type="password" name="password" required autocomplete="current-password">
+                    @error('password')
+                        <p class="tiny" style="color:#b3261e">{{ $message }}</p>
+                    @enderror
+                    <button class="btn btn-plain btn-sm" type="submit">{{ __('site.account.delete_button') }}</button>
+                </form>
+            </div>
+        </section>
+    @endif
+@endauth
 @endsection
