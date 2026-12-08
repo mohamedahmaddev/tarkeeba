@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 
-#[Fillable(['slug', 'name', 'name_en', 'section_id', 'origin', 'family', 'description', 'created_by', 'is_published', 'kind', 'inspired_by', 'is_reference'])]
+#[Fillable(['slug', 'name', 'name_en', 'section_id', 'origin', 'family', 'description', 'created_by', 'is_published', 'kind', 'inspired_by', 'source_code', 'is_reference'])]
 class Oil extends Model
 {
     protected $table = 'oils';

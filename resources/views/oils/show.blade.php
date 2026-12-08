@@ -47,6 +47,10 @@
     @endif
 </div>
 
+@if (($oil->kind ?? 'raw') === 'clone')
+    @include('oils._clone-houses', ['cloneHouses' => \App\Support\CloneHouses::for($oil)])
+@endif
+
 @if ($oil->is_reference && $oil->offers->isEmpty())
     <section class="card mt-4">
         <div class="row">

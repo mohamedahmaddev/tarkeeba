@@ -73,6 +73,7 @@ class ImportEwPerfumes extends Command
                 'name' => $name,
                 'kind' => ($data['kind'] ?? 'clone') === 'raw' ? 'raw' : 'clone',
                 'inspired_by' => $inspired !== '' ? $inspired : null,
+                'source_code' => trim((string) ($data['code'] ?? '')) !== '' ? trim((string) $data['code']) : null,
                 'section_id' => $section->id,
                 'is_published' => true,
             ]);
