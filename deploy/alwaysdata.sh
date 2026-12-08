@@ -58,6 +58,21 @@ else
   echo "kept existing .env"
 fi
 
+echo "== step: stores"
+# The cache lives in a local file rather than a database table: every request
+# writes to it, and a file on the same disk is cheaper than a round trip.
+set_env() {
+  key="$1"
+  value="$2"
+  if grep -q "^${key}=" .env; then
+    sed -i "s|^${key}=.*|${key}=${value}|" .env
+  else
+    echo "${key}=${value}" >> .env
+  fi
+}
+set_env CACHE_STORE file
+echo "stores: $(grep -E '^(DB_CONNECTION|CACHE_STORE|SESSION_DRIVER)=' .env | tr '\n' ' ')"
+
 echo "== step: storage"
 mkdir -p storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
 [ -f database/database.sqlite ] || touch database/database.sqlite
