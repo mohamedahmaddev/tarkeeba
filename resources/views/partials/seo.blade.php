@@ -19,7 +19,9 @@
         return $canonical.(str_contains($canonical, '?') ? '&' : '?').'lang='.$lang;
     };
 
-    $ogImage = $seo['image'] ?? url($locale === 'en' ? '/assets/og-default-en.png' : '/assets/og-default.png');
+    // The ?v= is deliberate: WhatsApp and Facebook cache a link preview for a
+    // long time, and a fresh URL is the only way to make them look again.
+    $ogImage = $seo['image'] ?? url($locale === 'en' ? '/assets/og-default-en.png' : '/assets/og-default.png').'?v=2';
     $ogType = $seo['type'] ?? 'website';
     $jsonLd = $seo['jsonld'] ?? [];
 
@@ -53,6 +55,9 @@
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:image" content="{{ $ogImage }}">
 <meta property="og:image:alt" content="{{ $siteName }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ $fullTitle }}">
