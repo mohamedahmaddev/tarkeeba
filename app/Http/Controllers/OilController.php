@@ -53,6 +53,8 @@ class OilController extends Controller
         $oil = $this->oils->findBySlug($slug);
         abort_if($oil === null || ! $oil->is_published, 404);
 
+        \App\Support\ViewCounter::hit($oil, 'oil');
+
         $reviews = $this->reviews->forTarget($oil, 20);
 
         return view('oils.show', [

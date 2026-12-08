@@ -59,6 +59,8 @@ class MakerController extends Controller
     {
         $maker = Maker::query()->where('slug', $slug)->firstOrFail();
 
+        \App\Support\ViewCounter::hit($maker, 'maker');
+
         return view('makers.show', [
             'maker' => $maker,
             'reviews' => $maker->reviews()->with('user')->latest()->limit(50)->get(),

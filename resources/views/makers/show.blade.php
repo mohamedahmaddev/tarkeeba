@@ -6,6 +6,9 @@
 <div class="row-between">
     <div>
         <h1 style="margin-block-end:.15rem">{{ $maker->name }}</h1>
+            @if (\App\Models\Setting::flag('views_makers') && $maker->views_count > 0)
+                <p class="small muted" style="margin:.35rem 0 0">{{ number_format($maker->views_count) }} مشاهدة</p>
+            @endif
         <p class="muted" style="margin:0">
             @if ($maker->name_en){{ $maker->name_en }} · @endif
             محل / تاجر عطور

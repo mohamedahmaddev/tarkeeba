@@ -10,6 +10,9 @@
     <div class="row-between">
         <div>
             <h1 style="margin-block-end:.3rem">{{ $oil->displayName() }}</h1>
+            @if (\App\Models\Setting::flag('views_oils') && $oil->views_count > 0)
+                <p class="small muted" style="margin:.35rem 0 0">{{ number_format($oil->views_count) }} مشاهدة</p>
+            @endif
             <div class="row">
                 @if ($oil->section)
                     <a class="chip chip-gold" href="{{ $oil->section->url() }}">{{ $oil->section->name() }}</a>

@@ -32,6 +32,8 @@ class HouseController extends Controller
     {
         $house = House::query()->where('slug', $slug)->firstOrFail();
 
+        \App\Support\ViewCounter::hit($house, 'house');
+
         return view('houses.show', [
             'house' => $house,
             'seo' => [

@@ -138,6 +138,9 @@ Route::middleware(['auth', 'not-banned'])->group(function () {
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::get('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
+    Route::patch('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
+
     Route::get('/formulas', [FormulaModerationController::class, 'index'])->name('formulas.index');
     Route::patch('/formulas/{formula}/status', [FormulaModerationController::class, 'updateStatus'])->name('formulas.status');
     Route::delete('/formulas/{formula}', [FormulaModerationController::class, 'destroy'])->name('formulas.destroy');

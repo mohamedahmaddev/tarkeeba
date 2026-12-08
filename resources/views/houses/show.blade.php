@@ -9,6 +9,9 @@
     <div class="row-between">
         <div>
             <h1 style="margin-block-end:.3rem">{{ $house->displayName() }}</h1>
+            @if (\App\Models\Setting::flag('views_houses') && $house->views_count > 0)
+                <p class="small muted" style="margin:.35rem 0 0">{{ number_format($house->views_count) }} مشاهدة</p>
+            @endif
             <div class="row">
                 @if ($house->is_verified)<span class="chip chip-ok">{{ __('site.house.verified') }}</span>@endif
                 @if ($house->country)<span class="chip">{{ $house->country }}</span>@endif
