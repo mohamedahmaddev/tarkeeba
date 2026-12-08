@@ -28,8 +28,17 @@ class EloquentOilRepository implements OilRepositoryInterface
             $query->where(function (Builder $inner) use ($like) {
                 $inner->whereRaw('lower(name) like ?', [$like])
                     ->orWhereRaw('lower(coalesce(name_en, \'\')) like ?', [$like])
-                    ->orWhereRaw('lower(coalesce(origin, \'\')) like ?', [$like]);
+                    ->orWhereRaw('lower(coalesce(origin, \'\')) like ?', [$like])
+                    ->orWhereRaw('lower(coalesce(cas, \'\')) like ?', [$like]);
             });
+        }
+
+        $scope = (string) ($filters['scope'] ?? '');
+
+        if ($scope === 'offers') {
+            $query->has('offers');
+        } elseif ($scope === 'reference') {
+            $query->where('is_reference', true);
         }
 
         $query = match ($filters['sort'] ?? 'popular') {

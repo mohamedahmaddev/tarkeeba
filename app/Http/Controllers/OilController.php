@@ -32,6 +32,7 @@ class OilController extends Controller
         $filters = [
             'q' => $request->string('q')->toString(),
             'family' => $request->string('family')->toString(),
+            'scope' => $request->string('scope')->toString(),
             'sort' => $request->string('sort')->toString() ?: 'popular',
         ];
 

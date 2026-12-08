@@ -44,6 +44,10 @@ class AppServiceProvider extends ServiceProvider
             });
         }
 
+        \App\Models\Answer::created(function (\App\Models\Answer $answer) {
+            app(\App\Services\QuestionActivityNotifier::class)->answerPosted($answer);
+        });
+
         Relation::enforceMorphMap([
             'formula' => Formula::class,
             'oil' => Oil::class,

@@ -19,7 +19,10 @@
 <div class="stack mt-3">
     @forelse ($notifications as $notification)
         <article class="card">
-            <div class="small muted">{{ $notification->data['label'] ?? '' }}</div>
+            @php($kind = $notification->data['kind'] ?? '')
+            <div class="small muted">
+                {{ $kind !== '' ? __('site.notify.kinds.'.$kind, ['name' => $notification->data['actor'] ?? '']) : ($notification->data['label'] ?? '') }}
+            </div>
             <h3 class="formula-title" style="margin:.2rem 0 0"><a href="{{ $notification->data['url'] ?? '#' }}">{{ $notification->data['title'] ?? '' }}</a></h3>
             <div class="tiny muted mt-1">{{ $notification->created_at?->diffForHumans() }}</div>
         </article>

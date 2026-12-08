@@ -175,6 +175,8 @@ return [
         'reviews_received' => 'reviews received',
         'rating' => 'Average rating of their formulas',
         'joined' => 'Member since',
+        'followers' => 'followers',
+        'following' => 'following',
         'bio' => 'About',
         'empty' => 'No contributors yet.',
         'tiers' => [
@@ -242,6 +244,11 @@ return [
         'oil' => 'Oil',
         'sort' => 'Sort',
         'q' => 'Search words',
+        'scope' => 'Row type',
+        'scope_all' => 'Every oil',
+        'scope_offers' => 'Sold in Egypt',
+        'scope_reference' => 'Reference only',
+        'results' => ':count results',
     ],
     'admin' => [
         'title' => 'Admin',
@@ -440,12 +447,17 @@ return [
 
     'notify' => [
         'title' => 'Notifications',
-        'lead' => 'When someone you follow posts a question, an answer or a formula, it shows up here.',
+        'lead' => 'When someone you follow posts a question, an answer or a formula, or someone answers a question you asked, it shows up here.',
         'short' => 'Alerts',
         'clear' => 'Clear all',
         'empty' => 'No notifications yet.',
         'cleared' => 'Notifications cleared.',
-        'kinds' => ['question' => 'posted a new question', 'answer' => 'answered a question', 'formula' => 'published a new formula'],
+        'kinds' => [
+            'question' => ':name posted a new question',
+            'answer' => ':name answered a question',
+            'formula' => ':name published a new formula',
+            'your_question' => ':name answered a question you asked',
+        ],
     ],
 
     'misc' => [

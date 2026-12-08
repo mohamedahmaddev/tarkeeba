@@ -17,6 +17,8 @@
         <span class="chip">{{ __('site.person.tiers.'.$person->tier()) }}</span>
         <span class="chip">{{ $person->formulas_count }} {{ __('site.person.formulas_count') }}</span>
         <span class="chip">{{ $person->reviews_count }} {{ __('site.review.plural') }}</span>
+        <span class="chip">{{ $person->followers_count }} {{ __('site.person.followers') }}</span>
+        <span class="chip">{{ $person->following_count }} {{ __('site.person.following') }}</span>
         <span class="chip">{{ $person->questions_count }} {{ __('qa.person.questions') }}</span>
         <span class="chip">{{ $person->answers_count }} {{ __('qa.person.answers') }}</span>
         @if ($person->accepted_answers_count > 0)

@@ -34,6 +34,8 @@ class PersonController extends Controller
     {
         abort_if($user->isBanned(), 404);
 
+        $user->loadCount(['followers', 'following']);
+
         return view('people.show', [
             'person' => $user,
             'seo' => [

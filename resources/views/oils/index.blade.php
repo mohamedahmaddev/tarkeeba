@@ -31,6 +31,14 @@
         </select>
     </div>
     <div class="field">
+        <label for="scope">{{ __('site.filters.scope') }}</label>
+        <select id="scope" name="scope">
+            @foreach (['' => 'scope_all', 'offers' => 'scope_offers', 'reference' => 'scope_reference'] as $value => $key)
+                <option value="{{ $value }}" @selected(($filters['scope'] ?? '') === $value)>{{ __('site.filters.'.$key) }}</option>
+            @endforeach
+        </select>
+    </div>
+    <div class="field">
         <label for="sort">{{ __('site.filters.sort') }}</label>
         <select id="sort" name="sort">
             @foreach (['popular', 'rating', 'newest', 'name'] as $key)
@@ -40,6 +48,8 @@
     </div>
     <button class="btn btn-ghost" type="submit">{{ __('site.actions.filter') }}</button>
 </form>
+
+<p class="small muted mt-3">{{ __('site.filters.results', ['count' => number_format($oils->total())]) }}</p>
 
 <div class="grid grid-3">
     @forelse ($oils as $oil)
