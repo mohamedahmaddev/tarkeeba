@@ -90,6 +90,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/saved', [SavedController::class, 'index'])->name('saved.index');
     Route::post('/saves/{type}/{id}', [SaveController::class, 'toggle'])->middleware('throttle:reviews')->name('saves.toggle');
     Route::post('/follow/{user}', [FollowController::class, 'toggle'])->middleware('throttle:reviews')->name('follows.toggle');
+    Route::post('/questions/{question}/follow', [\App\Http\Controllers\QuestionFollowController::class, 'toggle'])->middleware('throttle:reviews')->name('question-follows.toggle');
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/clear', [NotificationController::class, 'clear'])->name('notifications.clear');
 });

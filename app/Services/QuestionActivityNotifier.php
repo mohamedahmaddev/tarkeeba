@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Answer;
+use App\Models\QuestionFollow;
 use App\Models\User;
 use App\Notifications\QuestionAnswered;
 
@@ -30,10 +31,20 @@ class QuestionActivityNotifier
             return;
         }
 
-        $author->notify(new QuestionAnswered(
-            (string) ($answer->user?->name ?? ''),
-            (string) $question->title,
-            $question->url().'#answer-'.$answer->id,
-        ));
+        $actor = (string) ($answer->user?->name ?? '');
+        $title = (string) $question->title;
+        $url = $question->url().'#answer-'.$answer->id;
+
+        $author->notify(new QuestionAnswered($actor, $title, $url));
+
+        $watchers = QuestionFollow::query()
+            ->where('question_id', $question->id)
+            ->pluck('user_id')
+            ->map(fn ($id) => (int) $id)
+            ->reject(fn (int $id) => $id === (int) $question->user_id || $id === (int) $answer->user_id);
+
+        foreach ($watchers as $watcherId) {
+            User::query()->find($watcherId)?->notify(new QuestionAnswered($actor, $title, $url, 'followed_question'));
+        }
     }
 }

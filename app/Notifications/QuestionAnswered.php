@@ -10,6 +10,7 @@ class QuestionAnswered extends Notification
         public readonly string $actor,
         public readonly string $title,
         public readonly string $url,
+        public readonly string $kind = 'your_question',
     ) {}
 
     /**
@@ -26,7 +27,7 @@ class QuestionAnswered extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'kind' => 'your_question',
+            'kind' => $this->kind,
             'actor' => $this->actor,
             'title' => $this->title,
             'url' => $this->url,

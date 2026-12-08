@@ -43,6 +43,7 @@
             <div class="row tiny mt-2" style="gap:.75rem">
                 <x-share :title="$question->title" :url="$question->url()" />
                 <x-save-button type="question" :id="$question->id" />
+                <x-question-follow-button :question="$question" />
                 @auth
                     @if ((int) auth()->id() === (int) $question->user_id || auth()->user()->isAdmin())
                         <a class="btn btn-plain btn-sm" href="{{ route('questions.edit', $question->slug) }}"><x-icon name="edit" :size="14" /> {{ __('site.actions.edit') }}</a>

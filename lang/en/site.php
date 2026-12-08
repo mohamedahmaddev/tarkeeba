@@ -444,11 +444,15 @@ return [
         'done' => 'You are now following this person.',
         'stopped' => 'You stopped following this person.',
         'self' => 'You cannot follow yourself.',
+        'question_follow' => 'Follow question',
+        'question_following' => 'Following question',
+        'question_done' => 'You will hear about new answers on this question.',
+        'question_stopped' => 'You stopped following this question.',
     ],
 
     'notify' => [
         'title' => 'Notifications',
-        'lead' => 'When someone you follow posts a question, an answer or a formula, or someone answers a question you asked, it shows up here.',
+        'lead' => 'When someone you follow posts a question, an answer or a formula, or someone answers a question you asked or follow, it shows up here.',
         'short' => 'Alerts',
         'clear' => 'Clear all',
         'empty' => 'No notifications yet.',
@@ -458,6 +462,7 @@ return [
             'answer' => ':name answered a question',
             'formula' => ':name published a new formula',
             'your_question' => ':name answered a question you asked',
+            'followed_question' => ':name answered a question you follow',
         ],
     ],
 

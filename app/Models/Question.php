@@ -94,6 +94,11 @@ class Question extends Model
             ->get();
     }
 
+    public function followers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'question_follows')->withTimestamps();
+    }
+
     public function saves(): \Illuminate\Database\Eloquent\Relations\MorphMany
     {
         return $this->morphMany(\App\Models\Save::class, 'saveable');
