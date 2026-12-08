@@ -36,6 +36,7 @@ class BootstrapSite extends Command
         $this->call('oils:import-reference');
         $this->call('oils:link-components');
         $this->call('oils:import-hamed');
+        $this->call('oils:import-ew');
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\AlcoholTypesSeeder', '--force' => true]);
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\MakersSeeder', '--force' => true]);
 
