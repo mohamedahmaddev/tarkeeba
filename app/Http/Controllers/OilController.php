@@ -71,6 +71,15 @@ class OilController extends Controller
             'reviews' => $reviews,
             'formulas' => $this->formulas->forOil($oil, 6),
             'houses' => House::query()->orderBy('name')->get(),
+            'sameFamily' => $oil->family
+                ? Oil::query()->published()
+                    ->where('family', $oil->family)
+                    ->whereKeyNot($oil->id)
+                    ->orderByDesc('offers_count')
+                    ->orderBy('name')
+                    ->limit(6)
+                    ->get()
+                : collect(),
             'myReview' => $request->user()?->id
                 ? $oil->reviews()->where('user_id', $request->user()->id)->first()
                 : null,

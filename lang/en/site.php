@@ -126,6 +126,8 @@ return [
         'currency' => 'Currency',
         'url' => 'Product link',
         'offer_notes' => 'Notes about this offer',
+        'same_family' => 'Oils in the same family',
+        'same_family_hint' => 'Our family grouping comes from the scent description. It does not mean one oil substitutes for another. Try it on a small batch first.',
         'used_in' => 'Formulas using this oil',
         'no_offers' => 'Nobody has added an offer for this oil yet.',
         'created' => 'Oil added.',

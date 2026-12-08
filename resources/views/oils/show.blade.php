@@ -144,6 +144,18 @@
 <x-review-list :reviews="$reviews" :empty="__('site.review.empty')" />
 <x-review-form target-type="oil" :target-id="$oil->id" :review="$myReview" />
 
+@if ($sameFamily->isNotEmpty())
+    <section class="mt-4">
+        <div class="section-head"><h2>{{ __('site.oil.same_family') }}</h2></div>
+        <p class="small muted" style="margin-block-start:0">{{ __('site.oil.same_family_hint') }}</p>
+        <div class="grid grid-3">
+            @foreach ($sameFamily as $sibling)
+                <x-oil-card :oil="$sibling" />
+            @endforeach
+        </div>
+    </section>
+@endif
+
 @if ($formulas->isNotEmpty())
     <section class="mt-4">
         <div class="section-head"><h2>{{ __('site.oil.used_in') }}</h2></div>
