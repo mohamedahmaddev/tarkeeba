@@ -21,5 +21,5 @@
     @endforelse
 </div>
 
-<div class="mt-4">{{ $experiments->links() }}</div>
+<div class="mt-4">{{ $experiments->links('pagination.simple') }}</div>
 @endsection
