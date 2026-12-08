@@ -12,10 +12,16 @@ use Illuminate\Support\Str;
 
 class Question extends Model
 {
+    /** The perfume variables the ask form asks for, in the order they are shown. */
+    public const DETAIL_KEYS = [
+        'oil', 'house', 'code', 'alcohol', 'alcohol_strength',
+        'ratio', 'aging_days', 'storage', 'outcome',
+    ];
+
     protected $fillable = [
         'user_id', 'title', 'slug', 'body', 'formula_id', 'views',
         'votes_count', 'answers_count', 'accepted_answer_id', 'is_seeded',
-        'status', 'last_activity_at',
+        'status', 'last_activity_at', 'duplicate_of_id', 'accepted_formula_id', 'details',
     ];
 
     protected function casts(): array
@@ -26,6 +32,7 @@ class Question extends Model
             'votes_count' => 'integer',
             'answers_count' => 'integer',
             'last_activity_at' => 'datetime',
+            'details' => 'array',
         ];
     }
 
@@ -52,6 +59,40 @@ class Question extends Model
     public function acceptedAnswer(): BelongsTo
     {
         return $this->belongsTo(Answer::class, 'accepted_answer_id');
+    }
+
+    /** The older thread this one was closed as a repeat of. */
+    public function duplicateOf(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'duplicate_of_id');
+    }
+
+    public function duplicates(): HasMany
+    {
+        return $this->hasMany(self::class, 'duplicate_of_id');
+    }
+
+    /** The formula the accepted answer carried when it was accepted. */
+    public function acceptedFormula(): BelongsTo
+    {
+        return $this->belongsTo(Formula::class, 'accepted_formula_id');
+    }
+
+    public function isDuplicate(): bool
+    {
+        return $this->duplicate_of_id !== null;
+    }
+
+    public function detail(string $key): ?string
+    {
+        $value = $this->details[$key] ?? null;
+
+        return $value === null || $value === '' ? null : (string) $value;
+    }
+
+    public function hasDetails(): bool
+    {
+        return ! empty(array_filter((array) $this->details, fn ($value) => $value !== null && $value !== ''));
     }
 
     public function tags(): BelongsToMany

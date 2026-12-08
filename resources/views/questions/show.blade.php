@@ -16,6 +16,14 @@
         </div>
     </div>
 
+    @if ($question->duplicateOf)
+        <div class="notice notice-soft dup-notice">
+            <x-icon name="alert" :size="16" />
+            <span>{{ __('qa.duplicate.notice') }}
+                <a href="{{ $question->duplicateOf->url() }}">{{ $question->duplicateOf->title }}</a></span>
+        </div>
+    @endif
+
     @if ($question->is_seeded)
         <div class="notice notice-soft"><x-icon name="alert" :size="16" /><span>{{ __('qa.show.sample_notice') }}</span></div>
     @endif
@@ -24,6 +32,19 @@
         <x-vote-box :votable="$question" type="question" :my-vote="$myQuestionVote" />
         <div class="qa-body-text">
             <div class="prose" dir="auto">{!! nl2br(e($question->body)) !!}</div>
+
+            @if ($question->hasDetails())
+                <dl class="qa-details">
+                    @foreach (\App\Models\Question::DETAIL_KEYS as $detailKey)
+                        @if ($question->detail($detailKey))
+                            <div class="qa-detail">
+                                <dt>{{ __('qa.details.'.$detailKey) }}</dt>
+                                <dd dir="auto">{{ $question->detail($detailKey) }}</dd>
+                            </div>
+                        @endif
+                    @endforeach
+                </dl>
+            @endif
 
             @if ($question->formula)
                 <div class="attached-formula">
@@ -46,6 +67,12 @@
                 <x-share :title="$question->title" :url="$question->url()" />
                 <x-save-button type="question" :id="$question->id" />
                 <x-question-follow-button :question="$question" />
+                @if ($canClose && $question->duplicateOf)
+                    <form method="post" action="{{ route('questions.unduplicate', $question->slug) }}">
+                        @csrf @method('delete')
+                        <button class="btn btn-plain btn-sm" type="submit">{{ __('qa.duplicate.unmark') }}</button>
+                    </form>
+                @endif
                 @auth
                     @if ((int) auth()->id() === (int) $question->user_id || auth()->user()->isAdmin())
                         <a class="btn btn-plain btn-sm" href="{{ route('questions.edit', $question->slug) }}"><x-icon name="edit" :size="14" /> {{ __('site.actions.edit') }}</a>
@@ -56,6 +83,19 @@
                     @endif
                 @endauth
             </div>
+
+            @if ($canClose && ! $question->duplicateOf && $duplicateCandidates->isNotEmpty())
+                <form class="dup-form" method="post" action="{{ route('questions.duplicate', $question->slug) }}">
+                    @csrf
+                    <span class="tiny muted">{{ __('qa.duplicate.pick') }}</span>
+                    <select name="canonical" required>
+                        @foreach ($duplicateCandidates as $row)
+                            <option value="{{ $row['question']->slug }}">{{ $row['question']->title }}</option>
+                        @endforeach
+                    </select>
+                    <button class="btn btn-plain btn-sm" type="submit">{{ __('qa.duplicate.mark') }}</button>
+                </form>
+            @endif
         </div>
     </div>
 </article>
@@ -69,7 +109,14 @@
         <article class="qa-answer {{ $answer->is_accepted ? 'is-accepted' : '' }}" id="answer-{{ $answer->id }}">
             @if ($answer->is_accepted)
                 <div class="accepted-banner">
-                    <x-icon name="check-circle" :size="16" /> {{ __('qa.show.accepted') }}
+                    <x-icon name="check-circle" :size="16" />
+                    <span>{{ __('qa.show.accepted') }}</span>
+                    @if ($question->acceptedFormula)
+                        <span class="tiny muted">·
+                            {{ __('qa.show.accepted_formula') }}
+                            <a href="{{ $question->acceptedFormula->url() }}">{{ $question->acceptedFormula->title }}</a>
+                        </span>
+                    @endif
                 </div>
             @endif
             <div class="qa-body">
@@ -120,6 +167,13 @@
         <p class="muted">{{ __('qa.show.no_answers') }}</p>
     @endforelse
 
+    @if ($question->duplicateOf)
+        <div class="notice notice-soft" id="answer-form">
+            <x-icon name="alert" :size="16" />
+            <span>{{ __('qa.duplicate.answers_here') }}
+                <a href="{{ $question->duplicateOf->url() }}">{{ $question->duplicateOf->title }}</a></span>
+        </div>
+    @else
     <div class="card mt-3" id="answer-form">
         <h3>{{ __('qa.show.your_answer') }}</h3>
         @auth
@@ -141,6 +195,7 @@
             <a class="btn btn-gold" href="{{ route('login') }}">{{ __('site.nav.login') }}</a>
         @endauth
     </div>
+    @endif
 </section>
 
 @if ($related->isNotEmpty())

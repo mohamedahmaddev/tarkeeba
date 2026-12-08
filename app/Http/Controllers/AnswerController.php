@@ -21,6 +21,12 @@ class AnswerController extends Controller
     {
         abort_unless($question->status === 'published', 404);
 
+        if ($question->isDuplicate()) {
+            return redirect()
+                ->route('questions.show', $question->slug)
+                ->with('status', __('qa.flash.answer_on_duplicate'));
+        }
+
         $data = $request->validate([
             'body' => ['required', 'string', 'min:20', 'max:20000'],
             'formula_slug' => ['nullable', 'string'],
@@ -58,7 +64,10 @@ class AnswerController extends Controller
         $accepting = ! $answer->is_accepted;
 
         $question->answers()->update(['is_accepted' => false]);
-        $question->forceFill(['accepted_answer_id' => $accepting ? $answer->id : null])->save();
+        $question->forceFill([
+            'accepted_answer_id' => $accepting ? $answer->id : null,
+            'accepted_formula_id' => $accepting ? $answer->formula_id : null,
+        ])->save();
 
         if ($accepting) {
             $answer->forceFill(['is_accepted' => true])->save();

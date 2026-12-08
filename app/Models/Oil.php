@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\OilAliases;
 use App\Support\SearchText;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -18,8 +19,11 @@ class Oil extends Model
     protected static function booted(): void
     {
         static::saving(function (Oil $oil): void {
+            // The row's own words plus the English name of every Arabic
+            // material it mentions, so «oud» and «musk» reach عود and مسك.
             $oil->search_text = SearchText::normalize(implode(' ', array_filter([
                 $oil->name, $oil->name_en, $oil->origin, $oil->cas,
+                implode(' ', OilAliases::latinTerms($oil->name.' '.$oil->name_en)),
             ])));
         });
     }

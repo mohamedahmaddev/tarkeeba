@@ -14,11 +14,11 @@ class OilAliases
      * @var array<string, array<int, string>>
      */
     private const MAP = [
-        'عود' => ['oud', 'agarwood', 'aloe wood'],
+        'عود' => ['oud', 'oudh', 'agarwood', 'aloe wood'],
         'ياسمين' => ['jasmine'],
         'ورد' => ['rose'],
         'ورد طائفي' => ['taif rose'],
-        'مسك' => ['musk'],
+        'مسك' => ['musk', 'misk'],
         'صندل' => ['sandalwood', 'santal'],
         'خشب الصندل' => ['sandalwood'],
         'لافندر' => ['lavender'],
@@ -146,6 +146,33 @@ class OilAliases
      *
      * @return array<int, string>
      */
+    /**
+     * The English words for the Arabic material names inside a catalogue row,
+     * so a search typed in Latin letters reaches a row named in Arabic.
+     *
+     * @return array<int, string>
+     */
+    public static function latinTerms(?string $text): array
+    {
+        $plain = SearchText::normalize($text);
+
+        if ($plain === '') {
+            return [];
+        }
+
+        $terms = [];
+
+        foreach (self::MAP as $arabic => $english) {
+            if (str_contains($plain, SearchText::normalize($arabic))) {
+                foreach ($english as $word) {
+                    $terms[] = $word;
+                }
+            }
+        }
+
+        return array_values(array_unique($terms));
+    }
+
     public static function expand(string $term): array
     {
         $term = trim(mb_strtolower($term));

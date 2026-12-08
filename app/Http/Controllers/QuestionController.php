@@ -6,6 +6,7 @@ use App\Models\Formula;
 use App\Models\Question;
 use App\Models\Tag;
 use App\Services\BadgeService;
+use App\Services\QuestionDuplicates;
 use App\Services\ReputationService;
 use App\Services\Slugger;
 use App\Services\TagService;
@@ -23,6 +24,7 @@ class QuestionController extends Controller
         private readonly ReputationService $reputation,
         private readonly BadgeService $badges,
         private readonly VoteService $votes,
+        private readonly QuestionDuplicates $duplicates,
     ) {}
 
     public function index(Request $request): View
@@ -79,7 +81,7 @@ class QuestionController extends Controller
             $request->session()->put('question.viewed.'.$question->id, true);
         }
 
-        $question->load(['user.badges', 'tags', 'formula', 'comments.user']);
+        $question->load(['user.badges', 'tags', 'formula', 'comments.user', 'duplicateOf', 'acceptedFormula']);
 
         $answers = $question->orderedAnswers();
         $viewer = $request->user();
@@ -99,6 +101,8 @@ class QuestionController extends Controller
             'myQuestionVote' => $this->votes->myVote($viewer, $question),
             'myAnswerVotes' => $answers->mapWithKeys(fn ($answer) => [$answer->id => $this->votes->myVote($viewer, $answer)]),
             'canAccept' => $viewer && ((int) $viewer->id === (int) $question->user_id || $viewer->isAdmin()),
+            'canClose' => $viewer && ((int) $viewer->id === (int) $question->user_id || $viewer->isAdmin()),
+            'duplicateCandidates' => $question->isDuplicate() ? collect() : $this->duplicates->forQuestion($question),
             'seo' => [
                 'type' => 'article',
                 'title' => $question->title,
@@ -149,6 +153,20 @@ class QuestionController extends Controller
         $data = $this->validated($request);
         $user = $request->user();
 
+        // The same ten questions come back in different words. Before a new
+        // thread is opened, the asker sees the ones already here and can say
+        // their question is different.
+        if (! $request->boolean('confirm_unique')) {
+            $nearDuplicates = $this->duplicates->forTitle($data['title']);
+
+            if ($nearDuplicates->isNotEmpty()) {
+                return redirect()
+                    ->route('questions.create')
+                    ->withInput()
+                    ->with('near_duplicates', $nearDuplicates);
+            }
+        }
+
         $question = DB::transaction(function () use ($data, $user) {
             $question = Question::create([
                 'user_id' => $user->id,
@@ -156,6 +174,7 @@ class QuestionController extends Controller
                 'slug' => $this->slugger->unique($data['title'], Question::class),
                 'body' => $data['body'],
                 'formula_id' => $data['formula_id'] ?? null,
+                'details' => $data['details'] ?: null,
                 'last_activity_at' => now(),
             ]);
 
@@ -190,6 +209,7 @@ class QuestionController extends Controller
             'title' => $data['title'],
             'body' => $data['body'],
             'formula_id' => $data['formula_id'] ?? null,
+            'details' => $data['details'] ?: null,
         ]);
 
         $question->tags()->sync($this->tags->resolve($data['tags'] ?? [])->pluck('id')->all());
@@ -209,6 +229,44 @@ class QuestionController extends Controller
         return redirect()->route('questions.index')->with('status', __('qa.flash.question_deleted'));
     }
 
+    public function markDuplicate(Request $request, Question $question): RedirectResponse
+    {
+        $this->authorizeAuthor($request, $question);
+
+        $data = $request->validate([
+            'canonical' => ['required', 'string'],
+        ]);
+
+        $canonical = Question::query()
+            ->published()
+            ->where('slug', $data['canonical'])
+            ->whereKeyNot($question->id)
+            ->first();
+
+        if (! $canonical || $canonical->isDuplicate()) {
+            return redirect()
+                ->route('questions.show', $question->slug)
+                ->withErrors(['canonical' => __('qa.duplicate.bad_canonical')]);
+        }
+
+        $question->forceFill(['duplicate_of_id' => $canonical->id])->save();
+
+        return redirect()
+            ->route('questions.show', $question->slug)
+            ->with('status', __('qa.flash.marked_duplicate'));
+    }
+
+    public function unmarkDuplicate(Request $request, Question $question): RedirectResponse
+    {
+        $this->authorizeAuthor($request, $question);
+
+        $question->forceFill(['duplicate_of_id' => null])->save();
+
+        return redirect()
+            ->route('questions.show', $question->slug)
+            ->with('status', __('qa.flash.unmarked_duplicate'));
+    }
+
     private function authorizeAuthor(Request $request, Question $question): void
     {
         $user = $request->user();
@@ -216,7 +274,7 @@ class QuestionController extends Controller
     }
 
     /**
-     * @return array{title:string,body:string,tags?:array<int,string>,formula_id?:int|null}
+     * @return array{title:string,body:string,tags?:array<int,string>,formula_id?:int|null,details:array<string,string|int>}
      */
     private function validated(Request $request): array
     {
@@ -226,6 +284,15 @@ class QuestionController extends Controller
             'tags' => ['array', 'max:5'],
             'tags.*' => ['string', 'max:40'],
             'formula_slug' => ['nullable', 'string'],
+            'detail_oil' => ['nullable', 'string', 'max:120'],
+            'detail_house' => ['nullable', 'string', 'max:120'],
+            'detail_code' => ['nullable', 'string', 'max:120'],
+            'detail_alcohol' => ['nullable', 'string', 'max:120'],
+            'detail_alcohol_strength' => ['nullable', 'string', 'max:120'],
+            'detail_ratio' => ['nullable', 'string', 'max:120'],
+            'detail_aging_days' => ['nullable', 'integer', 'min:0', 'max:3650'],
+            'detail_storage' => ['nullable', 'string', 'max:120'],
+            'detail_outcome' => ['nullable', 'string', 'max:1000'],
         ]);
 
         if (! empty($data['formula_slug'])) {
@@ -233,6 +300,22 @@ class QuestionController extends Controller
         }
 
         unset($data['formula_slug']);
+
+        $details = [];
+
+        foreach ([
+            'oil', 'house', 'code', 'alcohol', 'alcohol_strength',
+            'ratio', 'aging_days', 'storage', 'outcome',
+        ] as $key) {
+            $value = $data['detail_'.$key] ?? null;
+            unset($data['detail_'.$key]);
+
+            if ($value !== null && $value !== '') {
+                $details[$key] = $value;
+            }
+        }
+
+        $data['details'] = $details;
 
         return $data;
     }

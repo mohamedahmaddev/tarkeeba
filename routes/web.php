@@ -123,6 +123,8 @@ Route::middleware(['auth', 'not-banned'])->group(function () {
     Route::get('/questions/{question}/edit', [QuestionController::class, 'edit'])->name('questions.edit');
     Route::put('/questions/{question}', [QuestionController::class, 'update'])->middleware('throttle:posting')->name('questions.update');
     Route::delete('/questions/{question}', [QuestionController::class, 'destroy'])->name('questions.destroy');
+    Route::post('/questions/{question}/duplicate', [QuestionController::class, 'markDuplicate'])->name('questions.duplicate');
+    Route::delete('/questions/{question}/duplicate', [QuestionController::class, 'unmarkDuplicate'])->name('questions.unduplicate');
 
     Route::post('/questions/{question}/answers', [AnswerController::class, 'store'])->middleware('throttle:posting')->name('answers.store');
     Route::post('/questions/{question}/answers/{answer}/accept', [AnswerController::class, 'accept'])->name('answers.accept');

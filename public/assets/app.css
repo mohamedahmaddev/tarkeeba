@@ -944,3 +944,19 @@ html[data-theme="light"] .card-hover:hover {
 .comment-form { margin-block-start: .6rem; display: grid; gap: .4rem; justify-items: start; }
 .comment-form textarea { width: 100%; min-height: 2.4rem; }
 .comment-form .btn { font-size: .78rem; }
+
+/* ---------- ask form details, duplicates ---------- */
+.qa-details {
+    display: grid; gap: .35rem .9rem; margin-block-start: .8rem;
+    padding: .7rem .8rem; border-radius: var(--radius-sm);
+    background: var(--panel); border: 1px solid var(--line-soft);
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}
+.qa-detail dt { font-size: .7rem; color: var(--muted); margin: 0; }
+.qa-detail dd { margin: 0; font-size: .85rem; overflow-wrap: anywhere; }
+.qa-details-form { border: 1px solid var(--line-soft); border-radius: var(--radius-sm); padding: .7rem .9rem; margin-block: .8rem; }
+.qa-details-form legend { font-size: .85rem; padding-inline: .35rem; color: var(--gold-soft); }
+.dup-form { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-block-start: .6rem; }
+.dup-form select { max-width: 100%; }
+.dup-suggest-list { margin: .35rem 0; padding-inline-start: 1.1rem; display: grid; gap: .2rem; font-size: .88rem; }
+.dup-notice a { color: var(--gold-soft); }
