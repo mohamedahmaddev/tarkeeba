@@ -92,6 +92,13 @@ class QuestionFlowTest extends TestCase
 
         $this->assertSame(1, Question::query()->count());
 
+        // The asker must actually see the threads they are repeating.
+        $this->actingAs($author)->get(route('questions.create'))
+            ->assertStatus(200)
+            ->assertSee(__('qa.duplicate.near_title'))
+            ->assertSee('جود فاير بيت مين أقرب للاصلي')
+            ->assertSee(__('qa.duplicate.publish_anyway'));
+
         $this->actingAs($author)->post('/questions', [
             'title' => 'جود فاير بيت مين أقرب للاصلي؟',
             'body' => 'جربت أكتر من بيت وكل مرة النتيجة بعيدة عن الأصلي، عايز أعرف مين أقرب.',

@@ -161,10 +161,19 @@ class QuestionController extends Controller
             $nearDuplicates = $this->duplicates->forTitle($data['title']);
 
             if ($nearDuplicates->isNotEmpty()) {
+                // Plain values, not models: the list is shown on the next
+                // request and must survive whatever session driver the host
+                // uses without carrying Eloquent objects across it.
+                $list = $nearDuplicates->map(fn (array $row) => [
+                    'url' => $row['question']->url(),
+                    'title' => $row['question']->title,
+                    'answers_count' => (int) $row['question']->answers_count,
+                ])->all();
+
                 return redirect()
                     ->route('questions.create')
                     ->withInput()
-                    ->with('near_duplicates', $nearDuplicates);
+                    ->with('near_duplicates', $list);
             }
         }
 

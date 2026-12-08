@@ -18,8 +18,8 @@
                 <ul class="dup-suggest-list">
                     @foreach ($nearDuplicates as $row)
                         <li>
-                            <a href="{{ $row['question']->url() }}">{{ $row['question']->title }}</a>
-                            <span class="tiny muted">({{ $row['question']->answers_count }})</span>
+                            <a href="{{ $row['url'] }}">{{ $row['title'] }}</a>
+                            <span class="tiny muted">({{ $row['answers_count'] }})</span>
                         </li>
                     @endforeach
                 </ul>
