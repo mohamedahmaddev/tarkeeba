@@ -171,6 +171,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 
 Route::view('/rules', 'pages.rules')->name('pages.rules');
 Route::view('/credits', 'pages.credits')->name('pages.credits');
+Route::view('/areas', 'pages.areas')->name('pages.areas');
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', [SitemapController::class, 'robots'])->name('robots');
