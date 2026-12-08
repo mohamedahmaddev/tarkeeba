@@ -58,6 +58,56 @@ class MakersSeeder extends Seeder
             ],
         ];
 
+        $roundup = ['label' => 'This is Cairo: 15 من أفضل ماركات العطور المحلية (13 مايو 2024)', 'url' => 'https://www.thisiscairo.com/en/15682/smell-heavenly-15-of-the-best-local-egyptian-perfume-and-scent-brands'];
+
+        $more = [
+            ['slug' => 'rosetta-beauty', 'name' => 'روزيتا بيوتي', 'name_en' => 'Rosetta Beauty',
+                'bio' => "من البراندات اللي ذكرها دليل This is Cairo في قائمة أفضل 15 براند عطور محلي. أشهر عطوره Rose Vanilla، والتغليف نفسه معمول بشكل شيك بيضيف إحساس فخم.",
+                'known_for' => 'عطر Rose Vanilla والتغليف الأنيق.'],
+            ['slug' => 'fratelli', 'name' => 'فراتيلي', 'name_en' => 'Fratelli',
+                'bio' => "براند عطور رجالي وحريمي، وذكره الدليل كاختيار كويس كهدية للاتنين مع بعض.",
+                'known_for' => 'عطور للرجال والستات تنفع هدية.'],
+            ['slug' => 'noje', 'name' => 'نوجيه', 'name_en' => 'Noje',
+                'bio' => "بيركز على بودي سبلاش وزبدة جسم، ومن أشهر روائحه Butterfly وRosalie، والفكرة إن الريحة تفضل معاك طول اليوم.",
+                'known_for' => 'بودي سبلاش وزبدة جسم بروايح ثابتة.'],
+            ['slug' => 'seven-secrets-cosmetics', 'name' => 'سيفن سيكرتس', 'name_en' => 'Seven Secrets Cosmetics',
+                'bio' => "براند مصري في العطور ومستحضرات التجميل، وعطوره بتتباع في باقات هدايا، فبيختاروه للمناسبات والأعياد.",
+                'known_for' => 'باقات عطور هدايا.'],
+            ['slug' => 'wicks-and-more', 'name' => 'ويكس أند مور', 'name_en' => 'Wicks & More',
+                'bio' => "بدأ بشمع معطر ووسّع بعدها لميستس للجسم والشعر.",
+                'known_for' => 'شمع معطر وميستس للجسم والشعر.'],
+            ['slug' => 'frag-egypt', 'name' => 'فراج إيجيبت', 'name_en' => 'Frag Egypt',
+                'bio' => "بيشتغل على عطور مخصصة، يعني تختار ريحتك وتوصلك لحد البيت.",
+                'known_for' => 'عطور مخصصة بتتوصّل للبيت.'],
+            ['slug' => 'go-natural-egypt', 'name' => 'جو ناتشورال', 'name_en' => 'Go Natural Egypt',
+                'bio' => "من أشهر عطوره Caribbean Coconut وMad Vanilla، وروايحه رايحة ناحية الاستوائي والحلو.",
+                'known_for' => 'روايح استوائية زي Caribbean Coconut.'],
+            ['slug' => 'hathor-organics', 'name' => 'حتحور أورجانيكس', 'name_en' => 'Hathor Organics',
+                'bio' => "بيعمل عطور من مكونات طبيعية 100%، والتغليف صديق للبيئة، فهو الاختيار اللي بيدور على حاجة طبيعية.",
+                'known_for' => 'مكونات طبيعية وتغليف صديق للبيئة.'],
+            ['slug' => 'drills-natural-perfumes', 'name' => 'دريلز ناتشورال', 'name_en' => 'Drills Natural Perfumes',
+                'bio' => "عطور مصنوعة بإيد من زيوت أساسية طبيعية، بديل للعطور اللي أساسها مواد صناعية.",
+                'known_for' => 'عطور إيدوية من زيوت أساسية.'],
+            ['slug' => 'desirs-fragrance', 'name' => 'ديزير فراجرانس', 'name_en' => 'Desirs Fragrance',
+                'bio' => "عنده مدى واسع من الروائح من الفانيليا الحلوة للتبغ الحاد، والتغليف من الحاجات اللي بتتميز بيها.",
+                'known_for' => 'مدى روائح واسع وتغليف جميل.'],
+            ['slug' => 'eva-cosmetics', 'name' => 'إيفا كوزمتكس', 'name_en' => 'Eva Cosmetics',
+                'bio' => "براند كبير في مستحضرات التجميل، ومنتجاته في العطور بودي سبلاش زي Gold Spell وCozy Dream.",
+                'known_for' => 'بودي سبلاش زي Gold Spell.'],
+            ['slug' => 'bubblzz', 'name' => 'بابلز', 'name_en' => 'Bubblzz',
+                'bio' => "بيركز على عطور حريمي وروتين عناية بالريحة.",
+                'known_for' => 'عطور حريمي.'],
+            ['slug' => 'soul-and-more', 'name' => 'سول أند مور', 'name_en' => 'Soul and More',
+                'bio' => "منتجاته بودي سبلاش بمدى واسع من الروائح الفواكه والزهور.",
+                'known_for' => 'بودي سبلاش فواكه وزهور.'],
+        ];
+
+        foreach ($more as $entry) {
+            $entry['kind'] = 'brand';
+            $entry['sources'] = [$roundup];
+            $makers[] = $entry;
+        }
+
         foreach ($makers as $maker) {
             Maker::query()->updateOrCreate(
                 ['slug' => $maker['slug']],
