@@ -26,6 +26,8 @@
         'trash' => '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/>',
         'filter' => '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
         'book' => '<path d="M4 4h9a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4z"/><path d="M20 4h-2a3 3 0 0 0-3 3v13"/>',
+        'bookmark' => '<path d="M6 4h12v17l-6-4-6 4z"/>',
+        'bookmark-filled' => '<path d="M6 4h12v17l-6-4-6 4z" fill="currentColor"/>',
     ];
     $body = $paths[$name] ?? $paths['spark'];
 @endphp

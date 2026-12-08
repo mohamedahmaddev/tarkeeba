@@ -10,6 +10,8 @@ use App\Http\Controllers\Admin\ReviewModerationController;
 use App\Http\Controllers\Admin\SectionAdminController;
 use App\Http\Controllers\Admin\UserAdminController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
+use App\Http\Controllers\SaveController;
+use App\Http\Controllers\SavedController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
@@ -66,7 +68,7 @@ Route::get('/houses', [HouseController::class, 'index'])->name('houses.index');
 Route::get('/houses/{slug}', [HouseController::class, 'show'])->name('houses.show');
 
 Route::get('/people', [PersonController::class, 'index'])->name('people.index');
-Route::get('/people/{username}', [PersonController::class, 'show'])->name('people.show');
+Route::get('/people/{user:username}', [PersonController::class, 'show'])->name('people.show');
 
 Route::get('/search', [SearchController::class, 'index'])->middleware('throttle:search')->name('search.index');
 
@@ -82,6 +84,10 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->middleware('auth')->name('logout');
+Route::middleware('auth')->group(function () {
+    Route::get('/saved', [SavedController::class, 'index'])->name('saved.index');
+    Route::post('/saves/{type}/{id}', [SaveController::class, 'toggle'])->middleware('throttle:reviews')->name('saves.toggle');
+});
 
 Route::middleware(['auth', 'not-banned'])->group(function () {
     Route::get('/formulas/create/new', [FormulaController::class, 'create'])->name('formulas.create');

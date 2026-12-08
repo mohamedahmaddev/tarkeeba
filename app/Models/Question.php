@@ -93,4 +93,9 @@ class Question extends Model
             ->orderBy('id')
             ->get();
     }
+
+    public function saves(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(\App\Models\Save::class, 'saveable');
+    }
 }

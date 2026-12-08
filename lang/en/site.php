@@ -164,6 +164,11 @@ return [
         'count' => ':count reviews',
     ],
     'person' => [
+        'no_questions_yet' => 'No questions yet.',
+        'questions_asked' => 'Questions asked',
+        'answers_given' => 'Answers written',
+        'votes' => 'votes',
+        'answered_on' => 'Answered on',
         'plural' => 'Contributors',
         'reputation' => 'Reputation',
         'formulas_count' => 'formulas',
@@ -411,6 +416,17 @@ return [
         'ratios_title' => 'About the percentages here',
         'ratios_body' => 'The percentages you see on Tarkeeba are ratios makers report from their own practice. They are not a recommendation that a given percentage is safe to use. Nothing on the site means a percentage is safe for skin or that a product may be sold. Safe-use limits depend on the specific material and the type of product, so the source to trust is the supplier documentation for your intended use.',
         'reference_scope' => 'A CAS number or a reference entry means the material is recorded here as a record only: it is not evidence that it suits cosmetics, it is not a stock item, and it is not a supplier offer.',
+    ],
+
+    'save' => [
+        'title' => 'Saved',
+        'lead' => 'The formulas and questions you saved are here.',
+        'save_label' => 'Save',
+        'saved_label' => 'Saved',
+        'saved' => 'Saved to your list.',
+        'removed' => 'Removed from your list.',
+        'empty_formulas' => 'No saved formulas yet.',
+        'empty_questions' => 'No saved questions yet.',
     ],
 
     'misc' => [

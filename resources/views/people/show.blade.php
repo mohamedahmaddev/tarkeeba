@@ -57,6 +57,42 @@
 </section>
 
 <section class="mt-4">
+    <div class="section-head"><h2>{{ __('site.person.questions_asked') }}</h2></div>
+    @if ($questions->isEmpty())
+        <p class="small muted">{{ __('site.person.no_questions_yet') }}</p>
+    @else
+        <div class="stack">
+            @foreach ($questions as $question)
+                <article class="card">
+                    <h3 class="formula-title" style="margin:0"><a href="{{ $question->url() }}">{{ $question->title }}</a></h3>
+                    <div class="row small muted mt-1" style="gap:.7rem">
+                        <span>{{ $question->answers_count }} {{ __('qa.person.answers') }}</span>
+                        <span>{{ $question->votes_count }} {{ __('site.person.votes') }}</span>
+                        <span>{{ $question->created_at?->isoFormat('LL') }}</span>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    @endif
+</section>
+
+<section class="mt-4">
+    <div class="section-head"><h2>{{ __('site.person.answers_given') }}</h2></div>
+    @if ($answers->isEmpty())
+        <p class="small muted">{{ __('qa.show.no_answers') }}</p>
+    @else
+        <div class="stack">
+            @foreach ($answers as $answer)
+                <article class="card">
+                    <div class="small muted">{{ __('site.person.answered_on') }} <a href="{{ $answer->question?->url() }}">{{ $answer->question?->title }}</a></div>
+                    <p class="prose small mt-1" style="margin:0" dir="auto">{{ \Illuminate\Support\Str::limit($answer->body, 220) }}</p>
+                </article>
+            @endforeach
+        </div>
+    @endif
+</section>
+
+<section class="mt-4">
     <div class="section-head"><h2>{{ __('site.person.reviews_on_work') }}</h2></div>
     <div class="card">
         @forelse ($received as $review)

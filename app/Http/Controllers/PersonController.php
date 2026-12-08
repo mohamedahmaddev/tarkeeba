@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Answer;
+use App\Models\Question;
 use App\Models\User;
 use App\Repositories\Contracts\FormulaRepositoryInterface;
 use App\Repositories\Contracts\ReviewRepositoryInterface;
@@ -46,6 +48,17 @@ class PersonController extends Controller
                 'jsonld' => [Schema::person($user)],
             ],
             'formulas' => $this->formulas->forAuthor($user),
+            'questions' => Question::query()
+                ->where('user_id', $user->id)
+                ->orderByDesc('last_activity_at')
+                ->limit(10)
+                ->get(),
+            'answers' => Answer::query()
+                ->where('user_id', $user->id)
+                ->with('question')
+                ->latest()
+                ->limit(10)
+                ->get(),
             'received' => $this->reviews->receivedBy($user, 10),
         ]);
     }

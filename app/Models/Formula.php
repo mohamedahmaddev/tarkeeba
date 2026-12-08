@@ -116,4 +116,9 @@ class Formula extends Model
     {
         return $this->batches->first();
     }
+
+    public function saves(): \Illuminate\Database\Eloquent\Relations\MorphMany
+    {
+        return $this->morphMany(\App\Models\Save::class, 'saveable');
+    }
 }

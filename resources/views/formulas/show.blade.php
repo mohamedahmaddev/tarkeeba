@@ -30,6 +30,7 @@
         </div>
         <div class="stack-sm">
             <x-share :title="$formula->title" />
+            <x-save-button type="formula" :id="$formula->id" />
             @can('update', $formula)
                 <a class="btn btn-ghost btn-sm" href="{{ route('formulas.edit', $formula) }}">{{ __('site.actions.edit') }}</a>
                 <a class="btn btn-ghost btn-sm" href="{{ route('batches.create', $formula) }}">{{ __('site.batch.add') }}</a>
