@@ -19,6 +19,7 @@
                 @endif
                 @if ($oil->family)<span class="chip">{{ $oil->family }}</span>@endif
                 @if ($oil->is_reference)<span class="chip chip-soft">{{ __('site.oil.reference_chip') }}</span>@endif
+                @if (($oil->kind ?? 'raw') === 'clone')<span class="chip chip-gold">تركيب مستوحى</span>@endif
                 @if ($oil->cas)<span class="chip mono" dir="ltr">{{ $oil->cas }}</span>@endif
                 @if ($oil->origin)<span class="chip">{{ $oil->origin }}</span>@endif
                 <x-stars :value="$oil->rating_avg" :count="$oil->rating_count" />
@@ -31,6 +32,11 @@
             @endauth
         </div>
     </div>
+    @if (($oil->kind ?? 'raw') === 'clone')
+        <p class="small muted" style="margin:.6rem 0 0" dir="auto">
+            تركيب (جوكر) مستوحى من عطر <strong>{{ $oil->inspired_by ?: $oil->displayName() }}</strong>، مش النسخة الأصلية.
+        </p>
+    @endif
     @if ($oil->description)
         <p class="prose mt-2" dir="auto">{{ $oil->description }}</p>
     @endif

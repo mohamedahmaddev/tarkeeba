@@ -111,7 +111,7 @@ class SearchText
         $best = 0;
 
         foreach (explode(' ', $haystack) as $word) {
-            $distance = levenshtein($term, $word);
+            $distance = self::distance($term, $word);
 
             if ($distance > 0 && $distance <= $tolerance) {
                 $best = max($best, 100 - ($distance * 20));
@@ -119,5 +119,33 @@ class SearchText
         }
 
         return $best;
+    }
+
+    /**
+     * Levenshtein counted in letters, not bytes: PHP's own function counts
+     * bytes, so one Arabic letter would look like two edits.
+     */
+    public static function distance(string $a, string $b): int
+    {
+        $left = mb_str_split($a);
+        $right = mb_str_split($b);
+
+        $previous = range(0, count($right));
+
+        foreach ($left as $i => $charA) {
+            $current = [$i + 1];
+
+            foreach ($right as $j => $charB) {
+                $current[] = min(
+                    $previous[$j + 1] + 1,
+                    $current[$j] + 1,
+                    $previous[$j] + ($charA === $charB ? 0 : 1)
+                );
+            }
+
+            $previous = $current;
+        }
+
+        return (int) end($previous);
     }
 }

@@ -8,7 +8,7 @@ use App\Support\SearchText;
 use App\Models\Section;
 use App\Repositories\Contracts\OilRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Pagination\LengthAwarePaginator as Paginator;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -138,7 +138,7 @@ class EloquentOilRepository implements OilRepositoryInterface
             ->sortBy(fn (Oil $oil) => array_search($oil->id, $slice, true))
             ->values();
 
-        return new LengthAwarePaginator($items, count($ids), $perPage, $current, [
+        return new \Illuminate\Pagination\LengthAwarePaginator($items, count($ids), $perPage, $current, [
             'path' => Paginator::resolveCurrentPath(),
             'query' => request()->query(),
         ]);

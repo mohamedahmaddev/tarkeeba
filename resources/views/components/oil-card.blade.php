@@ -12,6 +12,9 @@
         @endif
     </div>
     <h3 class="formula-title"><a href="{{ $oil->url() }}">{{ $oil->displayName() }}</a></h3>
+    @if (($oil->kind ?? 'raw') === 'clone')
+        <span class="chip chip-gold">تركيب</span>
+    @endif
     <p class="small muted" style="margin:0">
         {{ \Illuminate\Support\Str::limit($oil->description, 90) ?: __('site.oil.compare_hint') }}
     </p>
