@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MergeController;
 use App\Http\Controllers\Admin\FormulaModerationController;
 use App\Http\Controllers\Admin\HouseAdminController;
+use App\Http\Controllers\Admin\MakerAdminController;
 use App\Http\Controllers\Admin\ReportAdminController;
 use App\Http\Controllers\Admin\ReviewModerationController;
 use App\Http\Controllers\Admin\SectionAdminController;
@@ -164,6 +165,10 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/attributes', [AttributeAdminController::class, 'index'])->name('attributes.index');
     Route::patch('/attributes/{definition}', [AttributeAdminController::class, 'promote'])->name('attributes.promote');
 
+    Route::get('/makers', [MakerAdminController::class, 'index'])->name('makers.index');
+    Route::post('/makers', [MakerAdminController::class, 'store'])->name('makers.store');
+    Route::put('/makers/{maker}', [MakerAdminController::class, 'update'])->name('makers.update');
+    Route::delete('/makers/{maker}', [MakerAdminController::class, 'destroy'])->name('makers.destroy');
     Route::get('/houses', [HouseAdminController::class, 'index'])->name('houses.index');
     Route::patch('/houses/{house}/verify', [HouseAdminController::class, 'toggleVerify'])->name('houses.verify');
     Route::delete('/houses/{house}', [HouseAdminController::class, 'destroy'])->name('houses.destroy');

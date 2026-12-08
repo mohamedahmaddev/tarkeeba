@@ -10,6 +10,7 @@
         <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">{{ __('site.admin.users') }}</a>
         <a href="{{ route('admin.sections.index') }}" class="{{ request()->routeIs('admin.sections.*') ? 'active' : '' }}">{{ __('site.admin.sections') }}</a>
         <a href="{{ route('admin.houses.index') }}" class="{{ request()->routeIs('admin.houses.*') ? 'active' : '' }}">{{ __('site.admin.houses') }}</a>
+        <a href="{{ route('admin.makers.index') }}" class="{{ request()->routeIs('admin.makers.*') ? 'active' : '' }}">المحلات والتجار</a>
     </nav>
     <div>
         <h1 style="margin-block-end:1rem">{{ __('site.admin.title') }}</h1>
