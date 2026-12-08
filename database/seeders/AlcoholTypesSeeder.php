@@ -125,7 +125,7 @@ class AlcoholTypesSeeder extends Seeder
                 'name_en' => '99% / 200 proof / 100% alcohol',
                 'strength' => '99–100%',
                 'status' => 'avoid',
-                'summary_ar' => 'الكحول الأعلى تركيزًا، وبيتباع على إنه «أنقى»، لكن الكلامات كلها ضده.',
+                'summary_ar' => 'الكحول الأعلى تركيزًا، وبيتباع على إنه «أنقى»، بس الكلامات كلها ضده.',
                 'summary_en' => 'The strongest grade, sold as the purest, and every report about it is negative.',
                 'report_ar' => 'الكلامات: بداية قوية واختفاء في نص ساعة، ثبات ضعيف، احمرار في الجلد، و10 من 12 زيت فشلوا في الفوحان والثبات عند 25% زيت مع 200 proof. كحول تعقيم 99.8% أعطى ثبات من نص ساعة لساعة. الدرس اللي كتبه أصحاب التجارب: متستخدمش كحول فوق 95%.',
                 'report_en' => 'The reports: a strong opening gone in half an hour, weak longevity, skin redness, and ten of twelve oils failing on projection and longevity at 25% in 200 proof. Hand sanitiser at 99.8% gave 30 to 60 minutes. The lesson their authors wrote: do not use alcohol above 95%.',

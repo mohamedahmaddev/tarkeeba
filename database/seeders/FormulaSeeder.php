@@ -64,7 +64,7 @@ class FormulaSeeder extends Seeder
                     ['role' => 'oil', 'name' => 'Indian Oud', 'amount_value' => 17.5, 'unit' => 'g'],
                     ['role' => 'alcohol', 'name' => 'إيثانول 99%', 'amount_value' => 32.5, 'unit' => 'ml'],
                 ],
-                'observation' => ['observed_at' => '2026-11-02', 'longevity_hours' => 2, 'projection' => 2, 'would_repeat' => false, 'verdict' => 'كحول 99% طاير جداً، والزيت الزيادة خنق الريحة بدل ما يقويها.'],
+                'observation' => ['observed_at' => '2026-11-02', 'longevity_hours' => 2, 'projection' => 2, 'would_repeat' => false, 'verdict' => 'كحول 99% طاير أويً، والزيت الزيادة خنق الريحة بدل ما يقويها.'],
             ],
         ];
 

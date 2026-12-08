@@ -39,7 +39,7 @@ class CatalogSeeder extends Seeder
             ['كاكاو', 'Cocoa Absolute', 'niche-gourmand', 'غانا', 'جورماند', 'كاكاو مطلق، مر وحلو، ويعطي عمقاً غير متوقع.'],
             ['برغموت', 'Bergamot', 'niche-florals', 'إيطاليا', 'حمضي', 'برغموت إيطالي، فاتح ومنعش، ويتبخر بسرعة في المقدمة.'],
             ['ليمون صقلي', 'Sicilian Lemon', 'niche-florals', 'إيطاليا', 'حمضي', 'ليمون صقلي حاد ونظيف، أفضل في الخلطات الصيفية.'],
-            ['جلد مدبوغ', 'Leather Base', 'niche-leather', 'فرنسا', 'جلدي', 'قاعدة جلدية جافة، تُستخدم بجرعات صغيرة جداً.'],
+            ['جلد مدبوغ', 'Leather Base', 'niche-leather', 'فرنسا', 'جلدي', 'قاعدة جلدية جافة، تُستخدم بجرعات صغيرة أويً.'],
         ];
 
         foreach ($oils as [$name, $nameEn, $sectionSlug, $origin, $family, $description]) {
