@@ -8,12 +8,6 @@ export PATH="$HOME/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 APP_DIR="$HOME/tarkeeba"
 APP_URL="${APP_URL:-https://tarkeeba.alwaysdata.net}"
 
-# While the host is being set up the run log is readable over HTTPS so a
-# failure can be diagnosed without shell access. It holds no secrets, and the
-# line is removed once the deploy works.
-LOG="$APP_DIR/public/deploy.log"
-mkdir -p "$APP_DIR/public" 2>/dev/null || true
-exec > >(tee -a "$LOG") 2>&1
 echo "== run $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
 echo "== step: source"
