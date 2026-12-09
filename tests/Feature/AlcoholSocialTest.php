@@ -221,4 +221,15 @@ class AlcoholSocialTest extends TestCase
         $this->assertContains('كويس.', $bodies);
         $this->assertSame(4, count($bodies));
     }
+
+    public function test_a_search_on_either_spelling_of_a_name_lands_on_the_alcohol_page(): void
+    {
+        $this->seed(\Database\Seeders\MarketAlcoholsSeeder::class);
+
+        foreach (['يورو فارم', 'يور فارم'] as $term) {
+            $page = $this->get('/search?q='.urlencode($term));
+            $page->assertOk();
+            $page->assertSee(route('alcohols.type', 'your-farm'), false);
+        }
+    }
 }

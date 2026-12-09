@@ -80,6 +80,17 @@
         </section>
     @endif
 
+    @if (! empty($results['alcohols']))
+        <section class="mt-3">
+            <div class="section-head"><h2>{{ __('site.alcohol.plural') }}</h2></div>
+            <div class="row">
+                @foreach ($results['alcohols'] as $alcohol)
+                    <a class="chip chip-gold" href="{{ $alcohol['url'] }}">{{ $alcohol['title'] }}</a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     @if ($results['houses']->isNotEmpty())
         <section class="mt-3">
             <div class="section-head"><h2>{{ __('site.house.plural') }}</h2></div>
@@ -91,7 +102,7 @@
         </section>
     @endif
 
-    @if ($results['formulas']->isEmpty() && $results['oils']->isEmpty() && $results['people']->isEmpty() && $results['houses']->isEmpty())
+    @if ($results['formulas']->isEmpty() && $results['oils']->isEmpty() && $results['people']->isEmpty() && $results['houses']->isEmpty() && empty($results['alcohols']))
         <p class="muted">{{ __('site.search.nothing') }}</p>
     @endif
 @endif
