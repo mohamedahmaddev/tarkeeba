@@ -124,6 +124,9 @@
         @foreach ($open as $code)
             <div class="open-code">
                 <a href="{{ $code->url() }}"><strong>{{ $code->name() }}</strong></a>
+                @if ($code->hasOriginal())
+                    <span class="tiny muted" dir="auto">{{ __('codes.labels.original') }}: {{ $code->original_name }}@if ($code->original_house) · {{ $code->original_house }}@endif</span>
+                @endif
                 @auth
                     <a class="btn btn-plain btn-sm" href="{{ route('questions.create', ['code' => $code->name]) }}">{{ __('codes.labels.ask_code') }}</a>
                 @else
