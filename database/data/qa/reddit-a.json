@@ -1,0 +1,344 @@
+{
+  "batch": "reddit-rewrites-a",
+  "note": "عشر أسئلة من Reddit أُعيد كتابتها بالعربي من الأول، مش ترجمة. الأسئلة والأجوبة بصياغة الموقع، والمصدر الأصلي بالإنجليزي محفوظ جنب كل سجل كمرجع. متروك للمراجعة، ومش داخل الموقع.",
+  "selection": "اتنقوا على قد ما بيعلموا عن الصناعة، مش على قد سهولتهم: تركيز وتخفيف، تعتيق، ريحة الكحول، المثبت.",
+  "records": [
+    {
+      "title": "الزيت العطري المعبأ لما أخففه بالكحول: هل يطلع EDP بتركيز ١٥٪؟",
+      "body": "عندي ٦٠ مل زيت عطري جاهز، وعايز أخد منهم ١٥ مل وأخففهم بكحول عطري. هل الناتج يبقى زي أو دو بارفان بتركيز ١٥٪؟",
+      "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1aj3q6y/possibilityoil_perfumer/",
+      "source_label": "Reddit r/DIYfragrance",
+      "source_platform": "reddit",
+      "published_at": "2024-02-05",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "tags": [
+        "تركيز",
+        "زيوت",
+        "كحول"
+      ],
+      "answers": [
+        {
+          "body": "قبل الحساب، اعرف قد إيه من «الزيت العطري» ده خلاصة فعلية. الزيت المعبأ = خلاصة + حامل، فتخفيفه بالحجم مش بيطلع نسبة أو دو بارفان معروفة.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1aj3q6y/possibilityoil_perfumer/",
+          "original_body": "First find out how much of that 'pure perfume oil' is actually concentrate. A bottled perfume oil is concentrate plus a carrier, so diluting it by volume does not give a predictable EDP percentage."
+        },
+        {
+          "body": "مفيش حد يقدر يتوقع الناتج: الحامل وقوة الخلاصة مش معروفين، واللي بيتباع كزيت عطري مش خلاصة صافية، فكل زيت بيطلع نتيجة مختلفة عن التاني.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1aj3q6y/possibilityoil_perfumer/",
+          "original_body": "No one can predict the result. The carrier and the strength of the concentrate are unknown, and what is sold as perfume oil is not pure concentrate, so the outcome differs from one oil to another."
+        }
+      ],
+      "original_title": "Diluting bottled perfume oil with perfumer's alcohol: is it a 15% EDP?",
+      "original_body": "If I buy 60 ml of pure perfume oil and dilute 15 ml of it with perfumer's alcohol, is that the equivalent of a 15% EDP?"
+    },
+    {
+      "title": "الخلطة خفيفة وريحتها كحول بعد ٤ أيام من الخلط. ده طبيعي؟",
+      "body": "عملت خلطة وسيبتها ٤ أيام، بعدها ضفت الكحول العطري وقلّبت بالستيرر المغناطيسي. الريحة خفيفة وفيها كحول باين. طبيعي كده؟",
+      "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1od9nsx/help_with_maceration/",
+      "source_label": "Reddit r/DIYfragrance",
+      "source_platform": "reddit",
+      "published_at": "2025-10-22",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "tags": [
+        "ماكيرات",
+        "كحول",
+        "تركيز"
+      ],
+      "answers": [
+        {
+          "body": "العطر اللي بيشم كحول عادةً واحد من تلاتة: بتشمه من الزجاجة على طول، أو المقدمة قليلة ومش بتغطي أول ثواني بعد الرش، أو لسه مرتاحش كفاية.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1od9nsx/help_with_maceration/",
+          "original_body": "A perfume that 'smells like alcohol' usually means one of three things: it is being sniffed straight from the bottle, there are too few top notes to cover the first seconds after spraying, or it has not rested long enough."
+        },
+        {
+          "body": "التعتيق مش هيقوّي الريحة، ومش هيشيل ريحة الكحول لو الكحول نفسه مش إيثانول حوالي ٩٠٪ ومضاف له بيتريكس وترت-بيوتيل ألكوهول بس.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1od9nsx/help_with_maceration/",
+          "original_body": "Maceration will not make the scent stronger and will not remove an alcohol smell if the alcohol is not about 90% ethanol, denatured only with Bitrex and tert-butyl alcohol."
+        }
+      ],
+      "original_title": "The scent is light and smells of alcohol four days after mixing. Is that normal?",
+      "original_body": "I made a formula, left it four days, added perfumer's alcohol and stirred with a magnetic stirrer. The scent is light and has a noticeable alcohol smell. Is that normal?"
+    },
+    {
+      "title": "خلط الزيت العطري بالكحول العطري: بيشتغل؟ وبأي نسبة؟",
+      "body": "عايز أخلط زيت عطري جاهز بكحول عطري. ينفع أصلًا؟ ولو ينفع، النسبة تبقى كام؟",
+      "source_url": "https://www.reddit.com/r/PerfumeOils/comments/197agsa/perfume_oils_with_perfumers_alcohol/",
+      "source_label": "Reddit r/PerfumeOils",
+      "source_platform": "reddit",
+      "published_at": "2024-01-15",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "tags": [
+        "زيوت",
+        "كحول",
+        "تركيز"
+      ],
+      "answers": [
+        {
+          "body": "ينفع، بس النسبة بتفرق من زيت لزيت. جرّب كميات صغيرة من كل زيت واختار اللي ريحته أحسن؛ أغلب اللي جرّبوا بيلاقوا النسبة بين ٢٠٪ و٣٠٪ زيت.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/PerfumeOils/comments/197agsa/perfume_oils_with_perfumers_alcohol/",
+          "original_body": "It works, but the ratio matters because oils differ. Test small batches of each oil and pick the one that smells best; most people land between 20 and 30% oil."
+        },
+        {
+          "body": "واحد من اللي جرّبوا بيمشي على ٣٥٪ زيت في الكحول العطري وبيطلع بأداء زي الـEDP، وبيقول إن جودة الزيت نفسها أهم من إنك تسيب الزيوت الجاهزة وتشتغل بمواد خام.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/PerfumeOils/comments/197agsa/perfume_oils_with_perfumers_alcohol/",
+          "original_body": "One user runs 35% oil in perfumer's alcohol and gets EDP-level performance, and argues the quality of the oil matters more than moving to raw materials."
+        }
+      ],
+      "original_title": "Mixing perfume oil with perfumer's alcohol: does it work and at what ratio?",
+      "original_body": "Does mixing a perfume oil with perfumer's alcohol work, and what ratio should I use?"
+    },
+    {
+      "title": "المواد التقيلة زي التوباكو والفير أبسوليوت بتاخد وقت أطول في التعتيق؟",
+      "body": "الخلطة عندي فيها توباكو أبسوليوت وفير نيدل أبسوليوت، والاتنين لزجين جدًا. هل دول بياخدوا وقت أطول عشان يتعتقوا في الكحول؟",
+      "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1plxmbo/do_fragrances_with_viscous_materials_take_longer/",
+      "source_label": "Reddit r/DIYfragrance",
+      "source_platform": "reddit",
+      "published_at": "2025-12-13",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "tags": [
+        "ماكيرات",
+        "تركيز"
+      ],
+      "answers": [
+        {
+          "body": "بمجرد ما يتخففوا في الكحول اللزوجة بتنزل بسرعة، والفرق في الوزن مقابل الكحول الصافي بيبقى صغير. بتعرف إنه جاهز لما النوتات تهدى وتستقر، وعادةً بين أسبوع وأسبوعين.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1plxmbo/do_fragrances_with_viscous_materials_take_longer/",
+          "original_body": "Once diluted in alcohol the viscosity drops sharply and the weight difference against straight alcohol is small. You know it is ready when the notes smooth out and settle, usually one to two weeks."
+        },
+        {
+          "body": "التعتيق أكتر حاجة فيها مبالغة. أحسن حاجة بيعملها لخلطة معقدة إنه يديها أسبوع أو اتنين راحة عشان تتجانس وتنعم، والمواد الطبيعية اللزجة أصلًا مش بتفوح كتير.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1plxmbo/do_fragrances_with_viscous_materials_take_longer/",
+          "original_body": "Maceration is mostly myth. At best a complex blend benefits from a week or two of rest to homogenise and smooth out, and viscous naturals do not project much anyway."
+        }
+      ],
+      "original_title": "Do thick materials like tobacco and fir absolute take longer to macerate?",
+      "original_body": "My formula has a lot of tobacco absolute and fir needle absolute, both very viscous. Do these take longer to macerate in alcohol?"
+    },
+    {
+      "title": "المثبت أضيفه إمتى: مع الزيت ولا بعد ما كل حاجة تتخلط؟",
+      "body": "أضيف المثبت في أي مرحلة؟ بعد ما كل المكونات تتخلط، ولا مع الزيت العطري قبل ما أحط الكحول؟",
+      "source_url": "https://www.reddit.com/r/DIYfragrance/comments/11ofmr8/at_what_stage_do_i_add_fixative_to_my_perfume/",
+      "source_label": "Reddit r/DIYfragrance",
+      "source_platform": "reddit",
+      "published_at": "2023-03-11",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "tags": [
+        "تثبيت",
+        "خلطات"
+      ],
+      "answers": [
+        {
+          "body": "إضافة المثبت مش خطوة في الخلطة. إنت بتركب العطر كله، وتجرّبه، وتظبط في النسخة اللي بعدها. الثبات بييجي من مواد بتعيش طويل، والزيت العطري الجاهز أصلًا منتج نهائي.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/11ofmr8/at_what_stage_do_i_add_fixative_to_my_perfume/",
+          "original_body": "Adding a fixative is not a step. You compose the whole fragrance, test it, and adjust in the next version. Longevity comes from using materials that last, and a pre-made fragrance oil is already a finished product."
+        },
+        {
+          "body": "فيه مواد تقيلة زي الجاوي بتطوّل عمر غيرها، بس ده بيتأكد بالتجربة على الخلطة نفسها، وريحة المثبت لازم تبقى مناسبة للتركيبة.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/11ofmr8/at_what_stage_do_i_add_fixative_to_my_perfume/",
+          "original_body": "Some heavy materials such as benzoin do extend the life of others, but only trials prove it for a given blend, and the fixative's own smell has to fit the composition."
+        }
+      ],
+      "original_title": "At what stage do I add a fixative: with the oil or after everything is mixed?",
+      "original_body": "At what stage do I add fixative to my perfume? After everything else is mixed, or mixed with the fragrance oil before adding alcohol?"
+    },
+    {
+      "title": "الجواكر عندي تركيزه ٣٠٪ وريحته قوية أوي: أخففه إزاي؟",
+      "body": "جبت برفان جواكر مكتوب عليه تركيز زيت حقيقي ٣٠٪، والريحة تقيلة أوي. إزاي أخففه؟",
+      "source_url": "https://www.reddit.com/r/PerfumeryFormulas/comments/1g565py/how_to_dilute_oil_based_parfum/",
+      "source_label": "Reddit r/PerfumeryFormulas",
+      "source_platform": "reddit",
+      "published_at": "2024-10-16",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "tags": [
+        "تركيز",
+        "زيوت",
+        "كحول"
+      ],
+      "answers": [
+        {
+          "body": "لو رول-أون، خففه بحامل زي الجوجوبا أو زيت اللوز. ولو سبراي، خففه بالإيثانول. الـDPG بيتستخدم مع المواد الخام التقيلة، مش مع السائل النهائي.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/PerfumeryFormulas/comments/1g565py/how_to_dilute_oil_based_parfum/",
+          "original_body": "For a roll-on, dilute with a carrier such as jojoba or almond oil. For a spray, dilute with ethanol. DPG is used for thick raw materials, not for the finished liquid."
+        },
+        {
+          "body": "اتأكد الأول من اللي البايع بعته فعلًا. تركيز «٣٠٪ زيت حقيقي» مش حاجة تقدر تتأكد منها، فخفف عيّنة صغيرة الأول واحكم بالريحة.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/PerfumeryFormulas/comments/1g565py/how_to_dilute_oil_based_parfum/",
+          "original_body": "Check what the seller actually sent. A claimed '30% true oil concentration' cannot be verified, so dilute a small sample first and judge by smell."
+        }
+      ],
+      "original_title": "How do I dilute a dupe that is too strong at 30% oil?",
+      "original_body": "I ordered a dupe parfum and the scent is too strong, sold at 30% true oil concentration. How can I dilute it?"
+    },
+    {
+      "title": "التخفيف في الخلطة يكون إمتى: قبل الكحول ولا بعده؟",
+      "body": "فيه فرق بين إني أخلط المواد كلها الأول وأسيبها تتفاعل وبعدين أضيف الكحول، وبين إني أخفف بدري؟",
+      "source_url": "https://www.reddit.com/r/DIYfragrance/comments/12w52vb/when_to_add_dillution_when_making_a_batch/",
+      "source_label": "Reddit r/DIYfragrance",
+      "source_platform": "reddit",
+      "published_at": "2023-04-23",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "tags": [
+        "تركيز",
+        "ماكيرات",
+        "خلطات"
+      ],
+      "answers": [
+        {
+          "body": "اعمل concentrate من الخلطة، سيبه من غير كحول يتعتق أسبوعين على الأقل، وبعدها جرّب تخفيفات مختلفة وتشوف أنسب قوة للريحة.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/12w52vb/when_to_add_dillution_when_making_a_batch/",
+          "original_body": "Build a concentrate from your formula, let the undiluted concentrate macerate at least two weeks, then test dilutions to find the strength where it smells best."
+        },
+        {
+          "body": "ولو خففت كل المواد من الأول لـ١٠–٢٥٪، المنتج النهائي بيطلع بالقوة دي تلقائيًا، وتقدر تجرب على الجلد وإنت بتبني الخلطة.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/12w52vb/when_to_add_dillution_when_making_a_batch/",
+          "original_body": "Pre-diluting all materials to 10-25% means the finished product lands at that strength automatically and you can test on skin as you build."
+        },
+        {
+          "body": "التخفيف كمان بيوريك ريحة المادة على حقيقتها: فيه مواد ريحتها وحشة وهي مركزة، وتبقى حلوة عند ١٠٪ أو حتى ١٪.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/12w52vb/when_to_add_dillution_when_making_a_batch/",
+          "original_body": "Diluting also shows how a material really smells: some smell bad at full strength and turn pleasant at 10% or even 1%."
+        }
+      ],
+      "original_title": "When should I dilute during a batch?",
+      "original_body": "Is there a difference between mixing all materials first and letting them react before adding alcohol, versus diluting earlier?"
+    },
+    {
+      "title": "تخفيف الزيت العطري: ١:١ ولا ١:٣؟",
+      "body": "إيه الفرق بين إني أخفف الزيت العطري بالكحول العطري ١:١، وبين ١:٣؟ وإيه الأحسن؟",
+      "source_url": "https://www.reddit.com/r/fragrance/comments/ebf4gy/fragrance_oil_dilution_ratio/",
+      "source_label": "Reddit r/fragrance",
+      "source_platform": "reddit",
+      "published_at": "2019-12-16",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "tags": [
+        "تركيز",
+        "كحول",
+        "زيوت"
+      ],
+      "answers": [
+        {
+          "body": "الفوحان والثبات غالبًا بيشدوا في اتجاهين متعاكسين: الزيت لوحده بيعيش أطول، والكحول بيرفع الفوحان وينزّل الثبات. وكمان الزيت معمول أصلًا عشان يشتغل زي ما هو معبأ.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/fragrance/comments/ebf4gy/fragrance_oil_dilution_ratio/",
+          "original_body": "Projection and longevity usually pull against each other: oil alone lasts longest, while alcohol pushes projection up and longevity down. The oil was also blended to perform as it is sold."
+        },
+        {
+          "body": "١:١ كتير أوي. حوالي ٢٠٪ زيت نسبة كويسة، و٢٥٪ تقريبًا الحد الأقصى؛ وفوق ٣٠٪ السبراي نفسه بيتعب في الرش.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/fragrance/comments/ebf4gy/fragrance_oil_dilution_ratio/",
+          "original_body": "1:1 is too much. Around 20% oil is a good concentration and 25% is about the ceiling; above 30% the spray can struggle to come out."
+        }
+      ],
+      "original_title": "Fragrance oil dilution ratio: 1 to 1 or 1 to 3?",
+      "original_body": "What are the pros and cons of diluting a fragrance oil 1:1 with perfumer alcohol versus 1:3?"
+    },
+    {
+      "title": "إزاي أشيل ريحة الكحول من العطر من غير ما أغيّر الخلطة؟",
+      "body": "الخلطة عندي ٣٠٪ زيت و٧٠٪ كحول، وريحة الكحول قوية جدًا. إزاي أقللها من غير ما ألمس الخلطة؟",
+      "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1rxlnki/how_to_remove_alcohol_smell_in_perfume/",
+      "source_label": "Reddit r/DIYfragrance",
+      "source_platform": "reddit",
+      "published_at": "2026-03-19",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "tags": [
+        "كحول",
+        "تركيز",
+        "ماكيرات"
+      ],
+      "answers": [
+        {
+          "body": "لما العطر بيشم كحول، السبب عادةً واحد من تلاتة: بتشمه من الزجاجة، أو المقدمة قليلة ومش بتغطي أول ثانية بعد الرش، أو لسه مرتاحش كفاية.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1rxlnki/how_to_remove_alcohol_smell_in_perfume/",
+          "original_body": "When a perfume smells of alcohol it is usually one of three things: it is being smelled straight from the bottle, there are too few top notes to cover the first second after spraying, or it has not rested long enough."
+        },
+        {
+          "body": "ابدأ بالمقدمة: خلطة مفيهاش مواد متطايرة كفاية في الأول هتفضل توري الكحول قبل ما الريحة توصل.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1rxlnki/how_to_remove_alcohol_smell_in_perfume/",
+          "original_body": "Check the top notes first: a formula without enough volatile materials up front will always show the alcohol before the scent arrives."
+        }
+      ],
+      "original_title": "How do I remove the alcohol smell from my perfume?",
+      "original_body": "My formula is 30% oil and 70% alcohol but the alcohol smell is very strong. How do I reduce it without changing the formula?"
+    },
+    {
+      "title": "مادتين ليهم نفس مدة الثبات: يبقى ليهم نفس قوة التثبيت؟",
+      "body": "لو مادتين قعدوا ٢٠٠ ساعة على ورق الشم، ينفع أفترض إن ليهم نفس تأثير التثبيت في الخلطة؟",
+      "source_url": "https://www.reddit.com/r/DIYfragrance/comments/vest0q/fixatives_vs_base_notes/",
+      "source_label": "Reddit r/DIYfragrance",
+      "source_platform": "reddit",
+      "published_at": "2022-06-17",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "tags": [
+        "تثبيت",
+        "خلطات"
+      ],
+      "answers": [
+        {
+          "body": "لأ. التثبيت أثر بيطلع من الخلطة نفسها: بييجي من طريقة تفاعل المواد مع بعضها وبيغيّر خصائص كل مكوّن، فمش رقم متعلق بمادة لوحدها.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/vest0q/fixatives_vs_base_notes/",
+          "original_body": "No. Fixative is an emergent effect: it comes from how materials interact in the blend and changes the properties of each component, so it is not a score attached to a single material."
+        }
+      ],
+      "original_title": "Do two materials that last the same time have the same fixative power?",
+      "original_body": "If two materials both last 200 hours on a strip, can I assume they have the same fixative effect?"
+    }
+  ]
+}
