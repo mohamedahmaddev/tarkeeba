@@ -117,6 +117,8 @@ return [
         'delete' => 'احذف التعليق',
         'delete_confirm' => 'تحذف التعليق ده؟',
         'login' => 'سجّل دخولك عشان تعلّق.',
+        'reply' => 'رد',
+        'reply_placeholder' => 'اكتب ردك…',
     ],
     'flash' => [
         'question_created' => 'نشرت سؤالك.',

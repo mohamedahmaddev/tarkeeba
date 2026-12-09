@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AlcoholBrand;
+use App\Models\AlcoholType;
 use App\Models\Formula;
 use App\Models\Question;
 use App\Models\Tag;
@@ -81,7 +83,7 @@ class QuestionController extends Controller
             $request->session()->put('question.viewed.'.$question->id, true);
         }
 
-        $question->load(['user.badges', 'tags', 'formula', 'comments.user', 'duplicateOf', 'acceptedFormula']);
+        $question->load(['user.badges', 'tags', 'formula', 'alcoholBrand', 'alcoholType', 'comments.user', 'comments.replies.user', 'duplicateOf', 'acceptedFormula']);
 
         $answers = $question->orderedAnswers();
         $viewer = $request->user();
@@ -144,6 +146,12 @@ class QuestionController extends Controller
             'formula' => $request->string('formula')->toString() !== ''
                 ? Formula::query()->where('slug', $request->string('formula')->toString())->first()
                 : null,
+            'alcoholBrand' => $request->string('alcohol_brand')->toString() !== ''
+                ? AlcoholBrand::query()->where('slug', $request->string('alcohol_brand')->toString())->first()
+                : null,
+            'alcoholType' => $request->string('alcohol_type')->toString() !== ''
+                ? AlcoholType::query()->where('slug', $request->string('alcohol_type')->toString())->first()
+                : null,
             'codeName' => $request->string('code')->toString() ?: null,
             'seo' => ['title' => __('qa.form.title'), 'noindex' => true],
         ]);
@@ -184,6 +192,8 @@ class QuestionController extends Controller
                 'slug' => $this->slugger->unique($data['title'], Question::class),
                 'body' => $data['body'],
                 'formula_id' => $data['formula_id'] ?? null,
+                'alcohol_brand_id' => $data['alcohol_brand_id'] ?? null,
+                'alcohol_type_id' => $data['alcohol_type_id'] ?? null,
                 'details' => $data['details'] ?: null,
                 'last_activity_at' => now(),
             ]);
@@ -294,6 +304,8 @@ class QuestionController extends Controller
             'tags' => ['array', 'max:5'],
             'tags.*' => ['string', 'max:40'],
             'formula_slug' => ['nullable', 'string'],
+            'alcohol_brand_slug' => ['nullable', 'string'],
+            'alcohol_type_slug' => ['nullable', 'string'],
             'detail_oil' => ['nullable', 'string', 'max:120'],
             'detail_house' => ['nullable', 'string', 'max:120'],
             'detail_code' => ['nullable', 'string', 'max:120'],
@@ -309,7 +321,15 @@ class QuestionController extends Controller
             $data['formula_id'] = Formula::query()->where('slug', $data['formula_slug'])->value('id');
         }
 
-        unset($data['formula_slug']);
+        if (! empty($data['alcohol_brand_slug'])) {
+            $data['alcohol_brand_id'] = AlcoholBrand::query()->where('slug', $data['alcohol_brand_slug'])->value('id');
+        }
+
+        if (! empty($data['alcohol_type_slug'])) {
+            $data['alcohol_type_id'] = AlcoholType::query()->where('slug', $data['alcohol_type_slug'])->value('id');
+        }
+
+        unset($data['formula_slug'], $data['alcohol_brand_slug'], $data['alcohol_type_slug']);
 
         $details = [];
 

@@ -55,6 +55,8 @@ Route::get('/sections/{slug}', [SectionController::class, 'show'])->name('sectio
 
 Route::get('/oils', [OilController::class, 'index'])->name('oils.index');
 Route::get('/alcohols', [\App\Http\Controllers\AlcoholController::class, 'index'])->name('alcohols.index');
+Route::get('/alcohols/brand/{slug}', [\App\Http\Controllers\AlcoholController::class, 'brand'])->name('alcohols.brand');
+Route::get('/alcohols/type/{slug}', [\App\Http\Controllers\AlcoholController::class, 'type'])->name('alcohols.type');
 Route::get('/oils/{slug}', [OilController::class, 'show'])->name('oils.show');
 
 Route::get('/formulas', [FormulaController::class, 'index'])->name('formulas.index');

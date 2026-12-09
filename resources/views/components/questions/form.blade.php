@@ -1,4 +1,4 @@
-@props(['question' => null, 'formulaSlug' => null, 'codeName' => null])
+@props(['question' => null, 'formulaSlug' => null, 'codeName' => null, 'alcoholBrandSlug' => null, 'alcoholTypeSlug' => null])
 @php
     $editing = $question !== null;
     $action = $editing ? route('questions.update', $question->slug) : route('questions.store');
@@ -68,6 +68,12 @@
     </div>
 
     <input type="hidden" name="tags" id="tags-hidden" value="">
+    @if ($alcoholBrandSlug)
+        <input type="hidden" name="alcohol_brand_slug" value="{{ $alcoholBrandSlug }}">
+    @endif
+    @if ($alcoholTypeSlug)
+        <input type="hidden" name="alcohol_type_slug" value="{{ $alcoholTypeSlug }}">
+    @endif
 
     @if ($formulaSlug)
         <input type="hidden" name="formula_slug" value="{{ $formulaSlug }}">

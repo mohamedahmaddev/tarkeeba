@@ -506,6 +506,21 @@ return [
             'brand' => 'Brand',
             'strength' => 'Strength',
             'unknown' => 'not stated',
+            'entry_summary' => 'An alcohol brand sold at :strength in the Egyptian market.',
+        ],
+        'social' => [
+            'open' => 'Ratings and questions',
+            'back' => 'All alcohols',
+            'rate_hint' => 'Rated by members who actually worked with it.',
+            'no_reviews' => 'No one has rated it yet. If you have worked with it, write what happened.',
+            'comments' => 'Member comments',
+            'questions' => 'Questions about this alcohol',
+            'no_questions' => 'No one has asked about this one yet. Start it.',
+            'ask' => 'Ask a question',
+            'answer_reply' => 'Reply to this answer',
+        ],
+        'question' => [
+            'about' => 'Question about',
         ],
     ],
 ];

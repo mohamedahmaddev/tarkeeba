@@ -61,6 +61,13 @@
                 @endforeach
             </div>
 
+            @if ($subject = $question->alcoholSubject())
+                <p class="tiny mt-2">
+                    {{ __('site.alcohol.question.about') }}:
+                    <a href="{{ $subject->url() }}">{{ $subject->name() }}</a>
+                </p>
+            @endif
+
             @if ($question->source_url)
                 <p class="tiny muted mt-3" dir="auto">
                     {{ __('qa.show.source') }}:

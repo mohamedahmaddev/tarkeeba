@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class AlcoholType extends Model
 {
@@ -24,6 +25,21 @@ class AlcoholType extends Model
     public function summary(): string
     {
         return app()->getLocale() === 'en' ? $this->summary_en : $this->summary_ar;
+    }
+
+    public function reviews(): MorphMany
+    {
+        return $this->morphMany(Review::class, 'reviewable');
+    }
+
+    public function comments(): MorphMany
+    {
+        return $this->morphMany(Comment::class, 'commentable')->oldest();
+    }
+
+    public function url(): string
+    {
+        return route('alcohols.type', $this->slug);
     }
 
     public function report(): ?string

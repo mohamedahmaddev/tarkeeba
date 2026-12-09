@@ -29,6 +29,10 @@
             @if ($type->source_note)
                 <p class="tiny muted" style="margin:0">{{ __('site.alcohol.source') }}: {{ $type->source_note }}</p>
             @endif
+            <div class="row-between mt-2" style="gap:.5rem;flex-wrap:wrap">
+                <x-stars :value="$type->rating_avg" :count="$type->rating_count" />
+                <a class="btn btn-plain btn-sm" href="{{ $type->url() }}">{{ __('site.alcohol.social.open') }}</a>
+            </div>
         </article>
     @endforeach
 </div>
@@ -45,13 +49,15 @@
                     <tr>
                         <th>{{ __('site.alcohol.brands.brand') }}</th>
                         <th>{{ __('site.alcohol.brands.strength') }}</th>
+                        <th>{{ __('site.review.rating') }}</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach ($brands as $brand)
                         <tr>
-                            <td dir="auto">{{ $brand->name_ar }}</td>
+                            <td dir="auto"><a href="{{ $brand->url() }}">{{ $brand->name_ar }}</a></td>
                             <td><bdi>{{ $brand->strength ?: __('site.alcohol.brands.unknown') }}</bdi></td>
+                            <td><x-stars :value="$brand->rating_avg" :count="$brand->rating_count" /></td>
                         </tr>
                     @endforeach
                 </tbody>

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\AlcoholBrand;
+use App\Services\Slugger;
 use Illuminate\Database\Seeder;
 
 /**
@@ -22,10 +23,18 @@ class AlcoholBrandsSeeder extends Seeder
             ['name_ar' => 'أرومايكا', 'strength' => null, 'position' => 50],
         ];
 
+        $slugger = app(Slugger::class);
+
         foreach ($rows as $row) {
+            $existing = AlcoholBrand::query()->where('name_ar', $row['name_ar'])->first();
+
             AlcoholBrand::query()->updateOrCreate(
                 ['name_ar' => $row['name_ar']],
-                $row + ['is_seeded' => true]
+                $row + [
+                    'is_seeded' => true,
+                    'slug' => $existing?->slug
+                        ?: $slugger->unique($row['name_ar'], AlcoholBrand::class, $existing?->id),
+                ]
             );
         }
     }

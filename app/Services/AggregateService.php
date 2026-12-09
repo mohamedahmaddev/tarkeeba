@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Models\AlcoholBrand;
+use App\Models\AlcoholType;
 use App\Models\Batch;
 use App\Models\Formula;
 use App\Models\Oil;
@@ -45,6 +47,14 @@ class AggregateService
             'offers_count' => $oil->offers()->count(),
             'formulas_count' => Formula::query()->published()->where('oil_id', $oil->id)->count(),
         ])->save();
+    }
+
+    /** A brand or a type of alcohol carries the same score as any other rated entry. */
+    public function refreshAlcohol(AlcoholBrand|AlcoholType $alcohol): void
+    {
+        [$average, $count] = $this->score($alcohol->getMorphClass(), $alcohol->getKey());
+
+        $alcohol->forceFill(['rating_avg' => $average, 'rating_count' => $count])->save();
     }
 
     public function refreshFormula(Formula $formula): void

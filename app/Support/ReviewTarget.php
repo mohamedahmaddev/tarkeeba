@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\AlcoholBrand;
+use App\Models\AlcoholType;
 use App\Models\Batch;
 use App\Models\Formula;
 use App\Models\Oil;
@@ -20,6 +22,8 @@ class ReviewTarget
             'batch' => Batch::query()->findOrFail($id),
             'oil' => Oil::query()->findOrFail($id),
             'offer' => OilOffer::query()->findOrFail($id),
+            'alcohol-brand' => AlcoholBrand::query()->findOrFail($id),
+            'alcohol-type' => AlcoholType::query()->findOrFail($id),
             default => abort(404),
         };
     }

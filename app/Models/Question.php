@@ -25,6 +25,7 @@ class Question extends Model
         'status', 'last_activity_at', 'duplicate_of_id', 'accepted_formula_id', 'details',
         'asked_by', 'source_url', 'source_label', 'source_platform', 'published_at',
         'licence', 'wording', 'import_key', 'import_batch', 'import_note',
+        'alcohol_brand_id', 'alcohol_type_id',
     ];
 
     protected function casts(): array
@@ -52,6 +53,22 @@ class Question extends Model
     public function formula(): BelongsTo
     {
         return $this->belongsTo(Formula::class);
+    }
+
+    public function alcoholBrand(): BelongsTo
+    {
+        return $this->belongsTo(AlcoholBrand::class);
+    }
+
+    public function alcoholType(): BelongsTo
+    {
+        return $this->belongsTo(AlcoholType::class);
+    }
+
+    /** The alcohol entry this question is about, when it is about one. */
+    public function alcoholSubject(): AlcoholBrand|AlcoholType|null
+    {
+        return $this->alcoholBrand ?? $this->alcoholType;
     }
 
     public function answers(): HasMany

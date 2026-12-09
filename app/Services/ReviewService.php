@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Data\ReviewData;
 use App\Events\ReviewPosted;
+use App\Models\AlcoholBrand;
+use App\Models\AlcoholType;
 use App\Models\Batch;
 use App\Models\Oil;
 use App\Models\OilOffer;
@@ -68,6 +70,7 @@ class ReviewService
         match (true) {
             $target instanceof Batch => $this->refreshBatch($target),
             $target instanceof OilOffer => $this->refreshOffer($target),
+            $target instanceof AlcoholBrand, $target instanceof AlcoholType => $this->aggregates->refreshAlcohol($target),
             default => null,
         };
     }

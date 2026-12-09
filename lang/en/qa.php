@@ -117,6 +117,8 @@ return [
         'delete' => 'Delete comment',
         'delete_confirm' => 'Delete this comment?',
         'login' => 'Sign in to comment.',
+        'reply' => 'Reply',
+        'reply_placeholder' => 'Write your reply…',
     ],
     'flash' => [
         'question_created' => 'Your question is up.',

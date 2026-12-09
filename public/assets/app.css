@@ -944,6 +944,15 @@ html[data-theme="light"] .card-hover:hover {
 .comment-form { margin-block-start: .6rem; display: grid; gap: .4rem; justify-items: start; }
 .comment-form textarea { width: 100%; min-height: 2.4rem; }
 .comment-form .btn { font-size: .78rem; }
+/* Replies: one level of indent, then the same thread continues at that level. */
+.comment-replies { margin-block-start: .45rem; margin-inline-start: .75rem; padding-inline-start: .6rem; border-inline-start: 2px solid var(--line-soft); }
+.comment-replies .comment { background: transparent; }
+.comment-reply-toggle { margin-block-start: .35rem; }
+.comment-reply-toggle summary { font-size: .74rem; color: var(--muted); cursor: pointer; }
+.comment-reply-toggle summary:hover { color: var(--gold-soft); }
+.comment-reply-toggle .comment-form { margin-block-start: .4rem; }
+.alcohol-social { display: grid; gap: 1rem; }
+.alcohol-answer { padding: .5rem .65rem; border-radius: var(--radius-sm); background: var(--panel); border: 1px solid var(--line-soft); margin-block-start: .4rem; }
 
 /* ---------- ask form details, duplicates ---------- */
 .qa-details {

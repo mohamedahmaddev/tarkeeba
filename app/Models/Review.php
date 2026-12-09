@@ -49,6 +49,7 @@ class Review extends Model
             $target instanceof OilOffer => $target->label(),
             $target instanceof Oil => $target->displayName(),
             $target instanceof Formula => $target->title,
+            $target instanceof AlcoholBrand, $target instanceof AlcoholType => $target->name(),
             default => '',
         };
     }
@@ -62,6 +63,7 @@ class Review extends Model
             $target instanceof OilOffer => $target->oil?->url() ?? '/',
             $target instanceof Oil => $target->url(),
             $target instanceof Formula => $target->url(),
+            $target instanceof AlcoholBrand, $target instanceof AlcoholType => $target->url(),
             default => '/',
         };
     }

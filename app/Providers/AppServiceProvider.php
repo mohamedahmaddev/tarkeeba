@@ -60,6 +60,8 @@ class AppServiceProvider extends ServiceProvider
             'revision' => \App\Models\Revision::class,
             'source' => \App\Models\Source::class,
             'question' => \App\Models\Question::class,
+            'alcohol-brand' => \App\Models\AlcoholBrand::class,
+            'alcohol-type' => \App\Models\AlcoholType::class,
             'answer' => \App\Models\Answer::class,
             'user' => \App\Models\User::class,
         ]);
