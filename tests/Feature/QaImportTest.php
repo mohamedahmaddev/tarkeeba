@@ -214,4 +214,45 @@ class QaImportTest extends TestCase
         $page->assertDontSee(__('qa.show.sample_notice'));
         $this->assertNull($answer->author_name);
     }
+
+    public function test_a_too_short_answer_is_skipped_and_the_question_still_lands(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'qa-short-').'.json';
+        file_put_contents($file, json_encode([
+            'title' => 'نسبة تشغيل ديسجين جولدن مان الشركسي',
+            'body' => 'سؤال عن نسبة التشغيل لو الخلطة هتتعتيق شهر أو أكتر.',
+            'source_url' => 'https://example.org/questions/33333',
+            'licence' => 'all-rights-reserved',
+            'wording' => 'paraphrase',
+            'answers' => [
+                ['body' => 'كانت شغالة على ٢٠ وطلعت قوية جدًا معاه.'],
+                ['body' => '٢٥٪.'],
+            ],
+        ], JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('qa:import', ['file' => $file])
+            ->expectsOutputToContain('under 10, so the answer was skipped')
+            ->assertExitCode(0);
+
+        $question = Question::query()->firstOrFail();
+        $this->assertSame(1, $question->answers()->count());
+        $this->assertSame(1, (int) $question->answers_count);
+    }
+
+    public function test_a_record_whose_answers_are_all_too_short_is_still_refused(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'qa-short2-').'.json';
+        file_put_contents($file, json_encode([
+            'title' => 'سؤال كل إجاباته قصيرة أوي',
+            'body' => 'سؤال تجريبي عشان نتأكد إن السجل بيترفض لما مفيش إجابة كاملة.',
+            'source_url' => 'https://example.org/questions/22222',
+            'licence' => 'all-rights-reserved',
+            'wording' => 'paraphrase',
+            'answers' => [['body' => '٢٥٪.']],
+        ], JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('qa:import', ['file' => $file])->assertExitCode(0);
+
+        $this->assertSame(0, Question::count());
+    }
 }

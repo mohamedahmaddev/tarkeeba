@@ -32,7 +32,7 @@ use Illuminate\Support\Str;
  */
 class ImportQa extends Command
 {
-    protected $signature = 'qa:import {file : JSON file of records} {--dry-run} {--batch=import} {--limit=0} {--keep-names}';
+    protected $signature = 'qa:import {file : JSON file of records} {--dry-run} {--batch=import} {--limit=0} {--keep-names} {--problems=}';
 
     protected $description = 'Import questions and answers from a JSON corpus, idempotently';
 
@@ -40,6 +40,9 @@ class ImportQa extends Command
     private const REUSE_LICENCES = ['cc-by', 'cc-by-sa', 'cc0', 'public-domain', 'pd'];
 
     private int $created = 0;
+
+    /** Records held back because an earlier record in the same batch repeats them. */
+    private int $repeatedInBatch = 0;
 
     private int $updated = 0;
 
@@ -89,6 +92,7 @@ class ImportQa extends Command
         $batch = Str::limit((string) $this->option('batch'), 60, '');
         $limit = (int) $this->option('limit');
         $duplicates = app(QuestionDuplicates::class);
+        $seen = [];
         $slugger = app(Slugger::class);
         $account = $dry ? null : $this->importAccount();
 
@@ -104,6 +108,22 @@ class ImportQa extends Command
 
                 continue;
             }
+
+            $repeat = $this->repeatInBatch($clean['title'], $seen);
+
+            if ($repeat !== null) {
+                $this->repeatedInBatch++;
+                $this->problems[] = sprintf(
+                    'record %d: repeats record %d in this batch («%s»), so it was held back',
+                    $index,
+                    $repeat,
+                    $clean['title']
+                );
+
+                continue;
+            }
+
+            $seen[$index] = $clean['title'];
 
             $key = $this->questionKey($clean);
             $existing = Question::query()->where('import_key', $key)->first();
@@ -226,10 +246,20 @@ class ImportQa extends Command
             return null;
         }
 
-        $title = trim((string) ($record['title'] ?? ''));
-        $body = trim((string) ($record['body'] ?? ''));
+        // The site is Arabic. A record harvested from an English source
+        // carries its Arabic rendering beside the original; that rendering is
+        // what gets published, and a record with none is refused rather than
+        // putting English on an Arabic page.
+        $title = trim((string) ($record['title_ar'] ?? '')) ?: trim((string) ($record['title'] ?? ''));
+        $body = trim((string) ($record['body_ar'] ?? '')) ?: trim((string) ($record['body'] ?? ''));
         $url = trim((string) ($record['source_url'] ?? ''));
         $licence = trim((string) ($record['licence'] ?? ''));
+
+        if (! $this->isArabic($title) || ! $this->isArabic($body)) {
+            $this->problems[] = "record $index: no Arabic text to publish (source language is not Arabic and no Arabic rendering was given)";
+
+            return null;
+        }
 
         if (mb_strlen($title) < 10 || mb_strlen($title) > 200) {
             $this->problems[] = "record $index: title must be 10 to 200 characters";
@@ -268,12 +298,26 @@ class ImportQa extends Command
         $answers = [];
 
         foreach ((array) ($record['answers'] ?? []) as $position => $answer) {
-            $answerBody = trim((string) ($answer['body'] ?? ''));
+            $answerBody = trim((string) ($answer['body_ar'] ?? '')) ?: trim((string) ($answer['body'] ?? ''));
 
+            if ($answerBody !== '' && ! $this->isArabic($answerBody)) {
+                $this->problems[] = "record $index answer $position: no Arabic text to publish, so the answer was skipped";
+
+                continue;
+            }
+
+            // A four-character reply is dropped and logged; the question still
+            // lands with the answers that carry something. Losing a whole
+            // thread over one thin answer is the worse trade.
             if (mb_strlen($answerBody) < 10) {
-                $this->problems[] = "record $index answer $position: body is too short";
+                $this->problems[] = sprintf(
+                    'record %d answer %d: body is %d characters, under 10, so the answer was skipped',
+                    $index,
+                    $position,
+                    mb_strlen($answerBody)
+                );
 
-                return null;
+                continue;
             }
 
             $answerWording = strtolower(trim((string) ($answer['wording'] ?? $wording)));
@@ -368,6 +412,62 @@ class ImportQa extends Command
         return $parts === [] ? null : implode("\n", $parts);
     }
 
+    /** Whether a string carries Arabic letters, so nothing else reaches the page. */
+    private function isArabic(string $text): bool
+    {
+        return preg_match('/\p{Arabic}/u', $text) === 1;
+    }
+
+    /** Every problem, not just the ten the console shows. */
+    private function writeProblems(): void
+    {
+        $path = (string) $this->option('problems');
+
+        if ($path === '') {
+            return;
+        }
+
+        file_put_contents($path, json_encode($this->problems, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+    }
+
+    /**
+     * The first record of a repeated pair is kept and the rest are held back
+     * before anything is written: threads from one forum repeat each other, and
+     * the site should not carry the same question five times in different words.
+     *
+     * @param  array<int, string>  $seen  titles already accepted in this run
+     */
+    private function repeatInBatch(string $title, array $seen): ?int
+    {
+        $terms = array_values(array_filter(
+            SearchText::terms($title),
+            fn (string $term) => mb_strlen($term) >= 3
+        ));
+
+        if ($terms === []) {
+            return null;
+        }
+
+        $required = max(2, (int) ceil(count($terms) / 2));
+
+        foreach ($seen as $index => $other) {
+            $haystack = SearchText::normalize($other);
+            $hits = 0;
+
+            foreach ($terms as $term) {
+                if (SearchText::score($term, $haystack) > 0) {
+                    $hits++;
+                }
+            }
+
+            if ($hits >= $required && (int) round(100 * $hits / count($terms)) >= 60) {
+                return $index;
+            }
+        }
+
+        return null;
+    }
+
     private function licenceAllowsReuse(string $licence): bool
     {
         $licence = strtolower($licence);
@@ -437,6 +537,8 @@ class ImportQa extends Command
 
     private function report(bool $dry): void
     {
+        $this->writeProblems();
+
         $this->newLine();
         $this->line($dry ? 'Dry run, nothing written.' : 'Import finished.');
         $this->table(['', 'count'], [
@@ -444,6 +546,7 @@ class ImportQa extends Command
             ['questions updated', $this->updated],
             ['questions unchanged', $this->unchanged],
             ['questions rejected', $this->rejected],
+            ['repeats held back', $this->repeatedInBatch],
             ['answers created', $this->answersCreated],
             ['answers updated', $this->answersUpdated],
         ]);
