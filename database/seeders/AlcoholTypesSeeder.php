@@ -56,11 +56,11 @@ class AlcoholTypesSeeder extends Seeder
             ],
             [
                 'slug' => 'crystal-96',
-                'name_ar' => 'Crystal 96%',
+                'name_ar' => 'كريستال 96%',
                 'name_en' => 'Crystal 96%',
                 'strength' => '96%',
                 'status' => 'works',
-                'summary_ar' => 'ماركة كحول 96% تالتة بيتكلم عنها الصنّاع في مصر.',
+                'summary_ar' => 'ماركة كحول 96% تالتة بيتكلم عنها الصنّاع في مصر، وبتتكتب «كريستال 96%» أو «Crystal 96%».',
                 'summary_en' => 'A third 96% brand Egyptian makers mention by name.',
                 'report_ar' => 'اتستخدم مع زيوت Molhausen بتركيز 30%، وصاحب التجربة اشتكى من ريحة كحول قوية وإن التركيز مش قوي، والردود في الموضوع رجّعت السبب للزيت الجاهز نفسه مش للكحول.',
                 'report_en' => 'Used with Molhausen oils at 30%; the maker complained of a strong alcohol smell and weak concentration, and the replies in that thread put the cause on the ready-made oil rather than the alcohol.',
