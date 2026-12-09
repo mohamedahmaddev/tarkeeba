@@ -26,11 +26,11 @@ class StructureSeeder extends Seeder
                 ['alcohols', 'كحولات ومذيبات', 'Alcohols & solvents', 'الإيثانول بتركيزاته، IPM، والقواعد الزيتية.'],
                 ['aging', 'تعتيق', 'Maceration & aging', 'كم يوم يحتاج كل نوع، وأثر الحرارة والضوء.'],
             ]],
-            ['mixes', 'ميكسات', 'Mixes', '🧪', 'خلطات جاهزة مجرّبة: شرقية، منعشة، صيفية وشتوية.', 'Ready blends people actually made: oriental, fresh, summer and winter.', [
-                ['oriental', 'خلطات شرقية', 'Oriental mixes', 'عود وعنبر ومسك بتوازن شرقي.'],
-                ['fresh', 'خلطات منعشة', 'Fresh mixes', 'حمضيات وأوزون للاستخدام اليومي.'],
-                ['summer', 'خلطات صيفية', 'Summer mixes', 'خفيفة، نسبة زيوت أقل، وثبات في الحر.'],
-                ['winter', 'خلطات شتوية', 'Winter mixes', 'قواعد ثقيلة دافئة للشتاء.'],
+            ['mixes', 'ميكسات', 'Mixes', '🧪', 'تركيبات جاهزة مجرّبة: شرقية، منعشة، صيفية وشتوية.', 'Ready blends people actually made: oriental, fresh, summer and winter.', [
+                ['oriental', 'تركيبات شرقية', 'Oriental mixes', 'عود وعنبر ومسك بتوازن شرقي.'],
+                ['fresh', 'تركيبات منعشة', 'Fresh mixes', 'حمضيات وأوزون للاستخدام اليومي.'],
+                ['summer', 'تركيبات صيفية', 'Summer mixes', 'خفيفة، نسبة زيوت أقل، وثبات في الحر.'],
+                ['winter', 'تركيبات شتوية', 'Winter mixes', 'قواعد ثقيلة دافئة للشتاء.'],
                 ['experiments', 'تجارب', 'Experiments', 'محاولات جريئة ونتائجها، بالنجاح والفشل.'],
             ]],
         ];

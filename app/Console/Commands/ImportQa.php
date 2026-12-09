@@ -2,7 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Models\AlcoholBrand;
+use App\Models\AlcoholType;
 use App\Models\Answer;
+use App\Models\Comment;
 use App\Models\Question;
 use App\Models\Tag;
 use App\Models\User;
@@ -10,6 +13,7 @@ use App\Services\QuestionDuplicates;
 use App\Services\Slugger;
 use App\Support\SearchText;
 use Illuminate\Console\Command;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -53,6 +57,10 @@ class ImportQa extends Command
     private int $answersCreated = 0;
 
     private int $answersUpdated = 0;
+
+    private int $commentsCreated = 0;
+
+    private int $commentsUpdated = 0;
 
     /** @var array<int, string> */
     private array $problems = [];
@@ -147,7 +155,10 @@ class ImportQa extends Command
                     $answerKey = $this->answerKey($key, $answer['body']);
                     $found = $existing?->answers()->where('import_key', $answerKey)->exists();
                     $found ? $this->answersUpdated++ : $this->answersCreated++;
+                    $this->commentsCreated += $this->countComments($answer['comments']);
                 }
+
+                $this->commentsCreated += $this->countComments($clean['comments']);
 
                 continue;
             }
@@ -168,6 +179,8 @@ class ImportQa extends Command
                         'wording' => $clean['wording'],
                         'import_key' => $key,
                         'import_batch' => $batch,
+                        'alcohol_brand_id' => $clean['alcohol_brand_id'],
+                        'alcohol_type_id' => $clean['alcohol_type_id'],
                         'import_note' => $clean['import_note'],
                         'status' => 'published',
                         'is_seeded' => true,
@@ -178,6 +191,7 @@ class ImportQa extends Command
                     $question = $existing;
                     $this->unchangedOrUpdated($question, $clean);
                     $question->fill([
+                        'title' => $clean['title'],
                         'body' => $clean['body'],
                         'asked_by' => $clean['asked_by'],
                         'source_url' => $clean['source_url'],
@@ -188,17 +202,29 @@ class ImportQa extends Command
                         'wording' => $clean['wording'],
                         'import_batch' => $batch,
                         'import_note' => $clean['import_note'],
+                        'alcohol_brand_id' => $clean['alcohol_brand_id'],
+                        'alcohol_type_id' => $clean['alcohol_type_id'],
                     ])->save();
                 }
 
                 $this->attachTags($question, $clean['tags']);
+                $this->attachComments($question, $clean['comments'], $account);
 
-                foreach ($clean['answers'] as $answer) {
+                $existingAnswers = $question->answers()->orderBy('id')->get()->values();
+
+                foreach ($clean['answers'] as $index => $answer) {
                     $answerKey = $this->answerKey($key, $answer['body']);
                     $row = Answer::query()->where('import_key', $answerKey)->first();
 
+                    // The key carries the answer text, so rewording it would look
+                    // like a brand new answer. Fall back to the answer this record
+                    // already wrote in the same position and correct it in place.
+                    if ($row === null && ($same = $existingAnswers->get($index)) !== null) {
+                        $row = $same;
+                    }
+
                     if ($row === null) {
-                        $question->answers()->create([
+                        $row = $question->answers()->create([
                             'user_id' => $account->id,
                             'body' => $answer['body'],
                             'author_name' => $answer['author_name'],
@@ -213,6 +239,7 @@ class ImportQa extends Command
                         $this->answersCreated++;
                     } else {
                         $row->fill([
+                            'import_key' => $answerKey,
                             'body' => $answer['body'],
                             'author_name' => $answer['author_name'],
                             'author_role' => $answer['author_role'],
@@ -223,6 +250,8 @@ class ImportQa extends Command
                         ])->save();
                         $this->answersUpdated++;
                     }
+
+                    $this->attachComments($row, $answer['comments'], $account);
                 }
 
                 $question->forceFill([
@@ -347,6 +376,7 @@ class ImportQa extends Command
             }
 
             $answers[] = [
+                'comments' => $this->cleanComments($answer['comments'] ?? [], $index, 'answer '.$position),
                 'body' => $answerBody,
                 'author_name' => $author !== '' ? $author : null,
                 'author_is_alias' => (bool) ($answer['author_is_alias'] ?? false),
@@ -379,7 +409,105 @@ class ImportQa extends Command
                 (array) ($record['tags'] ?? [])
             ))),
             'answers' => $answers,
+            'comments' => $this->cleanComments($record['comments'] ?? [], $index, 'record'),
+            'alcohol_brand_id' => $this->alcoholId(AlcoholBrand::class, $record['alcohol_brand'] ?? null, $index, 'alcohol_brand'),
+            'alcohol_type_id' => $this->alcoholId(AlcoholType::class, $record['alcohol_type'] ?? null, $index, 'alcohol_type'),
         ];
+    }
+
+    /** @param  array<int, array{body:string, replies:array<int, array{body:string}>}>  $comments */
+    private function countComments(array $comments): int
+    {
+        $total = 0;
+
+        foreach ($comments as $comment) {
+            $total += 1 + $this->countComments($comment['replies'] ?? []);
+        }
+
+        return $total;
+    }
+
+    /** @return array<int, array{body:string, replies:array<int, array{body:string}>}> */
+    private function cleanComments(mixed $rows, int $index, string $where): array
+    {
+        $clean = [];
+
+        foreach ((array) $rows as $position => $row) {
+            $body = trim((string) (is_array($row) ? ($row['body'] ?? '') : ''));
+
+            if ($body === '') {
+                continue;
+            }
+
+            if (! $this->isArabic($body)) {
+                $this->problems[] = "record $index {$where} comment {$position}: not Arabic, so it was skipped";
+
+                continue;
+            }
+
+            $clean[] = [
+                'body' => $body,
+                'replies' => array_values(array_filter(array_map(
+                    fn ($reply) => ['body' => trim((string) (is_array($reply) ? ($reply['body'] ?? '') : ''))],
+                    (array) (is_array($row) ? ($row['replies'] ?? []) : [])
+                ), fn ($reply) => $reply['body'] !== '')),
+            ];
+        }
+
+        return $clean;
+    }
+
+    /** The alcohol entry a question is about, when the record names one. */
+    private function alcoholId(string $model, mixed $slug, int $index, string $field): ?int
+    {
+        $slug = trim((string) $slug);
+
+        if ($slug === '') {
+            return null;
+        }
+
+        $id = $model::query()->where('slug', $slug)->value('id');
+
+        if ($id === null) {
+            $this->problems[] = "record {$index}: {$field} «{$slug}» is not on the site, so the question was not tied to it";
+        }
+
+        return $id === null ? null : (int) $id;
+    }
+
+    /**
+     * The follow-ups from the same thread, posted by the account that carries
+     * the record. One level deep: a reply to a reply joins the same thread.
+     *
+     * @param  array<int, array{body:string, replies:array<int, array{body:string}>}>  $comments
+     */
+    private function attachComments(Model $commentable, array $comments, ?User $account, ?Comment $parent = null): void
+    {
+        if ($account === null || $comments === []) {
+            return;
+        }
+
+        $existing = $commentable->comments()->get();
+
+        foreach ($comments as $comment) {
+            $hash = hash('sha256', SearchText::normalize($comment['body']));
+            $row = $existing->first(fn (Comment $candidate) => hash('sha256', SearchText::normalize($candidate->body)) === $hash);
+
+            if ($row === null) {
+                $row = $commentable->comments()->create([
+                    'user_id' => $account->id,
+                    'body' => $comment['body'],
+                    'parent_id' => $parent?->id,
+                    'is_seeded' => true,
+                ]);
+                $this->commentsCreated++;
+            } else {
+                $row->fill(['body' => $comment['body'], 'parent_id' => $parent?->id])->save();
+                $this->commentsUpdated++;
+            }
+
+            $this->attachComments($commentable, $comment['replies'] ?? [], $account, $row);
+        }
     }
 
     /** The record's own caveats: a relative date, comments deliberately left out. */
@@ -549,6 +677,8 @@ class ImportQa extends Command
             ['repeats held back', $this->repeatedInBatch],
             ['answers created', $this->answersCreated],
             ['answers updated', $this->answersUpdated],
+            ['comments created', $this->commentsCreated],
+            ['comments updated', $this->commentsUpdated],
         ]);
 
         foreach (array_slice($this->problems, 0, 10) as $problem) {

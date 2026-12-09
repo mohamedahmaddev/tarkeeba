@@ -153,7 +153,7 @@ class AlcoholTypesSeeder extends Seeder
                 'status' => 'avoid',
                 'summary_ar' => 'الفودكا بتتستخدم كحل سريع، والنتيجة معروفة.',
                 'summary_en' => 'Vodka gets used as a shortcut, and the result is predictable.',
-                'report_ar' => 'خلطة بفودكا 85% طلعت معكرة وبطبقات، والتقرير الحرفي: «clear vodka or water remains on top». الحل: كحول عطور 96%.',
+                'report_ar' => 'تركيبة بفودكا 85% طلعت معكرة وبطبقات، والتقرير الحرفي: «clear vodka or water remains on top». الحل: كحول عطور 96%.',
                 'report_en' => 'A blend on 85% vodka came out cloudy and split, with the documented note that clear vodka or water stays on top. The fix is 96% perfume alcohol.',
                 'source_note' => 'Basenotes',
                 'position' => 11,

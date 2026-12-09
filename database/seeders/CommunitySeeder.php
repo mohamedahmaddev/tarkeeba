@@ -71,7 +71,7 @@ class CommunitySeeder extends Seeder
             ]);
 
             $batch = $batches->create($formula, $author, [
-                'label' => 'الخلطة كما وردت',
+                'label' => 'التركيبة كما وردت',
                 'alcohol_type' => $this->clean($row['alcohol'] ?? null),
                 'rest_days' => $this->days($row['rest'] ?? null),
                 'is_seeded' => true,

@@ -77,7 +77,7 @@ class CodeMatchSeeder extends Seeder
                 'evidence' => 'poll',
                 'poll_options' => 24,
                 'poll_sample' => 'استفتاء مفتوح، والنسب دي وقت القراية',
-                'note_ar' => 'استفتاء في المجموعة على أقرب بيت للكود، فيه ٢٤ خيار. الأرقام دي آراء الأعضاء، يعني حصة كل بيت من أصوات التصويت، مش نسب خلط.',
+                'note_ar' => 'استفتاء في المجموعة على أقرب بيت للكود، فيه ٢٤ خيار. الأرقام دي آراء الأعضاء، يعني حصة كل بيت من أصوات التصويت، مش نسب تركيب.',
                 'note_en' => "A group poll on the closest house for this code, with 24 options. The numbers are members' vote shares, not mixing ratios.",
                 'matches' => [
                     ['لوزي', '21%', 21, 'candidate', 1, null, null, 'poll_share'],
@@ -113,7 +113,7 @@ class CodeMatchSeeder extends Seeder
                 'evidence' => 'poll',
                 'poll_options' => 9,
                 'poll_sample' => 'عينة صغيرة: ٣ أصوات بس',
-                'note_ar' => 'استفتاء تاني على أقرب بيت للكود، فيه ٩ خيارات، بس اللي صوت ٣ بس. الأرقام آراء الأعضاء مش نسب خلط، والعينة صغيرة فمتاخدهاش كحكم نهائي.',
+                'note_ar' => 'استفتاء تاني على أقرب بيت للكود، فيه ٩ خيارات، بس اللي صوت ٣ بس. الأرقام آراء الأعضاء مش نسب تركيب، والعينة صغيرة فمتاخدهاش كحكم نهائي.',
                 'note_en' => "Another poll on the closest house for the code, with 9 options and only 3 votes cast. The numbers are members' vote shares, not mixing ratios, and the sample is small.",
                 'matches' => [
                     ['لابرون', '38%', 38, 'candidate', 1, null, null, 'poll_share'],
@@ -236,7 +236,7 @@ class CodeMatchSeeder extends Seeder
                 'name' => 'امبريال فالي',
                 'name_en' => 'Imperial Valley',
                 'evidence' => 'candidates',
-                'note_ar' => 'أول اقتراح كان لابرون، وبعدين اتراكتيف اتسمى أحسن امبريال في السوق من واحد جرّبه بنفسه، واتكرر مرتين. أول سعر حقيقي في اللي اتجمع ٨١٠٠، والبيع من ٥٠ جم وطالع، ومش واضح السعر لكام جرام بالظبط. مفيش نسبة خلط متسجلة لأي بيت.',
+                'note_ar' => 'أول اقتراح كان لابرون، وبعدين اتراكتيف اتسمى أحسن امبريال في السوق من واحد جرّبه بنفسه، واتكرر مرتين. أول سعر حقيقي في اللي اتجمع ٨١٠٠، والبيع من ٥٠ جم وطالع، ومش واضح السعر لكام جرام بالظبط. مفيش نسبة تركيب متسجلة لأي بيت.',
                 'note_en' => 'لابرون was the first suggestion, then اتراكتيف was called the best Imperial on the market by someone reporting first-hand use, and named twice. The first real price in the pull is 8100, sold from 50 g upward, with the weight behind that price not stated. No mixing ratio is recorded for either house.',
                 'matches' => [
                     ['اتراكتيف', null, null, 'closest', 2, 'أحسن امبريال في السوق حسب تجربة مباشرة، واتسمى مرتين.'],

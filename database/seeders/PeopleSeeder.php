@@ -28,7 +28,7 @@ class PeopleSeeder extends Seeder
         $people = [
             ['ياسمين العطّار', 'yasmin_attar', 'أعمل على عطور النيش منذ 2019. تخصصي العود الهندي والكمبودي، وأسجّل كل تعتيق باليوم.', 'rose'],
             ['كريم مسعود', 'karim_masoud', 'بلندنج شرقي، وأحب المثبتات الطبيعية أكثر من الكيميائية.', 'amber'],
-            ['نور الهدى', 'nour_alhuda', 'خلطات خفيفة للاستخدام اليومي، وتركيزي على الثبات في الجو الحار.', 'teal'],
+            ['نور الهدى', 'nour_alhuda', 'تركيبات خفيفة للاستخدام اليومي، وتركيزي على الثبات في الجو الحار.', 'teal'],
             ['Omar Farouk', 'omar_farouk', 'I mix small batches, mostly amber and vanilla bases. Notes in English, results in the bottle.', 'olive'],
             ['سلمى الشامي', 'salma_alshami', 'ورد وياسمين وزهر البرتقال. أجرب التقطير البيتي.', 'plum'],
             ['حاتم عوض', 'hatem_awad', 'أعمل في محل عطارة، وأقارن زيوت الموردين بالعين والأنف.', 'violet'],

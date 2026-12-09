@@ -38,7 +38,7 @@ class FormulaSeeder extends Seeder
                 'featured' => true,
             ],
             [
-                'title' => 'مسك أبيض + عنبر — خلطة قاعدة',
+                'title' => 'مسك أبيض + عنبر — تركيبة قاعدة',
                 'author' => 'omar_farouk',
                 'section' => 'blending-basics',
                 'oil' => 'White Musk',

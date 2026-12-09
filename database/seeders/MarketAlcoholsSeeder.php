@@ -51,7 +51,7 @@ class MarketAlcoholsSeeder extends Seeder
                 'status' => 'works',
                 'summary_ar' => 'كحول بيتكتب عنه إنه بيتحخفف بمية مقطرة من ٩٩٪ لـ٩٦٪ قبل الاستخدام.',
                 'summary_en' => 'An alcohol reported as being cut with distilled water from 99% down to 96% before use.',
-                'report_ar' => 'الطريقة اللي بتتكرر: تشتري لتر ٩٩٪، وتخففه بمية مقطرة لـ٩٦٪. أما مدة التعتيق فالناس منقسمة: في ناس بتقول الخلطة بقت شغالة بعد ٣-٤ أيام من غير ما تخفي الريحة، وفي ناس بتأكد إن أقل من شهر مش حكم. والنصيحة اللي بتتكرر: اشتري لتر وجرب بدل إزازة واحدة.',
+                'report_ar' => 'الطريقة اللي بتتكرر: تشتري لتر ٩٩٪، وتخففه بمية مقطرة لـ٩٦٪. أما مدة التعتيق فالناس منقسمة: في ناس بتقول التركيبة بقت شغالة بعد ٣-٤ أيام من غير ما تخفي الريحة، وفي ناس بتأكد إن أقل من شهر مش حكم. والنصيحة اللي بتتكرر: اشتري لتر وجرب بدل إزازة واحدة.',
                 'report_en' => 'The repeated practice: buy a litre of 99%, cut it to 96%, and leave the blend to age three months. Some advise buying a litre to test rather than a single bottle.',
                 'source_note' => $source,
                 'position' => 22,
