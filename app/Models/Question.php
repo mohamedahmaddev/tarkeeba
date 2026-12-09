@@ -24,7 +24,7 @@ class Question extends Model
         'votes_count', 'answers_count', 'accepted_answer_id', 'is_seeded',
         'status', 'last_activity_at', 'duplicate_of_id', 'accepted_formula_id', 'details',
         'asked_by', 'source_url', 'source_label', 'source_platform', 'published_at',
-        'licence', 'wording', 'import_key', 'import_batch',
+        'licence', 'wording', 'import_key', 'import_batch', 'import_note',
     ];
 
     protected function casts(): array

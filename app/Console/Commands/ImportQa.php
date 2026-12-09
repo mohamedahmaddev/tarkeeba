@@ -67,7 +67,12 @@ class ImportQa extends Command
             return self::FAILURE;
         }
 
-        $records = array_is_list($decoded) ? $decoded : ($decoded['records'] ?? []);
+        $records = match (true) {
+            array_is_list($decoded) => $decoded,
+            isset($decoded['records']) && is_array($decoded['records']) => $decoded['records'],
+            isset($decoded['title']) || isset($decoded['answers']) => [$decoded],
+            default => [],
+        };
 
         if (! is_array($records) || $records === []) {
             $this->error('No records found under "records".');
@@ -98,7 +103,7 @@ class ImportQa extends Command
             $key = $this->questionKey($clean);
             $existing = Question::query()->where('import_key', $key)->first();
 
-            if (! $dry && $existing === null) {
+            if ($existing === null) {
                 $near = $duplicates->forTitle($clean['title']);
                 if ($near->isNotEmpty()) {
                     $this->problems[] = sprintf(
@@ -138,6 +143,7 @@ class ImportQa extends Command
                         'wording' => $clean['wording'],
                         'import_key' => $key,
                         'import_batch' => $batch,
+                        'import_note' => $clean['import_note'],
                         'status' => 'published',
                         'is_seeded' => true,
                         'last_activity_at' => now(),
@@ -156,6 +162,7 @@ class ImportQa extends Command
                         'licence' => $clean['licence'],
                         'wording' => $clean['wording'],
                         'import_batch' => $batch,
+                        'import_note' => $clean['import_note'],
                     ])->save();
                 }
 
@@ -306,12 +313,35 @@ class ImportQa extends Command
             'published_at' => trim((string) ($record['published_at'] ?? '')) ?: null,
             'licence' => $licence,
             'wording' => $wording,
+            'import_note' => $this->note($record),
             'tags' => array_values(array_filter(array_map(
                 fn ($tag) => trim((string) $tag),
                 (array) ($record['tags'] ?? [])
             ))),
             'answers' => $answers,
         ];
+    }
+
+    /** The record's own caveats: a relative date, comments deliberately left out. */
+    private function note(array $record): ?string
+    {
+        $parts = [];
+
+        foreach (['published_at_note', 'omitted', 'import_note'] as $field) {
+            $value = $record[$field] ?? null;
+
+            if (is_array($value)) {
+                $value = implode(' | ', array_map(fn ($item) => is_array($item) ? implode(' ', array_map('strval', $item)) : (string) $item, $value));
+            }
+
+            $value = trim((string) $value);
+
+            if ($value !== '') {
+                $parts[] = $value;
+            }
+        }
+
+        return $parts === [] ? null : implode("\n", $parts);
     }
 
     private function licenceAllowsReuse(string $licence): bool

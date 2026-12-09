@@ -73,4 +73,59 @@ class QaImportTest extends TestCase
         $this->assertSame(0, Answer::count());
         $this->assertSame(0, User::count());
     }
+
+    public function test_a_single_record_file_is_accepted_and_keeps_the_record_note(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'qa-one-').'.json';
+        file_put_contents($file, json_encode([
+            'title' => 'هل زيت اللوتس بتاع الشركة زي بتاع بيت الزيوت؟',
+            'body' => 'سؤال واحد في ملف واحد، زي اللي بيوصل من الحصاد.',
+            'source_url' => 'https://example.org/questions/77777',
+            'source_label' => 'جروب تجريبي',
+            'source_platform' => 'facebook_group',
+            'published_at' => '2026-12-08',
+            'published_at_note' => 'التاريخ نسبي في المصدر، اتحسب على أول الشهر.',
+            'licence' => 'all-rights-reserved',
+            'wording' => 'paraphrase',
+            'omitted' => 'كومنت دعاية لمورد فيه أرقام تليفونات، اتشال.',
+            'answers' => [[
+                'author_name' => 'صاحب تعليق',
+                'body' => 'الإجابة معادة الصياغة بكلمات الموقع.',
+                'licence' => 'all-rights-reserved',
+                'source_url' => 'https://example.org/questions/77777#c1',
+            ]],
+        ], JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('qa:import', ['file' => $file, '--batch' => 'test-one'])->assertExitCode(0);
+
+        $question = Question::query()->where('source_url', 'https://example.org/questions/77777')->firstOrFail();
+        $this->assertSame(1, Answer::count());
+        $this->assertStringContainsString('التاريخ نسبي', $question->import_note);
+        $this->assertStringContainsString('دعاية لمورد', $question->import_note);
+    }
+
+    public function test_a_dry_run_reports_a_question_close_to_a_published_one(): void
+    {
+        $this->artisan('qa:import', ['file' => $this->fixture()])->assertExitCode(0);
+        $before = [Question::count(), Answer::count()];
+
+        $published = Question::query()->firstOrFail();
+        $file = tempnam(sys_get_temp_dir(), 'qa-near-').'.json';
+        file_put_contents($file, json_encode([
+            'records' => [[
+                'title' => $published->title.'؟',
+                'body' => 'نفس السؤال تقريبا بصياغة تانية.',
+                'source_url' => 'https://example.org/questions/88888',
+                'licence' => 'all-rights-reserved',
+                'wording' => 'paraphrase',
+                'answers' => [['body' => 'إجابة قصيرة بس طويلة بما يكفي للاختبار.']],
+            ]],
+        ], JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('qa:import', ['file' => $file, '--dry-run' => true])
+            ->expectsOutputToContain('close to the published question')
+            ->assertExitCode(0);
+
+        $this->assertSame($before, [Question::count(), Answer::count()]);
+    }
 }
