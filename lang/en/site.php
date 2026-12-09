@@ -1,6 +1,35 @@
 <?php
 
 return [
+    'tips' => [
+        'title' => 'Quick tips',
+        'intro' => 'Short tips for making perfume at home: one or two lines each, with where it came from underneath.',
+        'source' => 'Source',
+        'thread' => 'the thread on Tarkeeba',
+        'site_knowledge' => 'Site knowledge: a rule the site states elsewhere too.',
+        'empty' => 'No tips yet.',
+        'admin_title' => 'Tips',
+        'admin_intro' => 'A tip added here goes live straight away, with no deploy.',
+        'add' => 'Add a tip',
+        'topic' => 'Group',
+        'body' => 'Tip',
+        'body_hint' => 'One or two lines, no prices, no brands, no pack sizes.',
+        'source_url' => 'Source link',
+        'source_hint' => 'If the tip came from a post, put the post link. If it is a rule the site already states, leave it empty.',
+        'source_label' => 'Source name',
+        'position' => 'Order',
+        'published' => 'published',
+        'delete_confirm' => 'Delete this tip?',
+        'topics' => [
+            'safety' => 'Safety',
+            'storage' => 'Storage and resting',
+            'ratios' => 'Amounts and ratios',
+            'dilution' => 'Dilution',
+            'musk' => 'Musk and its carriers',
+            'performance' => 'Longevity and projection',
+            'mistakes' => 'Common mistakes',
+        ],
+    ],
     'community_account' => ['chip' => 'community account'],
     'theme' => [
         'toggle' => 'Toggle light and dark mode',

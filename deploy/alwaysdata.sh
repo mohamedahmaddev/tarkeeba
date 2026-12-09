@@ -92,6 +92,10 @@ for file in database/data/qa/*.json; do
   php artisan qa:import "$file" --batch="$(basename "$file" .json)"
 done
 
+echo "== step: tips"
+# Run again after the import so a tip that came out of a thread links to it.
+php artisan db:seed --class="Database\Seeders\TipsSeeder" --force
+
 echo "== step: caches"
 php artisan config:cache
 php artisan view:cache

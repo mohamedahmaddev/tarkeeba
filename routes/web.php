@@ -55,6 +55,7 @@ Route::get('/sections/{slug}', [SectionController::class, 'show'])->name('sectio
 
 Route::get('/oils', [OilController::class, 'index'])->name('oils.index');
 Route::get('/alcohols', [\App\Http\Controllers\AlcoholController::class, 'index'])->name('alcohols.index');
+Route::get('/tips', [\App\Http\Controllers\TipController::class, 'index'])->name('tips.index');
 Route::get('/alcohols/brand/{slug}', [\App\Http\Controllers\AlcoholController::class, 'brand'])->name('alcohols.brand');
 Route::get('/alcohols/type/{slug}', [\App\Http\Controllers\AlcoholController::class, 'type'])->name('alcohols.type');
 Route::get('/oils/{slug}', [OilController::class, 'show'])->name('oils.show');
@@ -170,6 +171,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/sections', [SectionAdminController::class, 'store'])->name('sections.store');
     Route::put('/sections/{section}', [SectionAdminController::class, 'update'])->name('sections.update');
     Route::delete('/sections/{section}', [SectionAdminController::class, 'destroy'])->name('sections.destroy');
+
+    Route::get('/tips', [\App\Http\Controllers\Admin\TipAdminController::class, 'index'])->name('tips.index');
+    Route::post('/tips', [\App\Http\Controllers\Admin\TipAdminController::class, 'store'])->name('tips.store');
+    Route::patch('/tips/{tip}', [\App\Http\Controllers\Admin\TipAdminController::class, 'update'])->name('tips.update');
+    Route::delete('/tips/{tip}', [\App\Http\Controllers\Admin\TipAdminController::class, 'destroy'])->name('tips.destroy');
 
     Route::get('/merge', [MergeController::class, 'index'])->name('merge.index');
     Route::post('/merge/oils', [MergeController::class, 'mergeOils'])->name('merge.oils');

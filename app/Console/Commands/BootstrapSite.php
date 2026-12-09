@@ -33,6 +33,7 @@ class BootstrapSite extends Command
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\TeamContentMoreSeeder', '--force' => true]);
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\EgyptianThreadsSeeder', '--force' => true]);
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\CommunityAccountsSeeder', '--force' => true]);
+        $this->call('db:seed', ['--class' => 'Database\\Seeders\\TipsSeeder', '--force' => true]);
 
         $this->call('oils:import-reference');
         $this->call('oils:link-components');
