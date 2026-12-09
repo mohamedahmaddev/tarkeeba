@@ -41,6 +41,7 @@ class BootstrapSite extends Command
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\MakersSeeder', '--force' => true]);
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\MarketHousesSeeder', '--force' => true]);
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\MarketAlcoholsSeeder', '--force' => true]);
+        $this->call('db:seed', ['--class' => 'Database\\Seeders\\AlcoholBrandsSeeder', '--force' => true]);
         $this->call('db:seed', ['--class' => 'Database\\Seeders\\CodeMatchSeeder', '--force' => true]);
         $this->call('db:seed', ['--class' => 'Database\Seeders\CodeOriginalsSeeder', '--force' => true]);
         $this->call('search:rebuild');

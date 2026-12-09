@@ -500,5 +500,12 @@ return [
             'avoid' => 'Avoid',
             'forbidden' => 'Off limits',
         ],
+        'brands' => [
+            'title' => 'Alcohol brands and their strength',
+            'intro' => 'The alcohol makers work with, by brand and strength. No pack sizes, no prices.',
+            'brand' => 'Brand',
+            'strength' => 'Strength',
+            'unknown' => 'not stated',
+        ],
     ],
 ];

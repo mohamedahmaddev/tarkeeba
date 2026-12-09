@@ -32,4 +32,31 @@
         </article>
     @endforeach
 </div>
+
+@if ($brands->isNotEmpty())
+    <section class="mt-4">
+        <div class="section-head">
+            <h2>{{ __('site.alcohol.brands.title') }}</h2>
+        </div>
+        <p class="muted" style="max-width:70ch;margin-block-end:.75rem">{{ __('site.alcohol.brands.intro') }}</p>
+        <div class="card">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>{{ __('site.alcohol.brands.brand') }}</th>
+                        <th>{{ __('site.alcohol.brands.strength') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach ($brands as $brand)
+                        <tr>
+                            <td dir="auto">{{ $brand->name_ar }}</td>
+                            <td><bdi>{{ $brand->strength ?: __('site.alcohol.brands.unknown') }}</bdi></td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    </section>
+@endif
 @endsection
