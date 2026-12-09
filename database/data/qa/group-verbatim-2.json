@@ -1,0 +1,2060 @@
+{
+  "source": {
+    "group": "https://www.facebook.com/groups/658672759525736/",
+    "name": "مستلزمات وعطور الجامع الاحمر",
+    "platform": "facebook_group",
+    "note": "النصوص زي ما اتكتبت (verbatim). الأسماء الشخصية وأرقام التليفونات والإعلانات والأسعار متشالة. الردود اللي بترشح مواد سامة في ملف منفصل للمراجعة."
+  },
+  "batch": "delta 2 (بعد ملف الـ63)",
+  "count": 31,
+  "count_by_topic": {
+    "المسك وحوامله": 4,
+    "أنواع الزيوت والبيوت": 2,
+    "تركيبات ومقادير": 4,
+    "تعتيق وتخمير": 10,
+    "الكحول": 4,
+    "نسب التشغيل": 5,
+    "أسئلة عامة": 2
+  },
+  "thin_records": [
+    "نسبة تشغيل"
+  ],
+  "unsafe_review": [
+    {
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1167002552026085",
+      "title": "الفرق بين الكحول الايثانول اللي اللتر بي ١٠٠ والميثانول ال٥ لتر ب ١٠٠",
+      "note": "المنشور أو ردوده بترشح مذيب/مادة سامة. مش للنشر من غير مراجعة."
+    },
+    {
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1348313057228366",
+      "title": "شويه اسئله مهمه عن الكحول والإجابه عليها ",
+      "note": "المنشور أو ردوده بترشح مذيب/مادة سامة. مش للنشر من غير مراجعة."
+    },
+    {
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1509872637739073",
+      "title": "انا زهقت من البرفانات والتجار جبت كحل باندا 96 قالك لا هات بيراميدز 96 شويه وقالك لا دول تعتيق طيب انا كنت جاي",
+      "note": "المنشور أو ردوده بترشح مذيب/مادة سامة. مش للنشر من غير مراجعة."
+    }
+  ],
+  "omitted": [
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1025784619481213",
+      "reason": "إعلان مورد (رقم تليفون/تواصل/بيع)"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1039391431453865",
+      "reason": "إعلان مورد (رقم تليفون/تواصل/بيع)"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1147321727327501",
+      "reason": "إعلان مورد (رقم تليفون/تواصل/بيع)"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1396061105786894",
+      "reason": "من غير إجابات حقيقية"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1451057950287209",
+      "reason": "من غير إجابات حقيقية"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1480948150631522",
+      "reason": "إعلان مورد (رقم تليفون/تواصل/بيع)"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1487896396603364",
+      "reason": "من غير إجابات حقيقية"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1489865186406485",
+      "reason": "من غير إجابات حقيقية"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1497150235677980",
+      "reason": "إعلان مورد (رقم تليفون/تواصل/بيع)"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1512600084132995",
+      "reason": "من غير إجابات حقيقية"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1513231370736533",
+      "reason": "من غير إجابات حقيقية"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1516383670421303",
+      "reason": "إعلان مورد (رقم تليفون/تواصل/بيع)"
+    },
+    {
+      "url": "https://www.facebook.com/groups/658672759525736/posts/1517502030309467",
+      "reason": "إعلان مورد (رقم تليفون/تواصل/بيع)"
+    }
+  ],
+  "records": [
+    {
+      "title": "أفضل شركة عملت عطر",
+      "body": "أفضل شركة عملت عطر\n(خمرة دخان)",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1076156151110726",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "المسك وحوامله",
+      "thin": false,
+      "answers": [
+        {
+          "body": "شركة ابرا عندهم ثلاث اكواد كلهم ضرب نار\nاى حد محتاج عينه خمرة تحت امره تجربتك وانفك هى الحكم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1076156151110726"
+        },
+        {
+          "body": "وكيل ابرا فى الجامع الاحمر مين",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1076156151110726"
+        },
+        {
+          "body": "الشيخ احمد ابراهيم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1076156151110726"
+        },
+        {
+          "body": "اسم المحل",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1076156151110726"
+        },
+        {
+          "body": "حامل العود والمسك",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1076156151110726"
+        },
+        {
+          "body": "ابرا\nانا لسه مجربتهاش بس اكيد هنا هتبقى افضل جودة\nمحمد غيث ابومريم\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1076156151110726"
+        },
+        {
+          "body": "فين المكان",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1076156151110726"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "مين عنده مخمريه نوع كويس",
+      "body": "مين عنده مخمريه نوع كويس\nيثبت على الجسم بعد إضافة العطر",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1187236486669358",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "أنواع الزيوت والبيوت",
+      "thin": false,
+      "answers": [
+        {
+          "body": "متاح كلمنا\nشركة bee للعطور\nشركة bee للعطور\nشركة bee للعطور\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1187236486669358"
+        },
+        {
+          "body": "متاح",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1187236486669358"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "أنا جبت المسك الابيض ده من السعوديه من زمان اتمنى أجده فى مصر عند مين هو مسك ابيض مائل للاصفرار رائحته جميله ج",
+      "body": "أنا جبت المسك الابيض ده من السعوديه من زمان اتمنى أجده فى مصر عند مين هو مسك ابيض مائل للاصفرار رائحته جميله جدا",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1209459344447072",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "المسك وحوامله",
+      "thin": false,
+      "answers": [
+        {
+          "body": "مسك ماما المفضل رحمة الله عليها\nلما كنا في الامارات\nالمسك الشفاف",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1209459344447072"
+        },
+        {
+          "body": "ده مسك خطير بس مش لاقيه فى مصر أو فى السعودية",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1209459344447072"
+        },
+        {
+          "body": "سبحان الله في الامارات كان متوفر في معظم محلات خامات العطور\nوفي السعودية برضك كان في محلات عبدالصمد القرشي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1209459344447072"
+        },
+        {
+          "body": "موجود بمحل البريمو ش الجامع الأحمر خلف سمعان صيدناوى العتبة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1209459344447072"
+        },
+        {
+          "body": "موجوده عنده باسم ايه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1209459344447072"
+        },
+        {
+          "body": "فيه أنواع مسك ابيض كثيره اعطيه النوع الموجود معاك هيعرفه وتشميه وتتعرفى عليه أن شاء الله ...",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1209459344447072"
+        },
+        {
+          "body": "ده مشهور عندنا با عبدالصمد القرشي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1209459344447072"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "بقيت بخلط ببتاعت النسكافيه دي",
+      "body": "بقيت بخلط ببتاعت النسكافيه دي\n بس هل دا يخلني اقلل فترة التعتيق؟ وافضل اخلط كام دقيقة؟ و اسيب جزء فاضي في ازازة التعتيق ولا املها للاخر؟",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تركيبات ومقادير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "تجنب فقاعات الهوا مع الخلط عشان الكحول ممكن جدا يتأكسد وفي الاخر هتاخد ريحة خل او اسيتون\nيعني بأختصار حضرتك محتاج تقليب بدون مايدخل هوا في العطر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "شكرا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "الخل ياحبيبنا دي قصه كبيره اوي\nعشان الكحول يتحول لخل لازم اضافه انزيم يعمل العمليه دي انما رج اي وبتاع وفقاعات اي\nهو لبن بتطلع منه زبده",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "يعني انا تمام؟",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "ياريس دي كيمياء صريحة انا مش بفتي والله يتحول الكحول (الإيثانول) إلى خل (حمض الأسيتيك) بشكل طبيعي عن طريق عملية الأكسدة التي تقوم بها بكتيريا حمض الخليك (Acetobacter) في وجود الأكسجين\nوقد يعطي كمان رائحة تشبه الاسيتون لو الكحول اتأكسد",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "ياعم والله انا بعمل الكحول على أيدي من ايام ما كنت في الكليه\nوعمره معايا حتى في تصنيعه ماتحول معايا لخل\nلازم اضافات عشان يبقى خل مش هيتحول لواحده ابدا مهما حصل",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "طيب وازاي امنع الهوا يدخل انا مش فاهم قصدك",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "مفيش حاجه بتتحول لخل",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "لو هنتكلم بالفهلوة يبقي مالوش لازمة الخلط ...لكن علميا وكميائيا الخلط الصحيح له تأثير أيجابي في صناعة العطور...والخلط الخاطئ له تأثير سلبي علي صناعة العطور....واللي مش مقتنع بكلامي أحب أقوله أن النت والذكاء الاصطناعي ماخلاش...أدخل أقرأ وأنت تعرف...",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "السلام عليكم\nممكن الدليل او المرجع،\nلأني أحب اقولك ان الذكاء الاصطناعي بيغلط، وكتير لو كنت طالب الإجابة بدون مرجع\nمش بقولك انك غلط، مجرد استفسار\nتحياتي...",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "بص ياسيدي\nفيه كتب بيسموها كيميائيين صناعة العطور بره مصر. كتب \"إنجيل\" صناعة العطور وبتشرح بالتفصيل دور الكحول وتأثير الخلط الميكانيكي\n​كتاب The Chemistry of Fragrances (من إصدار الجمعية الملكية للكيمياء - RSC) الكتاب ده بيشرح إزاي الجزيئات العطرية بتتفاعل مع المذيبات (الكحول) وإزاي عملية الخلط بتأثر على \"تطايرية\" (Volatility) العطر.\n​كتاب \"Poucher's Perfumes, Cosmetics and Soaps\": مرجع كلاسيكي بيشرح مرحلة الـ Maceration (التعتيق) والـ Maturation، وبيثبت إن التوزيع المتساوي للجزيئات بالتقليب هو اللي بيسمح بتكوين الروابط الكيميائية (Esters) اللي بتحسن الريحة.\n​ ظاهرة \"تأثير مارانجوني\" (Marangoni Effect)\n​ده بحث في ميكانيكا السوائل بيفسر إزاي السوائل بتتحرك نتيجة اختلاف التوتر السطحي. لما بتخلط الزيت مع الكحول، بيحصل اختلاف في التوتر السطحي، والتقليب بيساعد على استقرار السائل ومنع انفصال الزيت عن الكحول مرة تانية.\nقاعدة \"Like Dissolves Like\" (المذيب يذيب شبيهه)\n​دي قاعدة كيميائية أساسية موجودة في أي مرجع كيميائي (مثل مرجع Morrison & Boyd Organic Chemistry).\n​الإثبات: الزيوت العطرية مركبات هيدروكربونية غير قطبية أو ضعيفة القطبية، والكحول (الإيثانول) مذيب عضوي له طرف غير قطبي. التقليب بيسرع من عملية التداخل بين جزيئات المذيب والمذاب للوصول لحالة الاتزان الكيميائي.\n​ قانون \"فيك\" للانتشار (Fick's Laws of Diffusion)\n​القانون ده هو اللي بيفسر نظرياً ليه بنقلب.\n​النظرية: الجزيئات بتنتقل طبيعياً من التركيز العالي للتركيز الأقل، لكن العملية دي لو سيبتها للظروف الطبيعية (بدون تقليب) هتاخد وقت طويل جداً.\n​التطبيق: التقليب بيعمل حاجة اسمها Advection (الحمل الحراري للمادة)، وده بيسرع وصول الجزيئات لحالة التجانس الكامل (Homogeneity).\n​ملخص الإثبات النظري:\n​بدون تقليب، هتنشأ \"طبقات حدودية\" (Boundary Layers) حوالين قطرات الزيت تمنعها من الاندماج الكامل مع الكحول. التقليب بيحطم الطبقات دي وبيخلي كل جزيء زيت محاط بجزيئات كحول، وده اللي بنسميه علمياً \"المحلول الحقيقي\" (True Solution) مش مجرد خليط معلق.\nولو عايز أسماء الفصول اللي موجودة في الكتب ديه أجبهالك....ولو عايز شرح أعمق مافيش مشكلة علي فكرة بعيد عن مجال العطور أنا خريج علوم..\nهيدخل ناس تقولك ده كلام فيك...ومنظرة....ولا كأني سامع حاجه عشان من شاء فليتعلم ومن شاء فليبقي علي ماهو عليه...ده علم ودراسة وأدينا قولنا بالأثباتات والمراجع....مع أحترامي للجميع المهنة ديه أتأذيت بسبب ناس فاكرة أن الموضوع كله شوية زيت وأزازة وكحول ورج ده علي ده كده أنا بقيت بروفيومر وبكرة الصبح هفتح محلين...ربنا يرزق الجميع لكن كل مجال ليه علم مش عيب نحاول نعرفه ونتعلمه واحدة واحدة والله المستعان...اسف ع الاطالة بس حضرتك اللي طلبت التوضيح...ومعلومة أنا راجل في المجال علي قدي وبتعلم من الناس اللي عندها خبرات وعلم في المجال أكتر مني....يعني مش كل اللي بيقولي حاجة بصدقها وأعملها الاول بسأل عنها وأشوف ليها سند علمي ولا لا....وبعدها أبدأ أجرب...لأن النظري مختلف تماما عن العملي.... فيه فرق بين أنك تكتب مقادير طبخة وفرق أنك تعرف تطبخها... شكراً\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "تسلم جدا.. شرح وافي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "اولا شكرا جدا على اسلوبك المحترم وصبرك على الشرح ثانيا هو فعلا مافيش مانع اننا نتعلم ف لو أمكن حضرتك ممكن تبعتلي المصادر المبسطة اللي تسهل على الناس اللي على قدها زي انها تقرأها وتتعلم منها",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "كل انواع الخلط ولا بتأثر علي جزيئات العطر ولا ليها علاقه اصلا بتفكيك البتنجان بالبرجر حتي\n.. ايه الكلام العجيب الغريب الي الواحد بيشوفه دا !!\nكل انواع الخلط صحيحه حتي لو بترج الازازه مش بتأثر بالسلب ولا حاجه علي الزيت ولا الكحول !! ولا العطر هيتأكسد ولا هيبوظ اساسا !! شايف كلام الشعر منه يشيب",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "يعني انا تمام و اكمل كدا؟",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "تمام زي الفل كمل طبعا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "جزاك الله خير",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        },
+        {
+          "body": "عندي مضرب في البيت اشتريته علشان اشتغل بيه وبعد كده خوفت من كلام الناس عنا عن تكسير الجزيئات ركنة ومستخدمتهوش كده بقا اروف اطلع من المكرونه واتكل علي الله",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1227449552648051"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "هل الفلترة مهمة بعد التعتيق ؟ و ايه افضل طريقة للفلترة ؟",
+      "body": "هل الفلترة مهمة بعد التعتيق ؟ و ايه افضل طريقة للفلترة ؟",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1302648798461459",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تركيبات ومقادير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "الفلترة من النظافة ..\nاكيد بيكون في شوائب او تراب بسيط او حتى شعر لو مش لابس اوفر هيد ..\nعندك حلول كتير اسهلها الشاش الناعم او الخشن ..\nوالاحلى ولكن بيستهلك وقت فلتر القهوة ..\nالبراندات ااعالمية بيخلطو العطور بعدها بيحطوها ف التبريد لمدة ساعه او اتنين .. تبريد مش تجميد ..\nالصدمة دي هتخلي الشواىب تظهر بعدها بيفلترو العطر ..\nانا بعمل كميات بسيطة لتر الى ٥ لتر لكن لم جرب الطريقة دي ارتحت من هم الشوائب والترسيبات ..\nبالتوفيق للجميع",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1302648798461459"
+        },
+        {
+          "body": "بتعتق كميات كبيرة؟",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1302648798461459"
+        },
+        {
+          "body": "لا لسة على قدي\nبس في العموم ايه رأيك ؟",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1302648798461459"
+        },
+        {
+          "body": "لا متشغلش بالك دلوقتي، هتحتاج تعمل كده لما تعمل كميات بإذن الله، الله يرزقك يا عزيزي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1302648798461459"
+        },
+        {
+          "body": "طبعا مهمة\nعشان بعد فترة من التعتيق بتبدأ تظهر بوضوح بعض الشوائب سواء من العبوة أو الزيت أو الكحول، أو جزيئات غير ذائبة بالكامل.\nوالفلترة بورق عباد أو ورق ترشيح القهوة.",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1302648798461459"
+        },
+        {
+          "body": "يعني ايه ورق عبااد",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1302648798461459"
+        },
+        {
+          "body": "نوع من ورق الترشيح بيتباع عند محلات المستلزمات المعملية",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1302648798461459"
+        },
+        {
+          "body": "ممكن صورة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1302648798461459"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "ناس اللي بتعمل مخمريات ",
+      "body": "ناس اللي بتعمل مخمريات \nاللي يكرمكم \nانا جبت مخمرية لونها ابيض \nبعدين حطيط عليها زيت خمره و مسك ابيض لونها كان ابيض عادي بعدها بيومين لقيت لونها كده هي كده اي باظت",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1306939511365721",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "المسك وحوامله",
+      "thin": false,
+      "answers": [
+        {
+          "body": "كل عام والاخوه الاقباط بخير عيد سعيد",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1306939511365721"
+        },
+        {
+          "body": "العطر اتأكسد متقلقيش مفيهاش حاجه\nفي انواع عطور بتتأكسد لما تتضاف للمنتج\nضيفي لون مايكا ممكن دهبي او اكسديه متغيريش حاجه في القاعده",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1306939511365721"
+        },
+        {
+          "body": "الحمد الله",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1306939511365721"
+        },
+        {
+          "body": "افضل حل نقطة لون بحيث تبقه وردى مثلا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1306939511365721"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "، عاوز أفضل نوع كحول طبي يكون يأخد وقت قصير في التعتيق ويكون نتائج له ممتازة",
+      "body": "، عاوز أفضل نوع كحول طبي يكون يأخد وقت قصير في التعتيق ويكون نتائج له ممتازة",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تعتيق وتخمير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "انت هتجرب الاتى\nحامل العود والمسك ٩٦٪\nACP٩٦٪\nيورو فارم ٩٦٪\nAPS النوتات الخفيفه\nدول انا جربتهم واتكلمت عنهم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "أنا جربت حامل العودوالمسك ضعيف جدا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "جرب غيره",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "بصي يا فنان مع احترامي لعم حسام ابو حنين كبيرنا طبعا واللي بثق فيه\nحامل العود والمسك الباتش اللي فات كان زي ال....\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "الباتشين دول جمال بترتيبهم حلوين بنسبالي لو انتاا جربتهم\nهما دول زي الي الباتش الي انتاا كاتبه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "في نفس قالت باندا ميست أو بوكيم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "ماليش دعوه بالناس - جرب واحكم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "و بيوكيم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "مش بتاع وقت قصير",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "ماكس و مست (وجهة نظري)",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "نظام ماكس اي\nالنسب المناسبة وتعتيق لمدة قد اي يدي اداء حلو",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "بص انا جربته في نسب عاليه هو بنسبالي في النسب العاليه كويس جدا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "الماوردي ..\nحامل العود..",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        },
+        {
+          "body": "المواردي تعتيق قد ايه\nعلشان انا جبت سوسبيرو فيبراتو من ٣ ايام وعملتها بالمواردي وحاسس الاداء ضعيف جدا، مش عارف محتاج تعتيق تاني ولا هو العطر ذات نفسه ضعيف",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1320198293373176"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "لو سمحت اي افضل فتره تعتيق لكحول بايوكيم %96 هل بعد التعتيق في فرق كبير بينو وبين كحول ميستارول",
+      "body": "لو سمحت اي افضل فتره تعتيق لكحول بايوكيم %96 هل بعد التعتيق في فرق كبير بينو وبين كحول ميستارول",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تعتيق وتخمير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "متسمعش كلام حد عن تجربه والله بيوكيم اجمل بعد التعتيق ميسترال هادي اوي بسبب الاضافات اللي عليه بتكتم الفوحان نصيحه لو هتصبر خليك بايوكيم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "انت جربت الاتنين",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "ايوا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "لو تكرمت الاحسن في التعتيق كحول العالميه 99% ولا بايوكيم 96% ولا يوروفارم بحيث في النهايه حاجه تعطي زجاجه برفان كويسه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "بايوكيم او العالميه بس هات ٩٩ وحط عليه ٥٠ مللي ماء مقطر من المواردي مثلا او من صفحة بايوكيم نفسها",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "اشمعنا 99% لو سمحت وبالنسبه لل 50 ملي مياه مقطره دي ده على الزجاجه ولا على اللتر ولا على ايه بالظبط مش فاهم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "معظم النوتات العطرية في العطور الصيفي بتدوب في حدود ٢١ يوم\nوبالتأكيد كل ما المدة تطول يكون افضل",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "مجربتش ميسترال..\nبيوكيم من ٣ شهور و طالع",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "مش كتير 3شهور",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "مش كتير ولا حاجه كل ما بتعتق بيزيد نقاء و ثبات و فوحان و كل واحد ع حسب طبيعة شغله",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "مع احترامي ليك مفيش الكلام ده خالص بعد عشرين يوم بيكون ادائه حلو جداً و علي حسب طبيعه العطر نفسه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "تمام هسيبه شهر مش 20يوم بس هل هيبقا نفس أداء كحول ماستروال لو نفس الزيت والزيت جوده عاليه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "عشرين يوم افضل ولا ٣ شهور ولا سنه ؟؟",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        },
+        {
+          "body": "لا مش عارف الصراحه علشان انا مجربتش كحول ماسترول",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1364939902232348"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "ايه افضل نوع كحول طبي للااستخدام المباشر أو تعتيق حد أقصي اسبوعين",
+      "body": "ايه افضل نوع كحول طبي للااستخدام المباشر أو تعتيق حد أقصي اسبوعين",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1383862043673467",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تعتيق وتخمير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "مفيش كحول طبي مباشر و اغلب انواع الكحول الطبي هيديك نتيجه كويسه من بعد ٣ اسابيع\nلو في صنف بيطلب منك علي طول هات منه ٦٠ جرام و زجاجه تعتيق و ركب و عتق و اركنه تلات اسابيع يتعتق",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1383862043673467"
+        },
+        {
+          "body": "زجاجه التعتيق ممكن تبقى زجاجة بلاستك بنى او غامقة ولا لازم تبقى زجاج",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1383862043673467"
+        },
+        {
+          "body": "البلاستيك بيتفاعل مع الزيت",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1383862043673467"
+        },
+        {
+          "body": "ازاز",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1383862043673467"
+        },
+        {
+          "body": "مباشر باندا ميست غير كدا. اي نوع تاني لازم تسيبه اسبوع ع الاقل.",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1383862043673467"
+        },
+        {
+          "body": "مفيش حاجه اسمها مباشر ف الطبي حتي علميا متجيش لازم تسيب الزيت مع الكحول فتره حتي تذوب جميع جزيئات الزيت في الكحول",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1383862043673467"
+        },
+        {
+          "body": "بيراميدز ٩٦",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1383862043673467"
+        },
+        {
+          "body": "حامد",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1383862043673467"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "السلام عليكم.. عايز مقادير تركيبة ريحتها نضافة كأنك لسة مستحمي وفواحة جامد جدا.. تقريبا سمعت إنها بتبقى فوياج ",
+      "body": "السلام عليكم.. عايز مقادير تركيبة ريحتها نضافة كأنك لسة مستحمي وفواحة جامد جدا.. تقريبا سمعت إنها بتبقى فوياج على حاجة تانية عايز حد جربها يكتب مقاديرها وشكرا مقدما",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تركيبات ومقادير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "بوا دي جور\nاحلى عطر يديك احساس النظافة بس هو تحسه كلاسيكي شوية مش لأي حد العطر ده\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "يعني يمشي في الخروجات الصيفية بالليل ولا لا وإحساسه بالنظافة قريب من Don ولا حاجة مختلفة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "انا مشمتش دون بس اعتقد ان النظافة بتاعته زي ريحة الصابون.\nبوا دي جور النظافة بتاعته ذكورية هو مستوحى من العطور اللي الحلاقين في لندن زمان كانوا بيحطوها للزباين بعد الحلاقة وفعلا جدي الله يرحمه كان بيحط كولونيا لافندر بعد الحلاقة عشان كدة بحب العطر ده.\nهو اه يصلح للخروجات الصيفية بليل بس لو لابس سيمي فورمال أو فورمال فقط مش هيمشي مع الكاجوال. وافتكر اني قولتلك انه مش لأي حد برضه روح شمه قبل ما تشتريه. لو عارف الكولونيا بتاعة الافندر القديمة وبتحبها أو ليك ذكريات معاها يبقى بوا دي جور هيكون من عطورك المفضلة لو مابتحبهاش او ماتعرفهاش او مش بتحب العطور الكلاسيكية يبقى ممكن ميعجبكش.\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "الله يرحمه.. الله ينور عليك أنا بدور على حاجة زي كدا فعلا تسلم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "شمه برضه قبل ما تشتريه عشان الافتتاحية باعته كلها لافندر بس هو اللافندر بتاعه غشيم وفواح بقوة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "جرب اكوا سليستيا فورتى",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "لا ده زيت جاهز لكنه تحس انه ريحة نضافة فاخرة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "وعليكم السلام ورحمة الله وبركاته\nفوياج جميل جدا جدا\nجرب دول بردو\nDon\nCool Water Blue\nريحة نضافة فعلا ، ولكن نسبة تطاير العطرين عالية بسبب النوتات اللي فيهم ، اسأل عن الشركات اللي بتعملهم كويس وجرب تيستر منهم واحكم بنفسك وشوف الأداء\nملحوظة : بلاش تعمل ميكس بينهم ، كل واحد لوحده جميل ، ممكن لو عملت ميكس يطلع معاك حاجة مش هتعجبك\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "دون دا جامد بستخدمه وريحته نضافة فعلا بس تقيل على الجيوب الأنفية\nلكن فوياج دا تحسه خفيف كدا بس جربت فوياج لوحده محبتهوش.. ممكن تنصحني أحط عليه حاجة تانية؟",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "مجربتش أعمله ميكس مع حاجة\nلو عاوز حاجة خفيفة Cool Water Blue أخف شوية من Don\nممكن تجرب إنفكتوس كويسة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "قيمة مقابل سعر تحفة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        },
+        {
+          "body": "تسلم يا غالي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1413624520697219"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "افضل كحول استخدمه تعتيق اسبوع او اتنين علي الأكثر عن تجربة ، و غير كحول العالمية ؟؟",
+      "body": "افضل كحول استخدمه تعتيق اسبوع او اتنين علي الأكثر عن تجربة ، و غير كحول العالمية ؟؟",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1422009659858705",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تعتيق وتخمير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "باندا ماكس والالمانى اللى عند مطاوع\nتعتيق اسبوع او اسبوعين\nتحفة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1422009659858705"
+        },
+        {
+          "body": "بيوكيم بس خليهم ٣ اسابيع لشهر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1422009659858705"
+        },
+        {
+          "body": "كحول الحرم والقط ٩٦٪ الطبي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1422009659858705"
+        },
+        {
+          "body": "ممكن باندا مع نسب تشغيل قليلة مش كتيرة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1422009659858705"
+        },
+        {
+          "body": "ماكس ولا ؟!",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1422009659858705"
+        },
+        {
+          "body": "ميست",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1422009659858705"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "الأفضل عند مين",
+      "body": "الأفضل عند مين",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1425565869503084/",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "المسك وحوامله",
+      "thin": false,
+      "answers": [
+        {
+          "body": "جبت 9pm rebel هي هي الاورجينال\nمن ريكاب محل بصمة\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1425565869503084/"
+        },
+        {
+          "body": "نفس الريحة\nهاتها من حامد قائد الفرسان\nمن بصمة ناين بي ام ريبل\nاو من حامل المسك اسمها ناو",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1425565869503084/"
+        },
+        {
+          "body": "ريبل ريكاب",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1425565869503084/"
+        },
+        {
+          "body": "ريبال و انت مغمض في ريكاب",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1425565869503084/"
+        },
+        {
+          "body": "9pm ريبال ركاب محل بصمة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1425565869503084/"
+        },
+        {
+          "body": "مكانه فين في مول صناوي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1425565869503084/"
+        },
+        {
+          "body": "الجامع الاحمر خلف مدرسة الرويعى",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1425565869503084/"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "جوكر عند مين بسعر كويس ؟",
+      "body": "جوكر عند مين بسعر كويس ؟",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446018930791111",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "الكحول",
+      "thin": false,
+      "answers": [
+        {
+          "body": "موجوده في فروع تاج العطور",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446018930791111"
+        },
+        {
+          "body": "بريفيوم بلاس عند مطاوع رايقة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446018930791111"
+        },
+        {
+          "body": "تحفه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446018930791111"
+        },
+        {
+          "body": "تشغيلها كام ؟",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446018930791111"
+        },
+        {
+          "body": "Gf\nبس غالية غالبا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446018930791111"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "حد جرب روسيندو ماتيو 5 من جولد أسانس",
+      "body": "حد جرب روسيندو ماتيو 5 من جولد أسانس",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446714147388256",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "أنواع الزيوت والبيوت",
+      "thin": false,
+      "answers": [
+        {
+          "body": "بتاعت لابرون احلى وهى الجوكر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446714147388256"
+        },
+        {
+          "body": "محل إيه؟",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446714147388256"
+        },
+        {
+          "body": "البخاري\nرمضان عوني",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446714147388256"
+        },
+        {
+          "body": "نورني في محل \nوخد منها تست مجاني وجربة بنفسك",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446714147388256"
+        },
+        {
+          "body": "هو ريحته متقبله عادي ولا ايه . علشان شميت ريحته قبل كده وحشه اوي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446714147388256"
+        },
+        {
+          "body": "لو شميته ف الصيف ممكن يقلب بطنك في الشتا البرد اعتقد ممكن يبقى كويس",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446714147388256"
+        },
+        {
+          "body": "فعلا معجبنيش الافتتاحية بتاعته وشممته لاصحابي كتير قالوا انه شبه البيرسول بس لما بيهدى بيبقا احلى شوية ،بس برضو مش هيبقا متقبل للجميع",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446714147388256"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "لو هقارن بينهم ايه الاحلى من ناحية الفوحان والثبات الاى جرب ياريت يفيدنى",
+      "body": "لو هقارن بينهم ايه الاحلى من ناحية الفوحان والثبات الاى جرب ياريت يفيدنى",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "نسب التشغيل",
+      "thin": false,
+      "answers": [
+        {
+          "body": "سايد ايفكت اجمل واشيك بكتير وسهل الارتداء",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "طيب بتجيبه منين ونسبةتشغيله كام",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "سايد ايفكت باركيم تحفة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "نسبه التشغيل كام لو سمحت",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "باركيم برزعها 30%",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "دا مكونات مختلفة عن دا تماما ومختلفيين جدا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "تمام بس انا بسال على الفوحان والثبات",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "كويسين جدا ثبات وفوحان قوي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "تسلم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "مش قادر اكتب و اوصف كل واحد، بس اي حاجه من امواج اختارها وانت مغمض اقوي براند عطور فى العالم من حيث أداء وفوحان",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "متشكر جدا طيب بتجيبها منين ونسبة تشغيلها كام",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "كنت جايب امواج عند حامد شغلتها ٣٠ ٪؜ كانت تقيل اوي وحرفيا ممكن تقعد اسبوع ريحتها علي اللبس بس ريحتها تقيله اوي يعني",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "يعنى شايف انها تشتغل اقل من ٣٠%؟\nوريحتها حلوة؟\nانا اخر حاجه جايب ايماجينيشن من عند حامد وحرفيا فوحان ساعتين وثبات مفيش يعنى ارجع من مشوار بعد ٥ ساعات احط التيشرت على مناخير اشم ملاقيش اي حاجة\nمش عارف هي كده ولا اجرب نوع ايه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "اي نوع صيفي ف العالم ثباته وفوحانه بيطير بسرعه عشان الحر ودرجه الحرارة العاليه..إنما الاعواد او اي عطر ف الشتا تلاقيه ممكن يقعد اسبوعين ف الهدوم عشان درجه الحراره بتبقا بادرة والفوحان بيبقا جبار",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "ايه احسن حاجه فى امواج طيب حاجه صيفى وحاجه شتوى",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "انتر لود او بربس الاتنين شتوي جبارين\nصيفي أمواج سيرش\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "امال ديسشن دى ايه؟ وجايدن واوتلاند وايه أحلاهم؟\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        },
+        {
+          "body": "decision طول السنة و ريحتة خيال",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1446824077377263"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "السلام عليكم ",
+      "body": "السلام عليكم \nلسه جايب سوفاج من لابرون كود 91 \nبيانكو لاتيه من apa\nمضاوي من بارف كود عالي \nيارا كاندي من ese \nكحول يورو فارم 96 \nمحتاج اعرف نسبة تشغيل كل صنف",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462245125835158",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تعتيق وتخمير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "بص انا ماشي بمبدا هات تيستات وجرب قبل متتسوح عشان الواحد لبس كتير مش هتخسر حاجه هات كام تست وجرب نسب ٢٠ و ٢٥ و ٣٠ وشوف واحكلم بنفسك ويورو معاك اسبوع ١٠ ايام تعتيق وبيظبط",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462245125835158"
+        },
+        {
+          "body": "متاخدش نسب من حد\nالتيستات مش هتخسرك جرب وحاول وشوف افضل نسبة تشغيل ظبطت معاك",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462245125835158"
+        },
+        {
+          "body": "ظرفت كلو 30%",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462245125835158"
+        },
+        {
+          "body": "25% كلهم مع التعتيق",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462245125835158"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "إيه رأي الاخوة الزملاء في موضوع تبريد العطر بوضعه في الثلاجة بعد التركيب مباشرة لمدة ٣-٧ أيام قبل إعطائه للعمي",
+      "body": "إيه رأي الاخوة الزملاء في موضوع تبريد العطر بوضعه في الثلاجة بعد التركيب مباشرة لمدة ٣-٧ أيام قبل إعطائه للعميل؟\nشكرا مقدما",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تركيبات ومقادير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "تدفئه العطر ثم صدمه في الفريزر طرق عالميه في صناعة العطور الاوريجنال\nلكن بدرجات محسوبه وفتره زمنيه محسوبه\nمش أيام ولا فتره تتراوح بين كذا وكذا مافيش الكلام ده في دقه فى الزمن ودرجات الحراره\nأنا عن نفسي عندي طريقه بتنجح 100%\nوالعطر بيشتغل معايا بعد التركيب بساعتين",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "طيب ممكن تفيدنا و يبقي جزاك الله خيرا و العلم ذكاته اخراجه نرجوا الافادة لو سمحت\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "افيدنا وجزاك الله خير الجزاء",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "حصل",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "ممكن افادة ياشيخ جزاك الله خير",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "ازاي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "كمل التعليقات",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "الطريقه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "تم ذكرها بالتعليقات",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "زكاه العلم نشرة ياعبد الصمد\nإعمل لاخرتك",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "تابع التعليقات يا محترم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "التبريد بيبقى بعد ماتخلص مدة التعتيق مش قبل و بيكون في درجات حرارة معينة مش فريزر وده في حالة انك هتفلتر عشان يجمد الشوائب\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        },
+        {
+          "body": "برافووووو",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1462792719113732"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "لو معتق بنسبة 30% بكحول العالمية لمدة 3 شهور ولقيت العطر كتم هل ممكن اخفف باى نوع كحول ولا لازم نفس النوع",
+      "body": "لو معتق بنسبة 30% بكحول العالمية لمدة 3 شهور ولقيت العطر كتم هل ممكن اخفف باى نوع كحول ولا لازم نفس النوع",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تعتيق وتخمير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "انا بعتق ب العالميه علي ٢٥ او ٢٠ %",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "دة صيفى وشتوى ولا التقيل بس",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "شتوي ٢٠ صيفي ٢٥\nمعتق منه\nالفريد و ميجامار والثائر طالعين عظمه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "ما شاء الله\nلو حاجة كتمت تفتكر اخفف بنفس العالمية واعتق تاني ولا اي كحول مباشر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "خفف بكحول سريع والاصح تخفف بنفس النوع وترحع تعتق",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "7w\nراي نفس النوع لان كل نوع لي اضفات معينه من مزيبات او مواد تانيه بس اظن لو هتخفف برضوا ٩٩٪؜ انت محتاج تعتق تاني والله اعلم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "لا مش مخفف شغال بالعالمية",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "7w\nلا اقصد لو هتنزل النسبه عشان كتمت",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "7w\n حضرتك شغال عالميه ٩٩٪؜ ولا ٩٦٪؜",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "العالمية ٩٥",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "المهم كحول معروف انه كويس\nمش هتفرق عادي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        },
+        {
+          "body": "شكرا تسلم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1466732538719750"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "ميجامار لابرون ",
+      "body": "ميجامار لابرون \nكريد افنتوس اتركتيف\nتندر لابرون\nبلاك اوركيد اتركتيف\nخمرة لطافة \nلؤلؤة الحرمين \nايه النسب الكويسة للزيوت دى عشان اشتغلت اغلبهم 30٪ و معتق حاليا بس مقلق النسبة تكون قليلة",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1468651605194510",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تعتيق وتخمير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "كده كتير\n25% والكحول بيفرق وهتعتق وقت اد اه\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1468651605194510"
+        },
+        {
+          "body": "كحول باندا العادى\nهعتق اسبوع",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1468651605194510"
+        },
+        {
+          "body": "انت معتق فى اه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1468651605194510"
+        },
+        {
+          "body": "ازايز البرفان ذات نفسها",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1468651605194510"
+        },
+        {
+          "body": "7w\nميجامار لابرون ٢٥٪؜",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1468651605194510"
+        },
+        {
+          "body": "اتراكتيف مقاطعه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1468651605194510"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "حد ليه تجربة مع كحول بيراميدز",
+      "body": "حد ليه تجربة مع كحول بيراميدز",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تعتيق وتخمير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "ممتاز جدا اسبوع في التعتيق كبيره 10 ايام",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201"
+        },
+        {
+          "body": "ريحته نفاذه جدا بيحتاج تعتيق مش اقل من شهر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201"
+        },
+        {
+          "body": "مبستعملش غيرو جميل .",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201"
+        },
+        {
+          "body": "جميل طبعاً",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201"
+        },
+        {
+          "body": "ممكن اعرف اشترية من فين في الجامع الاحمر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201"
+        },
+        {
+          "body": "شغال بيه كويس\nمنزوع الرائحة ٩٦\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201"
+        },
+        {
+          "body": "احسن كحول تغسل بيه ادواتك",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201"
+        },
+        {
+          "body": "جميل والله كنت بستخدمه وياريت ماغيرت",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201"
+        },
+        {
+          "body": "طريقة التعتيق ازاي بعد اذنك",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201"
+        },
+        {
+          "body": "حلو جدا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1469168028476201"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "كفايه خوف من المجتمع ولا توباكو فانليا حلوة ولا بلاك افغانو حلوة",
+      "body": "كفايه خوف من المجتمع ولا توباكو فانليا حلوة ولا بلاك افغانو حلوة\nو الي عاوز يعاركني يعاركني",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "نسب التشغيل",
+      "thin": false,
+      "answers": [
+        {
+          "body": "5w\nواربابورا دي يييييييع",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/"
+        },
+        {
+          "body": "الروايح دي اذواق يا غالي يعني انا مثلا بحب هاشيفات جدا و واحد صاحبي شمها اتقرف منها مع اني في ناس كتير بتحبها",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/"
+        },
+        {
+          "body": "بغض النظر ان البوست هزار بس لو جد كان ممكن تقول انك مبتحبش او مبتستحملش النوتات التقيله لأى سبب لان نوتات التوباكو و الجلود و العود و العنبر و البخور و التوابل الدافيه ليهم هيبه و جمهور كبير و زى كل حاجه هى اذواق بس مفيش اتفاق جمعى انهم وحشين مثلا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/"
+        },
+        {
+          "body": "لولا اختلاف الأذواق لبارت السلع وربنا خالق الناس مختلفين فحضرتك متزعلش مني كلامك غلط بنسبة 100%\nذوق حضرتك متلزمش الناس به",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/"
+        },
+        {
+          "body": "والله انا بكرههم الاتنين\nوخد معاهم\nتورينو ٢٢\nاوبن\nتوب ١\nبلاك اوركيد\nولو فاكر حاجه تاني كنت قولت عليها بس هي في الاخر ازواق بردو\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/"
+        },
+        {
+          "body": "بلاش هبد والنبي ،، ولا أذواق ولانيلة ،، البارفيوم ،، المهم انت بتحبه وبستحمل ريحته ،، سيبك من البشر ،، ده حرية شخصية ،، الوحيدة ،، اللي تنتقد أو لاتحب رائحته هي زوجتك ، فقط ،، ولازم في البيت تستعمل النوع اللي زوجتك مرتاحة ليه علشان،، ولاتنزعج منه ، علشان طبعا انت فاهم ،، لاتتأثر ،، مع النوم بجانبك ،، انت فاهم طبعا ،،غير كده انت حر ،، في اختيارك ،، البىارفيوم ،، عامل ذي نوع الاكل ،، مش كل يحبه أو يأكل منه\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/"
+        },
+        {
+          "body": "مش مهم رأي المجتمع اية المهم فلوس المجتمع",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/"
+        },
+        {
+          "body": "بكرات روچ سكر محروق",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/"
+        },
+        {
+          "body": "ولا خمره حلوه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/"
+        },
+        {
+          "body": "صح كلامك\nبس دى اذواااق",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1477514137641590/"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "السلام عليكم ورحمة الله وبركاتة",
+      "body": "السلام عليكم ورحمة الله وبركاتة\nانا بره مصر ومحتاج نوع عطر كويس جدا يكون ع تجربة",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1493857672673903",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "أسئلة عامة",
+      "thin": false,
+      "answers": [
+        {
+          "body": "جرب براند أثر هتنبهر بالبرفانات عندهم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1493857672673903"
+        },
+        {
+          "body": "الكسندريا 2",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1493857672673903"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "شوفت فيديو لحد كبير في المجال بيقول ان المفروض أثناء تقليب الزيت بالكحول يتم اضافة ٥ قطرات ماء مقطر لكل ١٠٠ مل",
+      "body": "شوفت فيديو لحد كبير في المجال بيقول ان المفروض أثناء تقليب الزيت بالكحول يتم اضافة ٥ قطرات ماء مقطر لكل ١٠٠ مللي وان دة بيساعد علي ثبات العطر ... هل دة صحيح ولا اية يا ابو حنين ؟",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1496561949070142",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "الكحول",
+      "thin": false,
+      "answers": [
+        {
+          "body": "الكلام ده في كحول 99٪ بس",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1496561949070142"
+        },
+        {
+          "body": "استحالة عطار يقول كدة لأن المياة المقطرة وظيفتها إنها بتهد ريحة الكحول بنسبة كبيرة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1496561949070142"
+        },
+        {
+          "body": "م",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1496561949070142"
+        },
+        {
+          "body": "عن تجربه الماء المقطر بيعمل ثبات للعطر فعلا ولاكن معرفش النسبه والدليل لم بعمل سبلاش بيبقا ثابت",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1496561949070142"
+        },
+        {
+          "body": "هو الهدف من حط الماء المقطر هو لو ريحه الكحول قويه بس انما لو كحول كويس مش محتاج تحط ماء مقطر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1496561949070142"
+        },
+        {
+          "body": "السلام عليكم ورحمة الله وبركاتة\nممكن أسعار عطور شرقي بس حاجة لأخوكم اول مره اشتغل في العطور الأسعار بتتراوح من كام لكام وممكن ابدأ بكام ملي في النوع و شكراً",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1496561949070142"
+        },
+        {
+          "body": "كل شركه وليها سعر حسب جودتها اسأل على الصنف حلو فى انى شركه وجمع اراء وانزل جرب وهات 50 جرام من كل نوع ومتزودش فى الأنواع الأول اعرف اللى حواليك محتاج ايه وبيميل لأيه وهات الأنواع حسب سوقك",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1496561949070142"
+        },
+        {
+          "body": "ممكن حد ثقه انزل عليه في الجامع الأحمر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1496561949070142"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "جواكر ترف",
+      "body": "جواكر ترف",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1501536941905976",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "أسئلة عامة",
+      "thin": false,
+      "answers": [
+        {
+          "body": "سينس",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1501536941905976"
+        },
+        {
+          "body": "بستخدمها من سينس وزي الفل كل مرة\nبس لسة جايبها من يومين واديت الامان وبعد مكسرت 50 جرام ريحتها خرا ورميتهم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1501536941905976"
+        },
+        {
+          "body": "سينس",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1501536941905976"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "ديسجين بتاعة بركيم موجودة عند مين؟",
+      "body": "ديسجين بتاعة بركيم موجودة عند مين؟\nمع العلم إني ملقتهاش عند حامل المسك ولا عند حامل العود والمسك.",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503103235082680",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "نسب التشغيل",
+      "thin": false,
+      "answers": [
+        {
+          "body": "تجربتي جولدن مان بنسبه 80٪ قريبه للاوريجنال",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503103235082680"
+        },
+        {
+          "body": "بحبح احلي ميت مره",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503103235082680"
+        },
+        {
+          "body": "معاك اسعار بحبح",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503103235082680"
+        },
+        {
+          "body": "2w\n حضرتك مفيش حد في السوق كله ينفع ينافس باركيم في امواج",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503103235082680"
+        },
+        {
+          "body": "ياريت تقولنا تجربتك\nجربت بحبح بكحل إيه ونسبة تركيز كام؟\nوجربت بركيم بكحل إيه ونسبة تركيز كام؟\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503103235082680"
+        },
+        {
+          "body": "ايه احسن نوع فى امواج ديشسن ولا ايه كثبات وفوحان وجمال ريحه واحلى نوع فى هوس برضه غير هوس ايس؟؟",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503103235082680"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "ايه أجمد 5 عطور سفاحين الشتاء أداء نووي ....",
+      "body": "ايه أجمد 5 عطور سفاحين الشتاء أداء نووي ....\n(ثبات-فواحان-انتشار)؟",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503832511676419",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "نسب التشغيل",
+      "thin": false,
+      "answers": [
+        {
+          "body": "امبريال فالي\nتوباكو فانيليا\nاليكساندريا ٢\nماراكوجا\nاي حاجة من امواج انترلود، بربوس ديسجن، اوتلاندز اعتمد اي حاجة كلهم اعنف من بعض ونسبيا متقبلين",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503832511676419"
+        },
+        {
+          "body": "عود ماراكوجا\nعود كادينزا\nفانيلا بودر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503832511676419"
+        },
+        {
+          "body": "شركات ايه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503832511676419"
+        },
+        {
+          "body": "عود بوكيه\nعود مبخر\nاربيان تونكا\nسوفاج الكسير\nتوباكوا فانيلا\nناكسوس\nبلاك افغانو\nالكسندريا ٢\nريد توباكو\nدول تجربتي فوحان و ثبات جبارين",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503832511676419"
+        },
+        {
+          "body": "اربيان تونكا و ناكسوس و الكسندريا ٢ منين",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503832511676419"
+        },
+        {
+          "body": "اربيان تونكا لوتس\nناكسوس اختيارات كتير لوزي ولارين لابرو\nالكسندريا ٢ بالترتيب مولهاوزن. لوزي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503832511676419"
+        },
+        {
+          "body": "عود مبخر اخضر الكود القديم متاح حضرتك وشركة ايه",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503832511676419"
+        },
+        {
+          "body": "مجربتوش",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1503832511676419"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "السلام عليكم نسبة التشغيل ايه عن تجربة والافضل اشتغل بالباكستاني ولا فيلر",
+      "body": "السلام عليكم نسبة التشغيل ايه عن تجربة والافضل اشتغل بالباكستاني ولا فيلر\nاسترونجر وز يوم (لَوتس) \nالثائر( لابرون) \nخمرة (لابرون) \nفانيليا باودر (فروما)\nبكرات روج(،ese)\nمضاوي(جولد)\nامبريال فالي (لابرون)\nاربابورا (روائع)\nسوفاج(لابرون)\nوالكحول الباكستاني ولا فيلر",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1506239594769044",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "الكحول",
+      "thin": false,
+      "answers": [
+        {
+          "body": "بصراحه جربت فيلار والماوردي ومطاوع معرفش ليه حاسه فيلار افضلهم ف الفوحان ورجعتله تاني",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1506239594769044"
+        },
+        {
+          "body": "البكستاني",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1506239594769044"
+        },
+        {
+          "body": "كحول سمرقند هيفرق معاك",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1506239594769044"
+        },
+        {
+          "body": "منين دا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1506239594769044"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "نسبة تشغيل",
+      "body": "نسبة تشغيل\nهيبسكوس ماجهاد لوتس\nمجيامير لابرون\nباسيفك شيل لابرون\nفالنتينو أومو بورن لوتس\nكحول يوروفام",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1512993340760336",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "الكحول",
+      "thin": true,
+      "answers": [
+        {
+          "body": "ميجامير لابرون من ٢٥ ل ٣٠ وعتق ع الاقل شهر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1512993340760336"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "السلام عليكم",
+      "body": "السلام عليكم\nتجارب الزملاء اية مع كحول باندا ماكس ك فوحان وثبات ولو هيستخدم في التعتيق هل ينفع مدد طويلة ٣ شهور",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تعتيق وتخمير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "جميل اوي شغال مباشر او تعتيق اسبوع بالكتير بس ريحه الكحول بسيطة جدا",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "انا للاسف جربت اعتق شهرين الاداء سيئ جدا هل فية حل للموضوع دة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "جرب باندا العادي تعتيق شهر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "شكرا تسلم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "جميل جدا جدا ، سواء مباشر او تعتيق و انا مجربه بالفعل في الاتنين و شغال زي الفل .. مديني اداء محترم ثبات و فوحان ممتاز بالنسبة لسعره",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "ما شاء الله اللهم بارك الفكرة اني حاسس الفوحان ضعيف جدا بعد تقريبا شهر ونصف نعتيق وكلها شغل شتوي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "ممكن تكون كترت الزيت ، يكتم معاك ما تلاقيش فوحان كافي",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "بص انا مجربه حلو اوي مع الحاجات الخفيفة في التعتيق ... في الحاجات التقيلة الشتوي زي عود وود أو امبريال مثلا كتم شوية",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "الله ينور عليك دة اللي حصل معايا فعلا\nطيب عملت اية لما كتم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "بص جبت حاجة تركيز 99.9 و خففت شوية اللي كتم\nفي oud wood خففت بماكس عادي عينة و عينة ب كحول 99.0\nقولت اجرب لاني جربت في عينتين كدا صغيرة و قولت اشوف اللي هيظبط الأداء اكتر اصلح بيه بنفس النسبة\nEdited",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "كسرت بيه عود فور جريتنس و طلعت تحفة لدرجة اني بخاف احط منها احسن تخلص",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "انا اشتغلت بية شغل شتوي بس حاسس ان الفوحان مش احسن حاجة وشغال 25%",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "ممكن الصنف نفسه جودة ضعيفة",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        },
+        {
+          "body": "كتم بسبب نسبة التشغيل -- انا جربته في زيوت ثقيلة زى عود ماركوجا وعود بوكيه وديسجين امواج اداءه مفيش احسن من كده -وكنت ظابط نسب التشغيل --استخدمته مع بيجاسوس اكسكلوسف من بحبح ولكن مظبتطتش نسب التشغيل العطر كتم",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1516750277051309"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "ايه افضل كحول ٩٦ اقدر اعتمد عليه في الاستخدام",
+      "body": "ايه افضل كحول ٩٦ اقدر اعتمد عليه في الاستخدام",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1517969980262672/",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "تعتيق وتخمير",
+      "thin": false,
+      "answers": [
+        {
+          "body": "طيبة\nمطاوع الالماني",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1517969980262672/"
+        },
+        {
+          "body": "يور فارم كويس بيراميدز كويس الماوردى برضه كويس",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1517969980262672/"
+        },
+        {
+          "body": "العالمية ٩٩ وينزل بالماية المقطرة ل ٩٦ و٣ شهور تعتيق",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1517969980262672/"
+        },
+        {
+          "body": "يورو فارما",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1517969980262672/"
+        },
+        {
+          "body": "يا جماعه الكحول بيراميدز بيحتاج قد ايه تعتيق",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1517969980262672/"
+        },
+        {
+          "body": "بايوكيم قولا واحده وتعتيق شهر",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1517969980262672/"
+        },
+        {
+          "body": "الماوردى",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1517969980262672/"
+        },
+        {
+          "body": "طيب ايه رايكم فى العالمية ٩٦",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1517969980262672/"
+        },
+        {
+          "body": "B. Y chemicals",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1517969980262672/"
+        }
+      ],
+      "wording": "quoted"
+    },
+    {
+      "title": "ايه احلى استيلار تايمز يا رجالة وتشغيل كام في المية",
+      "body": "ايه احلى استيلار تايمز يا رجالة وتشغيل كام في المية",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1519299180129752/",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبي بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "topic": "نسب التشغيل",
+      "thin": false,
+      "answers": [
+        {
+          "body": "لابرون ٢٥%\nجبتها من الماهر للعطور",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1519299180129752/"
+        },
+        {
+          "body": "جربها من ريكاب مميزه اوى",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1519299180129752/"
+        },
+        {
+          "body": "دي شتوي ولا صيفي واي الاداء",
+          "wording": "quoted",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.facebook.com/groups/658672759525736/posts/1519299180129752/"
+        }
+      ],
+      "wording": "quoted"
+    }
+  ]
+}
