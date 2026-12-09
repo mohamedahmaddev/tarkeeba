@@ -59,6 +59,7 @@ class SafetyWarningTest extends TestCase
         $page->assertDontSee('من غير ما يلمس الجسم', false);
         $page->assertDontSee('الميثانول أفضل', false);
         $page->assertDontSee('يرش على الهدوم', false);
+        $page->assertDontSee(__('qa.show.no_answers'));
     }
 
     public function test_the_shipped_methanol_record_keeps_no_member_replies(): void

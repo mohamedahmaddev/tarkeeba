@@ -138,7 +138,7 @@
 
 <section class="mt-4">
     <div class="section-head">
-        <h2>{{ __('qa.show.answers') }} <span class="muted">({{ $answers->count() }})</span></h2>
+        <h2>{{ __('qa.show.answers') }} <span class="muted">({{ $answers->count() + $safetyAnswers->count() }})</span></h2>
     </div>
 
     @forelse ($answers as $answer)
@@ -209,7 +209,9 @@
             </div>
         </article>
     @empty
-        <p class="muted">{{ __('qa.show.no_answers') }}</p>
+        @if ($safetyAnswers->isEmpty())
+            <p class="muted">{{ __('qa.show.no_answers') }}</p>
+        @endif
     @endforelse
 
     @if ($question->duplicateOf)
