@@ -116,6 +116,19 @@
     </div>
 </article>
 
+@if ($safetyAnswers->isNotEmpty())
+    @foreach ($safetyAnswers as $safety)
+        <article class="card mt-3 safety-answer" id="safety-{{ $safety->id }}">
+            <div class="notice notice-danger" style="margin-block-start:0">
+                <x-icon name="alert" :size="18" />
+                <strong>{{ __('qa.safety.heading') }}</strong>
+            </div>
+            <div class="prose mt-2" dir="auto">{!! nl2br(e($safety->body)) !!}</div>
+            <p class="tiny muted" style="margin-block-end:0">{{ __('qa.safety.byline') }}</p>
+        </article>
+    @endforeach
+@endif
+
 <section class="mt-4">
     <div class="section-head">
         <h2>{{ __('qa.show.answers') }} <span class="muted">({{ $answers->count() }})</span></h2>
@@ -198,6 +211,7 @@
     @else
     <div class="card mt-3" id="answer-form">
         <h3>{{ __('qa.show.your_answer') }}</h3>
+        <x-solvent-warning />
         @auth
             <form method="post" action="{{ route('answers.store', $question->slug) }}">
                 @csrf

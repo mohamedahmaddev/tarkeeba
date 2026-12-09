@@ -125,6 +125,7 @@
                 </div>
                 <div class="field field-full">
                     <label for="verdict">{{ __('site.observation.verdict') }}</label>
+                    <x-solvent-warning />
                     <textarea id="verdict" name="verdict" maxlength="2000" dir="auto"></textarea>
                 </div>
             </div>

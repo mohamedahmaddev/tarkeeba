@@ -44,6 +44,7 @@
     </div>
     <div class="field field-full">
         <label for="description">{{ __('site.formula.notes') }}</label>
+        <x-solvent-warning />
         <textarea id="description" name="description" maxlength="8000" dir="auto">{{ old('description', $current?->description) }}</textarea>
     </div>
 </div>

@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'safety' => [
+        'heading' => 'Safety note from Tarkeeba',
+        'byline' => 'Written by the Tarkeeba team, not quoted from a member.',
+        'form_warning' => 'Methanol (spirit of naphtha) is toxic and is not a perfume solvent: not safe on skin or on clothes. The only solvents here are ethanol and isopropanol.',
+    ],
     'nav' => [
         'questions' => 'Questions',
         'tags' => 'Tags',

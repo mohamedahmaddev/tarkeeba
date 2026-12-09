@@ -58,6 +58,8 @@ class ImportQa extends Command
 
     private int $answersUpdated = 0;
 
+    private int $safetyCreated = 0;
+
     private int $commentsCreated = 0;
 
     private int $commentsUpdated = 0;
@@ -164,6 +166,10 @@ class ImportQa extends Command
                     $this->commentsCreated += $this->countComments($answer['comments']);
                 }
 
+                if ($clean['safety_answer'] !== null) {
+                    $this->safetyCreated++;
+                }
+
                 $this->commentsCreated += $this->countComments($clean['comments']);
 
                 continue;
@@ -216,6 +222,31 @@ class ImportQa extends Command
 
                 $this->attachTags($question, $clean['tags']);
                 $this->attachComments($question, $clean['comments'], $account);
+
+                if ($clean['safety_answer'] !== null) {
+                    $safetyKey = $key.'|safety';
+                    $safetyRow = Answer::query()->where('import_key', $safetyKey)->first();
+
+                    if ($safetyRow === null) {
+                        $question->answers()->create([
+                            'user_id' => $account->id,
+                            'body' => $clean['safety_answer'],
+                            'source_url' => null,
+                            'licence' => 'site-original',
+                            'wording' => 'paraphrase',
+                            'import_key' => $safetyKey,
+                            'is_safety' => true,
+                            'is_seeded' => true,
+                        ]);
+                        $this->safetyCreated++;
+                    } else {
+                        $safetyRow->fill([
+                            'body' => $clean['safety_answer'],
+                            'is_safety' => true,
+                        ])->save();
+                        $this->answersUpdated++;
+                    }
+                }
 
                 $existingAnswers = $question->answers()->orderBy('id')->get()->values();
 
@@ -400,7 +431,29 @@ class ImportQa extends Command
             ];
         }
 
-        if ($answers === []) {
+        // A safety answer is the site's own text, so it is written here and
+        // never copied from a member: the record carries it as plain Arabic
+        // under «safety_answer». It is the only reason a record may arrive with
+        // no imported answers at all, which is what happens when the replies in
+        // the thread give advice that must not be published.
+        $safety = $record['safety_answer'] ?? null;
+        $safetyBody = is_array($safety)
+            ? trim((string) ($safety['body_ar'] ?? $safety['body'] ?? ''))
+            : trim((string) $safety);
+
+        if ($safetyBody !== '' && ! $this->isArabic($safetyBody)) {
+            $this->problems[] = "record $index: the safety answer must be written in Arabic";
+
+            return null;
+        }
+
+        if ($safetyBody !== '' && mb_strlen($safetyBody) < 60) {
+            $this->problems[] = "record $index: the safety answer is too short to say anything useful";
+
+            return null;
+        }
+
+        if ($answers === [] && $safetyBody === '') {
             $this->problems[] = "record $index: no answers";
 
             return null;
@@ -422,6 +475,7 @@ class ImportQa extends Command
                 (array) ($record['tags'] ?? [])
             ))),
             'answers' => $answers,
+            'safety_answer' => $safetyBody !== '' ? $safetyBody : null,
             'comments' => $this->cleanComments($record['comments'] ?? [], $index, 'record'),
             'alcohol_brand_id' => $this->alcoholId(AlcoholBrand::class, $record['alcohol_brand'] ?? null, $index, 'alcohol_brand'),
             'alcohol_type_id' => $this->alcoholId(AlcoholType::class, $record['alcohol_type'] ?? null, $index, 'alcohol_type'),
@@ -718,6 +772,7 @@ class ImportQa extends Command
             ['repeats held back', $this->repeatedInBatch],
             ['answers created', $this->answersCreated],
             ['answers updated', $this->answersUpdated],
+            ['safety answers', $this->safetyCreated],
             ['comments created', $this->commentsCreated],
             ['comments updated', $this->commentsUpdated],
         ]);

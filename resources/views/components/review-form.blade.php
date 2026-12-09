@@ -18,6 +18,7 @@
             </div>
             <div class="field field-full">
                 <label for="body-{{ $targetType }}-{{ $targetId }}">{{ __('site.review.body') }}</label>
+                <x-solvent-warning />
                 <textarea id="body-{{ $targetType }}-{{ $targetId }}" name="body" maxlength="2000" dir="auto">{{ old('body', $review?->body) }}</textarea>
             </div>
             <input type="text" name="nickname" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">

@@ -490,6 +490,7 @@ return [
         'tooltip' => 'A Tarkeeba editorial account, not a maker',
     ],
     'alcohol' => [
+        'safety_line' => 'Before you start: the only solvents for perfume are ethanol and isopropanol. Methanol is toxic and absorbs through the skin; it is not a substitute for ethyl alcohol in any way.',
         'plural' => 'Alcohol',
         'title' => 'Alcohol types',
         'intro' => 'The alcohols makers actually ask about: the Egyptian market names, the international grades, and the ones people reported as harmful. Every line comes from a trial reported in the community.',

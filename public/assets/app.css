@@ -428,6 +428,9 @@ table.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
     font-size: .82rem; margin-block: .6rem;
 }
 .notice-soft { background: rgba(224, 180, 99, .1); border: 1px solid var(--line); color: var(--gold-soft); }
+.notice-danger { background: rgba(240, 138, 138, .1); border: 1px solid rgba(240, 138, 138, .35); color: var(--danger); align-items: flex-start; }
+.safety-answer { border-color: rgba(240, 138, 138, .4); }
+.solvent-warning { margin-block: .3rem .6rem; }
 
 .chip-ok { background: rgba(134, 217, 178, .14); color: var(--ok); border-color: rgba(134, 217, 178, .3); }
 .chip-soft { background: rgba(255, 255, 255, .06); color: var(--muted); }

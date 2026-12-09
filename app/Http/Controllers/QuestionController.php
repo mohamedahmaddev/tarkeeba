@@ -85,7 +85,9 @@ class QuestionController extends Controller
 
         $question->load(['user.badges', 'tags', 'formula', 'alcoholBrand', 'alcoholType', 'comments.user', 'comments.replies.user', 'duplicateOf', 'acceptedFormula']);
 
-        $answers = $question->orderedAnswers();
+        $allAnswers = $question->orderedAnswers();
+        $answers = $allAnswers->where('is_safety', false)->values();
+        $safetyAnswers = $allAnswers->where('is_safety', true)->values();
         $viewer = $request->user();
 
         $related = Question::query()
@@ -99,6 +101,7 @@ class QuestionController extends Controller
         return view('questions.show', [
             'question' => $question,
             'answers' => $answers,
+            'safetyAnswers' => $safetyAnswers,
             'related' => $related,
             'myQuestionVote' => $this->votes->myVote($viewer, $question),
             'myAnswerVotes' => $answers->mapWithKeys(fn ($answer) => [$answer->id => $this->votes->myVote($viewer, $answer)]),

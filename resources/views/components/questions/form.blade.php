@@ -37,6 +37,7 @@
 
     <div class="field">
         <label for="body">{{ __('qa.form.body_label') }}</label>
+        <x-solvent-warning />
         <textarea id="body" name="body" rows="10" required minlength="20">{{ old('body', $question->body ?? '') }}</textarea>
         <div class="tiny muted">{{ __('qa.form.body_hint') }}</div>
         @error('body') <div class="error">{{ $message }}</div> @enderror

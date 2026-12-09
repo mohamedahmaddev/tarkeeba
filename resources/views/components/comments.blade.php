@@ -29,6 +29,7 @@
     @auth
         <form class="comment-form" method="post" action="{{ route('comments.store', [$morph, $commentable->id]) }}">
             @csrf
+            <x-solvent-warning />
             <textarea name="body" rows="2" required minlength="2" maxlength="600" placeholder="{{ __('qa.comments.placeholder') }}"></textarea>
             @error('body') <div class="error">{{ $message }}</div> @enderror
             <button class="btn btn-plain btn-sm" type="submit">{{ __('qa.comments.post') }}</button>
