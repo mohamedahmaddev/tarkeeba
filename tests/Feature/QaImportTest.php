@@ -255,4 +255,77 @@ class QaImportTest extends TestCase
 
         $this->assertSame(0, Question::count());
     }
+
+    private function tempCorpus(array $records): string
+    {
+        $path = storage_path('app/qa-tmp-'.str()->random(8).'.json');
+        @mkdir(dirname($path), 0777, true);
+        file_put_contents($path, json_encode(['records' => $records], JSON_UNESCAPED_UNICODE));
+
+        return $path;
+    }
+
+    /** @return array<string, mixed> */
+    private function record(string $title, string $body, array $extra = []): array
+    {
+        return array_merge([
+            'title' => $title,
+            'body' => $body,
+            'source_url' => 'https://example.org/groups/1/posts/77',
+            'source_label' => 'جروب تجربة',
+            'licence' => 'all-rights-reserved',
+            'wording' => 'paraphrase',
+            'answers' => [['body' => 'إجابة كافية للاختبار عن النسب والتعتيق بالتفصيل.']],
+        ], $extra);
+    }
+
+    public function test_a_reworded_title_updates_the_same_question_instead_of_opening_a_second_one(): void
+    {
+        $body = 'سؤال طويل بما يكفي للاختبار عن تركيبة المسك مع الفازلين وطريقة عملها بالتفصيل.';
+
+        $first = $this->tempCorpus([$this->record('خلطة المسك مع الفازلين: النسب والمقادير', $body)]);
+        $this->artisan('qa:import', ['file' => $first, '--batch' => 'w'])->assertExitCode(0);
+        $this->assertSame(1, Question::count());
+
+        $second = $this->tempCorpus([$this->record('تركيبة المسك مع الفازلين: النسب والمقادير', $body)]);
+        $this->artisan('qa:import', ['file' => $second, '--batch' => 'w'])->assertExitCode(0);
+
+        $this->assertSame(1, Question::count());
+        $this->assertSame('تركيبة المسك مع الفازلين: النسب والمقادير', Question::query()->firstOrFail()->title);
+        $this->assertSame(1, Answer::count());
+    }
+
+    public function test_the_follow_ups_from_a_thread_come_in_as_comments_one_level_deep(): void
+    {
+        $record = $this->record(
+            'تركيب كحول بيراميدز مع الزيوت التقيلة',
+            'سؤال طويل بما يكفي للاختبار عن تركيب الكحول مع الزيوت التقيلة والنسبة الشغالة.',
+            [
+                'comments' => [['body' => 'نفس السؤال اتكرر في الجروب، وده ملخص اللي اتقال.']],
+                'answers' => [[
+                    'body' => 'النسبة اللي بتتكرر 20-25% زيت والتعتيق شهر.',
+                    'comments' => [[
+                        'body' => 'ولو النسبة طلعت 30% إيه اللي يحصل؟',
+                        'replies' => [['body' => 'بيتقل وبيتعكر، والأفضل ترجع لـ25%.']],
+                    ]],
+                ]],
+            ]
+        );
+
+        $path = $this->tempCorpus([$record]);
+        $this->artisan('qa:import', ['file' => $path, '--batch' => 'c'])->assertExitCode(0);
+
+        $question = Question::query()->firstOrFail();
+        $answer = $question->answers()->firstOrFail();
+
+        $this->assertSame(1, $question->comments()->count());
+        $reply = $answer->comments()->where('body', 'ولو النسبة طلعت 30% إيه اللي يحصل؟')->firstOrFail();
+        $deep = $answer->comments()->where('body', 'بيتقل وبيتعكر، والأفضل ترجع لـ25%.')->firstOrFail();
+        $this->assertNull($reply->parent_id);
+        $this->assertSame($reply->id, (int) $deep->parent_id);
+
+        $this->artisan('qa:import', ['file' => $path, '--batch' => 'c'])->assertExitCode(0);
+        $this->assertSame(1, $question->comments()->count());
+        $this->assertSame(2, $answer->comments()->count());
+    }
 }

@@ -134,7 +134,8 @@ class ImportQa extends Command
             $seen[$index] = $clean['title'];
 
             $key = $this->questionKey($clean);
-            $existing = Question::query()->where('import_key', $key)->first();
+            $existing = Question::query()->where('import_key', $key)->first()
+                ?? $this->matchReworded($clean);
 
             if ($existing === null) {
                 $near = $duplicates->forTitle($clean['title']);
@@ -191,6 +192,7 @@ class ImportQa extends Command
                     $question = $existing;
                     $this->unchangedOrUpdated($question, $clean);
                     $question->fill([
+                        'import_key' => $key,
                         'title' => $clean['title'],
                         'body' => $clean['body'],
                         'asked_by' => $clean['asked_by'],
@@ -610,6 +612,34 @@ class ImportQa extends Command
     }
 
     /** @param array<string, mixed> $clean */
+    /**
+     * The key carries the title, so correcting the wording of a title would read
+     * as a brand new question. When the key misses, a record from the same
+     * source with nearly the same title is that same question, and the import
+     * takes it over under the new key.
+     */
+    private function matchReworded(array $clean): ?Question
+    {
+        $target = SearchText::normalize($clean['title']);
+        $best = null;
+        $bestScore = 0.0;
+
+        $candidates = Question::query()
+            ->where('source_url', $clean['source_url'])
+            ->get(['id', 'title', 'import_key']);
+
+        foreach ($candidates as $candidate) {
+            similar_text($target, SearchText::normalize($candidate->title), $percent);
+
+            if ($percent > $bestScore) {
+                $best = $candidate;
+                $bestScore = $percent;
+            }
+        }
+
+        return $bestScore >= 85.0 ? Question::query()->find($best->id) : null;
+    }
+
     private function questionKey(array $clean): string
     {
         return hash('sha256', SearchText::normalize($clean['source_url']).'|'.SearchText::normalize($clean['title']));
