@@ -24,7 +24,7 @@ class SafetyWarningTest extends TestCase
 
     public function test_the_ask_form_and_the_answer_form_warn_about_methanol(): void
     {
-        $this->artisan('qa:import', ['file' => base_path('database/data/qa/making-3.json'), '--batch' => 'making-3'])
+        $this->artisan('qa:import', ['file' => base_path('database/data/qa/safety-solvents.json'), '--batch' => 'safety-solvents'])
             ->assertExitCode(0);
 
         $user = User::factory()->create(['username' => 'safety_'.str()->random(8)]);
@@ -41,7 +41,7 @@ class SafetyWarningTest extends TestCase
 
     public function test_the_methanol_question_carries_our_safety_answer_and_none_of_the_thread_advice(): void
     {
-        $this->artisan('qa:import', ['file' => base_path('database/data/qa/making-3.json'), '--batch' => 'making-3'])
+        $this->artisan('qa:import', ['file' => base_path('database/data/qa/safety-solvents.json'), '--batch' => 'safety-solvents'])
             ->assertExitCode(0);
 
         $question = Question::query()->where('title', 'like', '%الإيثانول والميثانول%')->firstOrFail();
@@ -63,11 +63,10 @@ class SafetyWarningTest extends TestCase
 
     public function test_the_shipped_methanol_record_keeps_no_member_replies(): void
     {
-        $corpus = json_decode(file_get_contents(base_path('database/data/qa/making-3.json')), true);
+        $corpus = json_decode(file_get_contents(base_path('database/data/qa/safety-solvents.json')), true);
 
-        $record = collect($corpus['records'])->firstWhere(
-            'source_url',
-            'https://www.facebook.com/groups/658672759525736/posts/1167002552026085/'
+        $record = collect($corpus['records'])->first(
+            fn ($row) => rtrim($row['source_url'], '/') === 'https://www.facebook.com/groups/658672759525736/posts/1167002552026085'
         );
 
         $this->assertNotNull($record, 'the methanol record is still in the batch');

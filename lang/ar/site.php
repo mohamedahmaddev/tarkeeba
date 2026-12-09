@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'community_account' => ['chip' => 'حساب مجتمعي'],
     'theme' => [
         'toggle' => 'تبديل الوضع الفاتح والداكن',
     ],

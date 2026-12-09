@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'community_account' => ['chip' => 'community account'],
     'theme' => [
         'toggle' => 'Toggle light and dark mode',
     ],

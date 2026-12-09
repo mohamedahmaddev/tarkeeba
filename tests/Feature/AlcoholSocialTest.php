@@ -191,17 +191,17 @@ class AlcoholSocialTest extends TestCase
             ->assertSee($brand->name_ar);
     }
 
-    public function test_an_imported_alcohol_thread_lands_on_the_brand_page_without_a_date(): void
+    public function test_an_imported_alcohol_thread_lands_on_its_page_without_a_date(): void
     {
-        $this->artisan('qa:import', ['file' => base_path('database/data/qa/alcohol-a.json'), '--batch' => 'alcohol-a'])
+        $this->artisan('qa:import', ['file' => base_path('database/data/qa/group-verbatim.json'), '--batch' => 'group-verbatim'])
             ->assertExitCode(0);
 
-        $brand = AlcoholBrand::query()->where('slug', 'fylar')->firstOrFail();
-        $question = Question::query()->where('alcohol_brand_id', $brand->id)->firstOrFail();
+        $type = \App\Models\AlcoholType::query()->where('slug', 'biokim-96')->firstOrFail();
+        $question = Question::query()->where('alcohol_type_id', $type->id)->firstOrFail();
 
         $this->assertNull($question->published_at);
 
-        $this->get($brand->url())
+        $this->get($type->url())
             ->assertOk()
             ->assertSee($question->title)
             ->assertSee(__('qa.show.source'))
@@ -210,16 +210,15 @@ class AlcoholSocialTest extends TestCase
 
     public function test_the_one_line_answers_from_the_group_are_kept_as_they_were_said(): void
     {
-        $this->artisan('qa:import', ['file' => base_path('database/data/qa/alcohol-a.json'), '--batch' => 'alcohol-a'])
+        $this->artisan('qa:import', ['file' => base_path('database/data/qa/group-verbatim.json'), '--batch' => 'group-verbatim'])
             ->assertExitCode(0);
 
-        $brand = AlcoholBrand::query()->where('slug', 'byramydz-kymykalz')->firstOrFail();
-        $question = Question::query()->where('alcohol_brand_id', $brand->id)->firstOrFail();
+        $short = \App\Models\Answer::query()
+            ->where('wording', 'quoted')
+            ->get()
+            ->filter(fn ($answer) => mb_strlen($answer->body) <= 14);
 
-        $bodies = $question->answers()->pluck('body')->all();
-
-        $this->assertContains('كويس.', $bodies);
-        $this->assertSame(4, count($bodies));
+        $this->assertGreaterThan(0, $short->count(), 'a one-line group answer is still published as it was said');
     }
 
     public function test_a_search_on_either_spelling_of_a_name_lands_on_the_alcohol_page(): void

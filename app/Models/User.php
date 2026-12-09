@@ -28,6 +28,7 @@ class User extends Authenticatable
             'is_admin' => 'boolean',
             'is_seeded' => 'boolean',
             'is_team' => 'boolean',
+            'is_community_account' => 'boolean',
             'observations_count' => 'integer',
             'reputation' => 'integer',
             'rating_avg' => 'float',

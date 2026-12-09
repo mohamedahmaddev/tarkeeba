@@ -40,6 +40,9 @@
     @if ($person->bio)
         <p class="prose mt-2" dir="auto">{{ $person->bio }}</p>
     @endif
+    @if ($person->is_community_account)
+        <p class="tiny mt-2"><span class="chip chip-soft">{{ __('site.community_account.chip') }}</span></p>
+    @endif
 
     <div class="mt-2 row" style="gap:.5rem"><x-follow-button :user="$person" /><x-share :title="$person->name" /></div>
 

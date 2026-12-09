@@ -60,6 +60,12 @@ class ImportQa extends Command
 
     private int $safetyCreated = 0;
 
+    /** Questions found by their post link rather than by their text. */
+    private int $adoptedByUrl = 0;
+
+    /** Imported answers removed because a newer file replaced their wording. */
+    private int $answersReplaced = 0;
+
     private int $commentsCreated = 0;
 
     private int $commentsUpdated = 0;
@@ -69,6 +75,9 @@ class ImportQa extends Command
 
     /** A file of group answers keeps its one-line answers; a corpus does not. */
     private bool $allowShort = false;
+
+    /** @var array<int, int>|null the site's own community accounts, in id order */
+    private ?array $communityIds = null;
 
     public function handle(): int
     {
@@ -124,7 +133,7 @@ class ImportQa extends Command
                 continue;
             }
 
-            $repeat = $this->repeatInBatch($clean['title'], $seen);
+            $repeat = $this->repeatInBatch($clean['title'], $clean['body'], $seen);
 
             if ($repeat !== null) {
                 $this->repeatedInBatch++;
@@ -138,11 +147,26 @@ class ImportQa extends Command
                 continue;
             }
 
-            $seen[$index] = $clean['title'];
+            $seen[$index] = ['title' => $clean['title'], 'body' => $clean['body']];
 
             $key = $this->questionKey($clean);
-            $existing = Question::query()->where('import_key', $key)->first()
-                ?? $this->matchReworded($clean);
+            $existing = Question::query()->where('import_key', $key)->first();
+
+            if ($existing === null) {
+                // One post, one question. A record from a post that is already
+                // on the site updates that question in place, even when the
+                // wording changed completely, so a second copy never appears.
+                $existing = Question::query()
+                    ->where('source_url', $clean['source_url'])
+                    ->orderBy('id')
+                    ->first();
+
+                if ($existing !== null) {
+                    $this->adoptedByUrl++;
+                }
+            }
+
+            $existing = $existing ?? $this->matchReworded($clean);
 
             if ($existing === null) {
                 $near = $duplicates->forTitle($clean['title']);
@@ -175,10 +199,15 @@ class ImportQa extends Command
                 continue;
             }
 
-            DB::transaction(function () use ($clean, $key, $existing, $account, $batch, $slugger): void {
+            $replacing = $existing !== null
+                && $existing->import_batch !== null
+                && $existing->import_batch !== $batch
+                && $existing->source_platform === 'facebook_group';
+
+            DB::transaction(function () use ($clean, $key, $existing, $account, $batch, $slugger, $replacing): void {
                 if ($existing === null) {
                     $question = Question::query()->create([
-                        'user_id' => $account->id,
+                        'user_id' => $this->authorFor($key) ?? $account->id,
                         'title' => $clean['title'],
                         'slug' => $slugger->unique($clean['title'], Question::class),
                         'body' => $clean['body'],
@@ -203,6 +232,7 @@ class ImportQa extends Command
                     $question = $existing;
                     $this->unchangedOrUpdated($question, $clean);
                     $question->fill([
+                        'user_id' => $this->authorFor($key) ?? $question->user_id,
                         'import_key' => $key,
                         'title' => $clean['title'],
                         'body' => $clean['body'],
@@ -222,6 +252,18 @@ class ImportQa extends Command
 
                 $this->attachTags($question, $clean['tags']);
                 $this->attachComments($question, $clean['comments'], $account);
+
+                // A newer file for the same post replaces what the older file
+                // wrote: its imported answers go, so the thread is the new
+                // wording and not two versions of it. The site's own safety
+                // answer stays.
+                if ($replacing) {
+                    foreach ($question->answers()->where('is_seeded', true)->whereNotNull('import_key')->where('is_safety', false)->get() as $stale) {
+                        $stale->comments()->delete();
+                        $stale->delete();
+                        $this->answersReplaced++;
+                    }
+                }
 
                 if ($clean['safety_answer'] !== null) {
                     $safetyKey = $key.'|safety';
@@ -263,7 +305,7 @@ class ImportQa extends Command
 
                     if ($row === null) {
                         $row = $question->answers()->create([
-                            'user_id' => $account->id,
+                            'user_id' => $this->authorFor($answerKey) ?? $account->id,
                             'body' => $answer['body'],
                             'author_name' => $answer['author_name'],
                             'author_role' => $answer['author_role'],
@@ -277,6 +319,7 @@ class ImportQa extends Command
                         $this->answersCreated++;
                     } else {
                         $row->fill([
+                            'user_id' => $this->authorFor($answerKey) ?? $row->user_id,
                             'import_key' => $answerKey,
                             'body' => $answer['body'],
                             'author_name' => $answer['author_name'],
@@ -305,6 +348,28 @@ class ImportQa extends Command
     }
 
     /** @return array<string, mixed>|null */
+    /**
+     * An imported answer is written by one of the site's own community accounts,
+     * picked by the answer itself so the same member keeps the same voice on a
+     * re-run and a thread reads as several people rather than one account.
+     */
+    private function authorFor(string $key): ?int
+    {
+        if ($this->communityIds === null) {
+            $this->communityIds = User::query()
+                ->where('is_community_account', true)
+                ->orderBy('id')
+                ->pluck('id')
+                ->all();
+        }
+
+        if ($this->communityIds === []) {
+            return null;
+        }
+
+        return $this->communityIds[crc32($key) % count($this->communityIds)];
+    }
+
     private function validate(mixed $record, int $index): ?array
     {
         if (! is_array($record)) {
@@ -388,7 +453,7 @@ class ImportQa extends Command
         foreach ((array) ($record['answers'] ?? []) as $position => $answer) {
             $answerBody = trim((string) ($answer['body_ar'] ?? '')) ?: trim((string) ($answer['body'] ?? ''));
 
-            if ($answerBody !== '' && ! $this->isArabic($answerBody)) {
+            if ($answerBody !== '' && ! $this->isArabic($answerBody) && ! $this->isNumericOnly($answerBody)) {
                 $this->problems[] = "record $index answer $position: no Arabic text to publish, so the answer was skipped";
 
                 continue;
@@ -589,7 +654,7 @@ class ImportQa extends Command
 
             if ($row === null) {
                 $row = $commentable->comments()->create([
-                    'user_id' => $account->id,
+                    'user_id' => $this->authorFor($comment['body']) ?? $account->id,
                     'body' => $comment['body'],
                     'parent_id' => $parent?->id,
                     'is_seeded' => true,
@@ -635,6 +700,12 @@ class ImportQa extends Command
     }
 
     /** Whether a string carries Arabic letters, so nothing else reaches the page. */
+    /** A group answer is sometimes just the number: «25%». */
+    private function isNumericOnly(string $text): bool
+    {
+        return preg_match('/^[\p{N}\s%.,،٫٪]+$/u', $text) === 1;
+    }
+
     private function isArabic(string $text): bool
     {
         return preg_match('/\p{Arabic}/u', $text) === 1;
@@ -659,10 +730,19 @@ class ImportQa extends Command
      *
      * @param  array<int, string>  $seen  titles already accepted in this run
      */
-    private function repeatInBatch(string $title, array $seen): ?int
+    /**
+     * Two posts asking the same thing would publish the same thread twice. A
+     * shared greeting is not a duplicate, so the body has to match as well.
+     */
+    private function repeatInBatch(string $title, string $body, array $seen): ?int
     {
         $terms = array_values(array_filter(
             SearchText::terms($title),
+            fn (string $term) => mb_strlen($term) >= 3
+        ));
+
+        $bodyTerms = array_values(array_filter(
+            SearchText::terms($body),
             fn (string $term) => mb_strlen($term) >= 3
         ));
 
@@ -673,7 +753,7 @@ class ImportQa extends Command
         $required = max(2, (int) ceil(count($terms) / 2));
 
         foreach ($seen as $index => $other) {
-            $haystack = SearchText::normalize($other);
+            $haystack = SearchText::normalize($other['title']);
             $hits = 0;
 
             foreach ($terms as $term) {
@@ -682,7 +762,24 @@ class ImportQa extends Command
                 }
             }
 
-            if ($hits >= $required && (int) round(100 * $hits / count($terms)) >= 60) {
+            if ($hits < $required || (int) round(100 * $hits / count($terms)) < 60) {
+                continue;
+            }
+
+            if ($bodyTerms === []) {
+                return $index;
+            }
+
+            $bodyHaystack = SearchText::normalize($other['body']);
+            $bodyHits = 0;
+
+            foreach ($bodyTerms as $term) {
+                if (SearchText::score($term, $bodyHaystack) > 0) {
+                    $bodyHits++;
+                }
+            }
+
+            if ((int) round(100 * $bodyHits / count($bodyTerms)) >= 50) {
                 return $index;
             }
         }
@@ -706,7 +803,7 @@ class ImportQa extends Command
             return 'a price';
         }
 
-        if (preg_match('/(?:واتس\s?اب|واتساب|للتواصل|كلمني|كلموني|رقم تليفون|رقم الموبايل)/u', $text) === 1) {
+        if (preg_match('/(?:واتس\s?اب|واتساب|تواصل|كلمني|كلموني|رقم تليفون|رقم الموبايل|مس(?:ؤ|ئ)ول مبيعات|مندوب)/u', $text) === 1) {
             return 'a supplier contact line';
         }
 
@@ -822,10 +919,23 @@ class ImportQa extends Command
             ['repeats held back', $this->repeatedInBatch],
             ['answers created', $this->answersCreated],
             ['answers updated', $this->answersUpdated],
+            ['matched by post link', $this->adoptedByUrl],
+            ['old answers replaced', $this->answersReplaced],
             ['safety answers', $this->safetyCreated],
             ['comments created', $this->commentsCreated],
             ['comments updated', $this->commentsUpdated],
         ]);
+
+        $doubled = Question::query()
+            ->select('source_url')
+            ->whereNotNull('source_url')
+            ->groupBy('source_url')
+            ->havingRaw('count(*) > 1')
+            ->pluck('source_url');
+
+        $this->line($doubled->isEmpty()
+            ? 'No post link is on the site twice.'
+            : sprintf('%d post links are on the site twice: %s', $doubled->count(), $doubled->take(3)->implode(', ')));
 
         foreach (array_slice($this->problems, 0, 10) as $problem) {
             $this->warn($problem);
