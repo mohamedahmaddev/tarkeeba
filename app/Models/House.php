@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['slug', 'name', 'name_en', 'kind', 'country', 'website', 'description', 'is_verified', 'created_by'])]
+#[Fillable(['slug', 'name', 'name_en', 'kind', 'country', 'website', 'description', 'source_note', 'is_verified', 'created_by'])]
 class House extends Model
 {
     public const KIND_CLONE = 'clone_house';

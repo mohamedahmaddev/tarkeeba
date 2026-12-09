@@ -188,4 +188,22 @@ class CodeTableTest extends TestCase
         $lozy = House::query()->where('name', 'لوزي')->firstOrFail();
         $this->assertSame(House::KIND_CLONE, $lozy->kind);
     }
+
+    public function test_house_descriptions_are_plain_and_the_source_sits_once_at_the_bottom(): void
+    {
+        $givaudan = House::query()->where('name', 'جيفودان')->firstOrFail();
+        $this->assertStringContainsString('شركة مركبات عطرية', (string) $givaudan->description);
+        $this->assertStringNotContainsString('بنسبة', (string) $givaudan->description);
+        $this->assertStringNotContainsString('المصدر:', (string) $givaudan->description);
+
+        $page = $this->get($givaudan->url())->assertStatus(200)->getContent();
+        $this->assertSame(1, substr_count($page, 'المصدر: مجموعة الجامع الاحمر'));
+
+        $lozy = House::query()->where('name', 'لوزي')->firstOrFail();
+        $this->assertStringNotContainsString('%', (string) $lozy->description);
+        $this->assertStringNotContainsString('المصدر:', (string) $lozy->description);
+
+        $pollOnly = House::query()->where('name', 'HM')->firstOrFail();
+        $this->assertStringContainsString('مفيش كلام مكتوب عنه', (string) $pollOnly->description);
+    }
 }

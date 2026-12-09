@@ -25,6 +25,9 @@
     @if ($house->description)
         <p class="prose mt-2" dir="auto">{{ $house->description }}</p>
     @endif
+    @if ($house->source_note)
+        <p class="tiny muted mt-3" dir="auto">{{ $house->source_note }}</p>
+    @endif
 </div>
 
 @php($houseCodes = \App\Models\CodeHouseMatch::query()->where('house_id', $house->id)->with('code')->orderBy('position')->get())
