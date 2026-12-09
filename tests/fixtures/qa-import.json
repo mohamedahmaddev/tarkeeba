@@ -1,0 +1,64 @@
+{
+  "records": [
+    {
+      "title": "ليه الفواحان بيقل لما أزود نسبة الزيت في الخلطة؟",
+      "body": "بخلط 30% زيت والباقي كحول، والفواحان أقل من خلطة فيها 20%. إيه السبب؟",
+      "source_url": "https://example.org/questions/12345",
+      "source_label": "Example Q&A",
+      "source_platform": "example.org",
+      "published_at": "2025-04-02",
+      "licence": "CC-BY-SA-4.0",
+      "tags": ["نسب", "كحول"],
+      "answers": [
+        {
+          "body": "الزيادة بتقلل نسبة الكحول، والكحول هو اللي بيشيل الجزيئات للهوا. جرّب 20% وسيبها تتعتنق أسبوعين."
+        },
+        {
+          "body": "كمان لو الزيت نفسه ضعيف، الزيادة مش هتعوّض. اختبر الزيت لوحده الأول."
+        }
+      ]
+    },
+    {
+      "title": "كحول 96% ولا 70% للخلط؟",
+      "body": "الاثنين متاحين عندي، وأنهي واحد أنسب لخلطة عطرية؟",
+      "asked_by": "صانع من القاهرة",
+      "source_url": "https://example.org/questions/99999",
+      "source_label": "Example Q&A",
+      "published_at": "2024-11-20",
+      "licence": "CC-BY-SA-4.0",
+      "wording": "verbatim",
+      "tags": ["كحول"],
+      "answers": [
+        {
+          "body": "96% هو المتعارف عليه في الخلط، والـ70% فيه مية كتير وبيخلي الخلطة تتعكر.",
+          "wording": "verbatim",
+          "author_name": "كاتب الإجابة الأصلية",
+          "source_url": "https://example.org/questions/99999#answer-1"
+        }
+      ]
+    },
+    {
+      "title": "نقل نص حرفي من مصدر مش مسموح بيه",
+      "body": "السجل ده المفروض يترفض لأن الرخصة مش بتسمح بالنقل الحرفي.",
+      "source_url": "https://example.org/questions/11111",
+      "licence": "all-rights-reserved",
+      "wording": "verbatim",
+      "answers": [
+        {
+          "body": "نص منقول حرفيًا من مصدر مش بيسمح بده، فلازم يترفض.",
+          "wording": "verbatim"
+        }
+      ]
+    },
+    {
+      "title": "سجل من غير رخصة خالص",
+      "body": "السجل ده المفروض يترفض لأن مفيش رخصة مكتوبة.",
+      "source_url": "https://example.org/questions/22222",
+      "answers": [
+        {
+          "body": "إجابة عادية بس الرخصة ناقصة، والملف لازم يقول الرخصة."
+        }
+      ]
+    }
+  ]
+}

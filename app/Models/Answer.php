@@ -9,7 +9,10 @@ use Illuminate\Support\Str;
 
 class Answer extends Model
 {
-    protected $fillable = ['question_id', 'user_id', 'body', 'formula_id', 'is_accepted', 'votes_count', 'is_seeded'];
+    protected $fillable = [
+        'question_id', 'user_id', 'body', 'formula_id', 'is_accepted', 'votes_count', 'is_seeded',
+        'author_name', 'author_role', 'source_url', 'licence', 'wording', 'import_key',
+    ];
 
     protected function casts(): array
     {
