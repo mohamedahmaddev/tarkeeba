@@ -9,6 +9,19 @@
     <h1 style="margin-block-end:.3rem">{{ $code->name() }}</h1>
     <span class="chip chip-soft">{{ $code->evidenceLabel() }}</span>
 
+    @if ($code->hasOriginal())
+        <div class="notice notice-soft mt-2" dir="auto">
+            <span>
+                {{ __('codes.labels.original') }}:
+                <strong>{{ $code->original_name }}</strong>@if ($code->original_house) · {{ $code->original_house }}@endif
+                @if ($code->original_source)
+                    · <a href="{{ $code->original_source }}" target="_blank" rel="nofollow noopener">{{ __('codes.labels.original_source') }} ↗</a>
+                @endif
+            </span>
+        </div>
+        <p class="tiny muted" dir="auto">{{ __('codes.labels.original_note') }}</p>
+    @endif
+
     @if ($code->note_ar)
         <p class="prose mt-2" dir="auto">{{ app()->getLocale() === 'en' && $code->note_en ? $code->note_en : $code->note_ar }}</p>
     @endif

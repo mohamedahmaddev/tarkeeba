@@ -139,6 +139,12 @@ return [
         'plural' => 'بيوت العطور',
         'one' => 'بيت عطور',
         'name' => 'اسم البيت',
+        'kind' => [
+            'clone_house' => 'بيت زيوت',
+            'compound' => 'شركة مركبات عطرية',
+            'shop' => 'محل',
+            'unclear' => 'بيت غير محدد',
+        ],
         'country' => 'الدولة',
         'website' => 'الموقع',
         'description' => 'نبذة',

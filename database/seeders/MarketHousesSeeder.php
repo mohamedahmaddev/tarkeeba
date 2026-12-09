@@ -58,12 +58,26 @@ class MarketHousesSeeder extends Seeder
             ['لافيور سنت', 'La Fiore Scent', 'اسم بيت/محل بيتذكر في أسئلة الشراء، مش بيت زيوت بذاته.'],
         ];
 
+        // Most of these are local oil houses. Two are compound makers whose
+        // concentrates the houses buy, one is a shop, and three are names with
+        // nothing behind them yet, so the site labels them instead of calling
+        // them all the same thing.
+        $kinds = [
+            'جيفودان' => House::KIND_COMPOUND,
+            'Eurofragance' => House::KIND_COMPOUND,
+            'لافيور سنت' => House::KIND_SHOP,
+            'الشركسي' => House::KIND_UNCLEAR,
+            'ريكاب' => House::KIND_UNCLEAR,
+            'اسنس' => House::KIND_UNCLEAR,
+        ];
+
         foreach ($houses as $index => [$name, $nameEn, $description]) {
             House::query()->updateOrCreate(
                 ['slug' => Str::slug($nameEn)],
                 [
                     'name' => $name,
                     'name_en' => $nameEn,
+                    'kind' => $kinds[$name] ?? House::KIND_CLONE,
                     'description' => $description.' '.$source,
                     'is_verified' => false,
                 ]

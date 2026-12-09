@@ -22,6 +22,7 @@ class PerfumeCode extends Model
     protected $fillable = [
         'slug', 'name', 'name_en', 'evidence', 'note_ar', 'note_en',
         'source_note', 'is_seeded', 'position', 'poll_options', 'poll_sample',
+        'original_name', 'original_house', 'original_source', 'original_source_type',
     ];
 
     protected function casts(): array
@@ -47,6 +48,11 @@ class PerfumeCode extends Model
     public function mixingMatches()
     {
         return $this->matches->reject(fn (CodeHouseMatch $match) => $match->isPollShare())->values();
+    }
+
+    public function hasOriginal(): bool
+    {
+        return filled($this->original_name);
     }
 
     public function hasPoll(): bool

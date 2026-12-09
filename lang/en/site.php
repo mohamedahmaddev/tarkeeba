@@ -139,6 +139,12 @@ return [
         'plural' => 'Houses',
         'one' => 'House',
         'name' => 'House name',
+        'kind' => [
+            'clone_house' => 'Oil house',
+            'compound' => 'Compound maker',
+            'shop' => 'Shop',
+            'unclear' => 'Unclear house',
+        ],
         'country' => 'Country',
         'website' => 'Website',
         'description' => 'About',

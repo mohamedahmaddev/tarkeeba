@@ -19,6 +19,7 @@ class CodeTableTest extends TestCase
         $this->seed();
         $this->seed(\Database\Seeders\MarketHousesSeeder::class);
         $this->seed(\Database\Seeders\CodeMatchSeeder::class);
+        $this->seed(\Database\Seeders\CodeOriginalsSeeder::class);
     }
 
     public function test_the_code_table_lists_codes_with_their_houses(): void
@@ -162,5 +163,29 @@ class CodeTableTest extends TestCase
             ->assertSee('اتراكتيف')
             ->assertSee('٨١٠٠')
             ->assertSee('٥٠ جم');
+    }
+
+    public function test_a_code_page_names_the_original_and_links_the_source(): void
+    {
+        $this->get('/codes/sauvage')
+            ->assertStatus(200)
+            ->assertSee(__('codes.labels.original'))
+            ->assertSee('Sauvage')
+            ->assertSee('Dior')
+            ->assertSee('ewperfumes.com/shop/sauvage-dior-inspired', false)
+            ->assertSee(__('codes.labels.original_note'));
+    }
+
+    public function test_a_compound_maker_is_labelled_instead_of_being_called_an_oil_house(): void
+    {
+        $givaudan = House::query()->where('name', 'جيفودان')->firstOrFail();
+        $this->assertSame(House::KIND_COMPOUND, $givaudan->kind);
+
+        $this->get($givaudan->url())
+            ->assertStatus(200)
+            ->assertSee(__('site.house.kind.compound'));
+
+        $lozy = House::query()->where('name', 'لوزي')->firstOrFail();
+        $this->assertSame(House::KIND_CLONE, $lozy->kind);
     }
 }

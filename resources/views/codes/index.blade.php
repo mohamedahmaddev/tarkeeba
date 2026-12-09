@@ -44,6 +44,9 @@
                     @if ($code->hasPoll())
                         <span class="chip chip-soft">{{ __('codes.labels.poll_chip') }}</span>
                     @endif
+                    @if ($code->hasOriginal())
+                        <p class="tiny muted" style="margin:.35rem 0 0" dir="auto">{{ __('codes.labels.original') }}: {{ $code->original_name }}@if ($code->original_house) · {{ $code->original_house }}@endif</p>
+                    @endif
                 </div>
             </div>
 

@@ -60,6 +60,15 @@ return [
         'clear_filter' => 'Clear filter',
         'back' => 'All codes',
         'guide' => 'Good longevity, no projection? Read the troubleshooting guide',
+        'original' => 'The original',
+        'original_source' => 'Source',
+        'original_note' => 'The fragrance this code is a clone of. The link beside it is where the claim comes from; nothing here rates any house.',
+        'original_type' => [
+            'catalog' => 'A selling house catalogue',
+            'brand' => 'The brand site',
+            'db' => 'A fragrance database',
+            'reseller' => 'A shop listing',
+        ],
         'houses_link' => 'House page',
     ],
 ];

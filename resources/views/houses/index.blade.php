@@ -20,6 +20,7 @@
             <div class="small muted">{{ $house->country }}</div>
             <div class="row mt-2">
                 <span class="chip">{{ $house->offers_count }} {{ __('site.oil.offers_count') }}</span>
+                @if ($house->kindLabel())<span class="chip chip-soft">{{ $house->kindLabel() }}</span>@endif
             </div>
         </a>
     @empty

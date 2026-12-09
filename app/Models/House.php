@@ -6,9 +6,17 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['slug', 'name', 'name_en', 'country', 'website', 'description', 'is_verified', 'created_by'])]
+#[Fillable(['slug', 'name', 'name_en', 'kind', 'country', 'website', 'description', 'is_verified', 'created_by'])]
 class House extends Model
 {
+    public const KIND_CLONE = 'clone_house';
+
+    public const KIND_COMPOUND = 'compound';
+
+    public const KIND_SHOP = 'shop';
+
+    public const KIND_UNCLEAR = 'unclear';
+
     protected function casts(): array
     {
         return ['is_verified' => 'boolean'];
@@ -22,6 +30,17 @@ class House extends Model
     public function codeMatches(): HasMany
     {
         return $this->hasMany(CodeHouseMatch::class);
+    }
+
+    /**
+     * A short label for what this house actually is. Compound makers and shops
+     * are labelled so nobody reads them as a local oil house.
+     */
+    public function kindLabel(): ?string
+    {
+        $key = 'site.house.kind.'.$this->kind;
+
+        return $this->kind && __($key) !== $key ? __($key) : null;
     }
 
     public function displayName(?string $locale = null): string
