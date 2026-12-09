@@ -352,11 +352,32 @@ class ImportQa extends Command
             return null;
         }
 
+        // «quoted» is a group member's own words, published as written and
+        // attributed to the group post it came from. It is quotation with the
+        // link beside it, not a licence to reuse the text, so it does not need
+        // a reuse licence; it does need the group post it came from.
         $wording = strtolower(trim((string) ($record['wording'] ?? 'paraphrase')));
-        $wording = $wording === 'verbatim' ? 'verbatim' : 'paraphrase';
+        $wording = in_array($wording, ['verbatim', 'quoted'], true) ? $wording : 'paraphrase';
+
+        $platform = trim((string) ($record['source_platform'] ?? ''));
+
+        if ($wording === 'quoted' && $platform !== 'facebook_group') {
+            $this->problems[] = "record $index: quoted wording is only for a group post, and this record names no group";
+
+            return null;
+        }
 
         if ($wording === 'verbatim' && ! $this->licenceAllowsReuse($licence)) {
             $this->problems[] = "record $index: verbatim text under licence «{$licence}», which does not allow reuse";
+
+            return null;
+        }
+
+        // No prices, no phone numbers, no supplier advertising, whatever the
+        // wording: with the group's own text going up as written, the check
+        // has to happen here instead of in a rewrite.
+        if (($reason = $this->unsafeOrCommercial($body)) !== null) {
+            $this->problems[] = "record $index: the question body carries {$reason}, so the record was refused";
 
             return null;
         }
@@ -393,8 +414,14 @@ class ImportQa extends Command
                 continue;
             }
 
+            if (($reason = $this->unsafeOrCommercial($answerBody)) !== null) {
+                $this->problems[] = "record $index answer $position: the answer carries {$reason}, so it was skipped";
+
+                continue;
+            }
+
             $answerWording = strtolower(trim((string) ($answer['wording'] ?? $wording)));
-            $answerWording = $answerWording === 'verbatim' ? 'verbatim' : 'paraphrase';
+            $answerWording = in_array($answerWording, ['verbatim', 'quoted'], true) ? $answerWording : 'paraphrase';
             $answerLicence = trim((string) ($answer['licence'] ?? $licence));
 
             if ($answerWording === 'verbatim' && ! $this->licenceAllowsReuse($answerLicence)) {
@@ -658,6 +685,29 @@ class ImportQa extends Command
             if ($hits >= $required && (int) round(100 * $hits / count($terms)) >= 60) {
                 return $index;
             }
+        }
+
+        return null;
+    }
+
+    /**
+     * A phone number, a price or a supplier's contact line must never go up,
+     * and with the group's own wording being published as written this is the
+     * only place left to catch it.
+     */
+    private function unsafeOrCommercial(string $text): ?string
+    {
+        if (preg_match('/(?:\+?20|0)\s?1[0125](?:\s?\d){8}/u', $text) === 1) {
+            return 'a phone number';
+        }
+
+        if (preg_match('/\d[\d.,]*\s*(?:جنيه|ج\.?\s?م|جنية|EGP)/iu', $text) === 1
+            || preg_match('/(?:جنيه|ج\.?\s?م)\s*\d/iu', $text) === 1) {
+            return 'a price';
+        }
+
+        if (preg_match('/(?:واتس\s?اب|واتساب|للتواصل|كلمني|كلموني|رقم تليفون|رقم الموبايل)/u', $text) === 1) {
+            return 'a supplier contact line';
         }
 
         return null;

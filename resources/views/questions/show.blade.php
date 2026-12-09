@@ -77,6 +77,13 @@
                 </p>
             @endif
 
+            @if ($question->wording === 'quoted')
+                <div class="notice notice-soft" dir="auto">
+                    <x-icon name="message" :size="15" />
+                    <span>{{ __('qa.show.quoted_notice', ['source' => $question->source_label ?: parse_url((string) $question->source_url, PHP_URL_HOST)]) }}</span>
+                </div>
+            @endif
+
             <x-comments :commentable="$question" :comments="$question->comments" />
 
             <div class="row tiny mt-2" style="gap:.75rem">
@@ -173,6 +180,9 @@
                         <div class="row tiny" style="gap:.5rem">
                             @if ($answer->is_seeded && ! $answer->import_key)
                                 <span class="chip chip-soft">sample</span>
+                            @endif
+                            @if ($answer->wording === 'quoted')
+                                <span class="chip chip-soft" dir="auto">{{ __('qa.show.quoted_chip') }}</span>
                             @endif
                             @if ($canAccept)
                                 <form method="post" action="{{ route('answers.accept', ['question' => $question->slug, 'answer' => $answer->id]) }}">

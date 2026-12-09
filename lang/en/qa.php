@@ -32,6 +32,8 @@ return [
         'answer_source' => 'The original comment',
         'published' => 'Published',
         'rewritten' => 'written in the site\'s own words',
+        'quoted_chip' => 'member own words',
+        'quoted_notice' => 'This text is the member own words as written in :source, not the site writing.',
         'answers' => 'Answers',
         'no_answers' => 'No answers yet. If you know, yours is the one that helps.',
         'your_answer' => 'Your answer',
