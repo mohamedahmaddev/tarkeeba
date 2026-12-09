@@ -53,7 +53,15 @@
     @forelse ($questions as $question)
         <article class="card mt-2">
             <h3 style="margin:0 0 .3rem"><a href="{{ $question->url() }}">{{ $question->title }}</a></h3>
-            <p class="small muted" style="margin-block-end:.5rem">{{ $question->excerpt(200) }}</p>
+            <p class="small muted" style="margin-block-end:.4rem">{{ $question->excerpt(200) }}</p>
+
+            @if ($question->source_url)
+                <p class="tiny muted" style="margin-block-end:.5rem" dir="auto">
+                    {{ __('qa.show.source') }}:
+                    <a href="{{ $question->source_url }}" target="_blank" rel="nofollow noopener">{{ $question->source_label ?: parse_url($question->source_url, PHP_URL_HOST) }}</a>@if ($question->published_at)
+                        · {{ __('qa.show.published') }} {{ \Illuminate\Support\Carbon::parse($question->published_at)->translatedFormat('j F Y') }}@endif
+                </p>
+            @endif
 
             @foreach ($question->answers->take(3) as $answer)
                 <div class="alcohol-answer">

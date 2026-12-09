@@ -36,7 +36,7 @@ use Illuminate\Support\Str;
  */
 class ImportQa extends Command
 {
-    protected $signature = 'qa:import {file : JSON file of records} {--dry-run} {--batch=import} {--limit=0} {--keep-names} {--problems=}';
+    protected $signature = 'qa:import {file : JSON file of records} {--dry-run} {--batch=import} {--limit=0} {--keep-names} {--allow-short} {--problems=}';
 
     protected $description = 'Import questions and answers from a JSON corpus, idempotently';
 
@@ -65,6 +65,9 @@ class ImportQa extends Command
     /** @var array<int, string> */
     private array $problems = [];
 
+    /** A file of group answers keeps its one-line answers; a corpus does not. */
+    private bool $allowShort = false;
+
     public function handle(): int
     {
         $path = (string) $this->argument('file');
@@ -82,6 +85,8 @@ class ImportQa extends Command
 
             return self::FAILURE;
         }
+
+        $this->allowShort = (bool) $this->option('allow-short') || (bool) ($decoded['allow_short_answers'] ?? false);
 
         $records = match (true) {
             array_is_list($decoded) => $decoded,
@@ -340,12 +345,18 @@ class ImportQa extends Command
             // A four-character reply is dropped and logged; the question still
             // lands with the answers that carry something. Losing a whole
             // thread over one thin answer is the worse trade.
-            if (mb_strlen($answerBody) < 10) {
+            // A group answer is often one line, sometimes one word: «يورو فارم».
+            // Padding it would be inventing, so --allow-short keeps what was
+            // actually said; the default still drops a thin answer.
+            $minimum = $this->allowShort ? 2 : 10;
+
+            if (mb_strlen($answerBody) < $minimum) {
                 $this->problems[] = sprintf(
-                    'record %d answer %d: body is %d characters, under 10, so the answer was skipped',
+                    'record %d answer %d: body is %d characters, under %d, so the answer was skipped',
                     $index,
                     $position,
-                    mb_strlen($answerBody)
+                    mb_strlen($answerBody),
+                    $minimum
                 );
 
                 continue;

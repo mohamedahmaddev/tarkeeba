@@ -181,4 +181,35 @@ class AlcoholSocialTest extends TestCase
             ->assertSee(__('site.alcohol.question.about'))
             ->assertSee($brand->name_ar);
     }
+
+    public function test_an_imported_alcohol_thread_lands_on_the_brand_page_without_a_date(): void
+    {
+        $this->artisan('qa:import', ['file' => base_path('database/data/qa/alcohol-a.json'), '--batch' => 'alcohol-a'])
+            ->assertExitCode(0);
+
+        $brand = AlcoholBrand::query()->where('slug', 'fylar')->firstOrFail();
+        $question = Question::query()->where('alcohol_brand_id', $brand->id)->firstOrFail();
+
+        $this->assertNull($question->published_at);
+
+        $this->get($brand->url())
+            ->assertOk()
+            ->assertSee($question->title)
+            ->assertSee(__('qa.show.source'))
+            ->assertDontSee('نُشر');
+    }
+
+    public function test_the_one_line_answers_from_the_group_are_kept_as_they_were_said(): void
+    {
+        $this->artisan('qa:import', ['file' => base_path('database/data/qa/alcohol-a.json'), '--batch' => 'alcohol-a'])
+            ->assertExitCode(0);
+
+        $brand = AlcoholBrand::query()->where('slug', 'byramydz-kymykalz')->firstOrFail();
+        $question = Question::query()->where('alcohol_brand_id', $brand->id)->firstOrFail();
+
+        $bodies = $question->answers()->pluck('body')->all();
+
+        $this->assertContains('كويس.', $bodies);
+        $this->assertSame(4, count($bodies));
+    }
 }
