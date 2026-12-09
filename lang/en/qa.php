@@ -23,6 +23,10 @@ return [
     ],
     'show' => [
         'asked' => 'Asked',
+        'source' => 'Source',
+        'answer_source' => 'The original comment',
+        'published' => 'Published',
+        'rewritten' => 'written in the site\'s own words',
         'answers' => 'Answers',
         'no_answers' => 'No answers yet. If you know, yours is the one that helps.',
         'your_answer' => 'Your answer',
