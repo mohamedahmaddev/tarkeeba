@@ -26,6 +26,7 @@ class AlcoholSocialTest extends TestCase
         parent::setUp();
         $this->seed(AlcoholBrandsSeeder::class);
         $this->seed(AlcoholTypesSeeder::class);
+        $this->seed(\Database\Seeders\MarketAlcoholsSeeder::class);
     }
 
     private function member(string $name = 'عضو اختبار'): User
@@ -53,6 +54,14 @@ class AlcoholSocialTest extends TestCase
             $this->assertNotNull($each->slug);
             $this->get($each->url())->assertOk();
         }
+
+        // The community writes يورو فارم; the site used to list يور فارم. The
+        // page leads with their spelling and still says the other one.
+        $farm = \App\Models\AlcoholType::query()->where('slug', 'your-farm')->firstOrFail();
+        $this->get($farm->url())
+            ->assertOk()
+            ->assertSee('يورو فارم')
+            ->assertSee('يور فارم');
     }
 
     public function test_a_guest_cannot_post_on_an_alcohol_page(): void

@@ -17,11 +17,11 @@ class AlcoholTypesSeeder extends Seeder
         $rows = [
             [
                 'slug' => 'biokim-96',
-                'name_ar' => 'Biokim 96%',
+                'name_ar' => 'بيو كيم 96%',
                 'name_en' => 'Biokim 96%',
                 'strength' => '96%',
                 'status' => 'recommended',
-                'summary_ar' => 'كحول إيثيلي 96% بيتسمى بالماركة في مصر، وأشهر اسم بيتكرر في تجارب الصنّاع المصريين.',
+                'summary_ar' => 'كحول إيثيلي 96% بيتسمى بالماركة في مصر، ومكتوب عند الصنّاع «بيو كيم» أو «بايو كيم». أشهر اسم بيتكرر في تجاربهم.',
                 'summary_en' => 'A 96% ethanol sold under its brand name in Egypt, and the most repeated name in Egyptian makers\' trials.',
                 'report_ar' => 'صانع بيفتح براند استخدمه مع 20–25% زيت وتعتيق شهر وقال «باخد منه نتيجة عظيمة»، وبيأكد إن الـ96% فيه مية مقطرة أصلًا فمش محتاج تضيف مية ولا مذيبات.',
                 'report_en' => 'A maker opening a brand used it at 20-25% oil with a month of rest and reported a great result, noting that 96% already contains distilled water so nothing needs adding.',
@@ -30,7 +30,7 @@ class AlcoholTypesSeeder extends Seeder
             ],
             [
                 'slug' => 'pyramid-96',
-                'name_ar' => 'Pyramid 96%',
+                'name_ar' => 'بيراميدز 96%',
                 'name_en' => 'Pyramid 96%',
                 'strength' => '96%',
                 'status' => 'recommended',
