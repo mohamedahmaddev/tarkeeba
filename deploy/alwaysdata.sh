@@ -82,6 +82,16 @@ echo "== step: database"
 php artisan migrate --force
 php artisan site:bootstrap
 
+echo "== step: harvested questions"
+# Every file under database/data/qa is one batch, named after the file. The
+# import is idempotent, so a deploy that changes nothing reports "unchanged"
+# and writes nothing new.
+for file in database/data/qa/*.json; do
+  [ -f "$file" ] || continue
+  echo "-- $(basename "$file")"
+  php artisan qa:import "$file" --batch="$(basename "$file" .json)"
+done
+
 echo "== step: caches"
 php artisan config:cache
 php artisan view:cache

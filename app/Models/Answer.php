@@ -11,7 +11,7 @@ class Answer extends Model
 {
     protected $fillable = [
         'question_id', 'user_id', 'body', 'formula_id', 'is_accepted', 'votes_count', 'is_seeded',
-        'author_name', 'author_role', 'source_url', 'licence', 'wording', 'import_key',
+        'author_name', 'author_role', 'author_is_alias', 'source_url', 'licence', 'wording', 'import_key',
     ];
 
     protected function casts(): array
@@ -19,6 +19,7 @@ class Answer extends Model
         return [
             'is_accepted' => 'boolean',
             'is_seeded' => 'boolean',
+            'author_is_alias' => 'boolean',
             'votes_count' => 'integer',
         ];
     }

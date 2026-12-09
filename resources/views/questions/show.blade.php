@@ -24,7 +24,7 @@
         </div>
     @endif
 
-    @if ($question->is_seeded)
+    @if ($question->is_seeded && ! $question->import_batch)
         <div class="notice notice-soft"><x-icon name="alert" :size="16" /><span>{{ __('qa.show.sample_notice') }}</span></div>
     @endif
 
@@ -60,6 +60,15 @@
                     <x-tag-chip :tag="$tag" />
                 @endforeach
             </div>
+
+            @if ($question->source_url)
+                <p class="tiny muted mt-3" dir="auto">
+                    {{ __('qa.show.source') }}:
+                    <a href="{{ $question->source_url }}" target="_blank" rel="nofollow noopener">{{ $question->source_label ?: parse_url($question->source_url, PHP_URL_HOST) }}</a>@if ($question->published_at)
+                        · {{ __('qa.show.published') }} {{ \Illuminate\Support\Carbon::parse($question->published_at)->translatedFormat('j F Y') }}@endif @if ($question->wording === 'paraphrase')
+                        · {{ __('qa.show.rewritten') }}@endif
+                </p>
+            @endif
 
             <x-comments :commentable="$question" :comments="$question->comments" />
 
@@ -124,6 +133,12 @@
                 <div class="qa-body-text">
                     <div class="prose" dir="auto">{!! nl2br(e($answer->body)) !!}</div>
 
+                    @if ($answer->source_url && $answer->source_url !== $question->source_url)
+                        <p class="tiny muted" dir="auto">
+                            <a href="{{ $answer->source_url }}" target="_blank" rel="nofollow noopener">{{ __('qa.show.answer_source') }}</a>
+                        </p>
+                    @endif
+
                     @if ($answer->formula)
                         <div class="attached-formula">
                             <span class="tiny muted">{{ __('qa.show.attach_formula') }}</span>
@@ -136,7 +151,7 @@
                     <div class="row-between mt-2">
                         <x-author-line :user="$answer->user" :date="$answer->created_at" />
                         <div class="row tiny" style="gap:.5rem">
-                            @if ($answer->is_seeded)
+                            @if ($answer->is_seeded && ! $answer->import_key)
                                 <span class="chip chip-soft">sample</span>
                             @endif
                             @if ($canAccept)

@@ -36,8 +36,10 @@ class QaImportTest extends TestCase
         $this->assertSame('verbatim', $verbatim->wording);
         $this->assertSame('صانع من القاهرة', $verbatim->asked_by);
 
+        // The record names the answer's writer, and the importer drops it: the
+        // comment link is the attribution, not a person's name on the site.
         $answer = $verbatim->answers()->firstOrFail();
-        $this->assertSame('كاتب الإجابة الأصلية', $answer->author_name);
+        $this->assertNull($answer->author_name);
         $this->assertSame('verbatim', $answer->wording);
 
         $account = User::query()->where('username', 'qa-import')->firstOrFail();
@@ -127,5 +129,89 @@ class QaImportTest extends TestCase
             ->assertExitCode(0);
 
         $this->assertSame($before, [Question::count(), Answer::count()]);
+    }
+
+    public function test_a_commenters_name_is_dropped_by_default_and_the_alias_flag_kept(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'qa-name-').'.json';
+        file_put_contents($file, json_encode([
+            'title' => 'هل اللوتس بتاع الشركة زي بتاع بيت الزيوت؟',
+            'body' => 'سؤال عن الفرق بين الاتنين في السعر والريحة.',
+            'source_url' => 'https://example.org/questions/66666',
+            'licence' => 'all-rights-reserved',
+            'wording' => 'paraphrase',
+            'answers' => [[
+                'author_name' => 'اسم من الجروب',
+                'author_is_alias' => true,
+                'body' => 'إجابة معادة الصياغة بكلمات الموقع، واللينك جنبها.',
+                'source_url' => 'https://example.org/questions/66666#c1',
+            ]],
+        ], JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('qa:import', ['file' => $file])->assertExitCode(0);
+
+        $answer = Answer::query()->firstOrFail();
+        $this->assertNull($answer->author_name);
+        $this->assertSame('https://example.org/questions/66666#c1', $answer->source_url);
+        $this->assertTrue($answer->author_is_alias);
+    }
+
+    public function test_a_name_the_source_published_is_kept_only_when_asked_for(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'qa-name2-').'.json';
+        file_put_contents($file, json_encode([
+            'title' => 'كحول ٩٦ ولا ٧٠ في الخلطة؟',
+            'body' => 'سؤال عن نسبة الكحول المناسبة للخلط.',
+            'source_url' => 'https://example.org/questions/55555',
+            'licence' => 'cc-by-sa',
+            'wording' => 'paraphrase',
+            'answers' => [[
+                'author_name' => 'صاحب الإجابة',
+                'body' => 'إجابة منشورة بالاسم في المصدر نفسه.',
+                'source_url' => 'https://example.org/questions/55555#c1',
+            ]],
+        ], JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('qa:import', ['file' => $file, '--keep-names' => true])->assertExitCode(0);
+
+        $this->assertSame('صاحب الإجابة', Answer::query()->firstOrFail()->author_name);
+    }
+
+    public function test_the_note_keeps_what_was_left_out_without_naming_anyone(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'qa-note-').'.json';
+        file_put_contents($file, json_encode([
+            'title' => 'هل زيوت لوتس أحسن من غيرها؟',
+            'body' => 'سؤال عن زيوت لوتس ومقارنتها بغيره.',
+            'source_url' => 'https://example.org/questions/44444',
+            'licence' => 'all-rights-reserved',
+            'wording' => 'paraphrase',
+            'omitted' => [['author_name' => 'اسم حد', 'reason' => 'إعلان مورد اتشال.']],
+            'answers' => [['body' => 'إجابة معادة الصياغة بكلمات الموقع.']],
+        ], JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('qa:import', ['file' => $file])->assertExitCode(0);
+
+        $note = Question::query()->firstOrFail()->import_note;
+        $this->assertStringContainsString('إعلان مورد اتشال', $note);
+        $this->assertStringNotContainsString('اسم حد', $note);
+    }
+
+    public function test_an_imported_question_shows_its_source_on_the_page(): void
+    {
+        $this->artisan('qa:import', ['file' => base_path('database/data/qa/harvest-1.json'), '--batch' => 'harvest-1'])
+            ->assertExitCode(0);
+
+        $question = Question::query()->where('import_batch', 'harvest-1')->firstOrFail();
+        $answer = $question->answers()->firstOrFail();
+
+        $page = $this->get($question->url());
+        $page->assertOk();
+        $page->assertSee($question->source_url, false);
+        $page->assertSee($question->source_label);
+        $page->assertSee(__('qa.show.rewritten'));
+        $page->assertSee($answer->source_url, false);
+        $page->assertDontSee(__('qa.show.sample_notice'));
+        $this->assertNull($answer->author_name);
     }
 }

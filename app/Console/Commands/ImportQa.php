@@ -22,12 +22,17 @@ use Illuminate\Support\Str;
  *  - verbatim text is only accepted from a source whose licence allows reuse,
  *    because the site writes answers in its own words otherwise.
  *
+ * A commenter's name is not imported: the comment link already says who said
+ * it, and the person never agreed to appear on the site. --keep-names keeps a
+ * name that the source itself published, and the record's alias flag travels
+ * with it either way.
+ *
  * Re-running is safe: rows are matched on a key built from the source and the
  * text, so the same record updates instead of duplicating.
  */
 class ImportQa extends Command
 {
-    protected $signature = 'qa:import {file : JSON file of records} {--dry-run} {--batch=import} {--limit=0}';
+    protected $signature = 'qa:import {file : JSON file of records} {--dry-run} {--batch=import} {--limit=0} {--keep-names}';
 
     protected $description = 'Import questions and answers from a JSON corpus, idempotently';
 
@@ -178,6 +183,7 @@ class ImportQa extends Command
                             'body' => $answer['body'],
                             'author_name' => $answer['author_name'],
                             'author_role' => $answer['author_role'],
+                            'author_is_alias' => $answer['author_is_alias'],
                             'source_url' => $answer['source_url'] ?? $clean['source_url'],
                             'licence' => $answer['licence'] ?? $clean['licence'],
                             'wording' => $answer['wording'],
@@ -190,6 +196,7 @@ class ImportQa extends Command
                             'body' => $answer['body'],
                             'author_name' => $answer['author_name'],
                             'author_role' => $answer['author_role'],
+                            'author_is_alias' => $answer['author_is_alias'],
                             'source_url' => $answer['source_url'] ?? $clean['source_url'],
                             'licence' => $answer['licence'] ?? $clean['licence'],
                             'wording' => $answer['wording'],
@@ -287,9 +294,18 @@ class ImportQa extends Command
                 return null;
             }
 
+            // A commenter's name is not imported: the comment link already says
+            // who said it, and the person never agreed to be on the site. The
+            // record still carries whether that name was an alias, so a name
+            // kept in some future case cannot be rendered as a real one.
+            if (! $this->option('keep-names')) {
+                $author = '';
+            }
+
             $answers[] = [
                 'body' => $answerBody,
                 'author_name' => $author !== '' ? $author : null,
+                'author_is_alias' => (bool) ($answer['author_is_alias'] ?? false),
                 'author_role' => trim((string) ($answer['author_role'] ?? '')) ?: null,
                 'source_url' => trim((string) ($answer['source_url'] ?? '')) ?: null,
                 'licence' => $answerLicence,
@@ -331,7 +347,15 @@ class ImportQa extends Command
             $value = $record[$field] ?? null;
 
             if (is_array($value)) {
-                $value = implode(' | ', array_map(fn ($item) => is_array($item) ? implode(' ', array_map('strval', $item)) : (string) $item, $value));
+                // What was left out is kept as the reason alone: the person it
+                // came from is not named anywhere on the site.
+                $value = implode(' | ', array_map(function ($item) {
+                    if (is_array($item)) {
+                        return (string) ($item['reason'] ?? $item['note'] ?? '');
+                    }
+
+                    return (string) $item;
+                }, $value));
             }
 
             $value = trim((string) $value);
