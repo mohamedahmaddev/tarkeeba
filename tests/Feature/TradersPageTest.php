@@ -80,7 +80,7 @@ class TradersPageTest extends TestCase
         @unlink($file);
     }
 
-    public function test_a_directory_name_is_kept_off_the_public_page(): void
+    public function test_a_directory_name_shows_with_its_unverified_marking(): void
     {
         House::query()->create([
             'slug' => 'mhl-mn-aldlyl',
@@ -91,7 +91,10 @@ class TradersPageTest extends TestCase
             'source_url' => 'https://invest.albanknote.com/selling-wholesale-perfumes',
         ]);
 
-        $this->get('/traders')->assertDontSee('محل من الدليل');
+        $this->get('/traders')
+            ->assertSee('محل من الدليل')
+            ->assertSee(__('site.traders.source_web_unchecked'))
+            ->assertDontSee('chip-ok', false);
     }
 
     public function test_the_import_keeps_phone_numbers_and_prices_out(): void

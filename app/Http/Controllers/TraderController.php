@@ -11,8 +11,8 @@ class TraderController extends Controller
     {
         $traders = House::query()
             ->whereIn('kind', [House::KIND_SUPPLIER, House::KIND_SHOP])
-            ->where('is_verified', true)
             ->withCount('offers')
+            ->orderByDesc('is_verified')
             ->orderBy('name')
             ->get();
 
