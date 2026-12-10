@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\House;
 use App\Services\Slugger;
+use App\Support\PhonePriceGuard;
 use Illuminate\Console\Command;
 
 /**
@@ -358,14 +359,6 @@ class ImportTraders extends Command
 
     private function commercialOrPhone(string $text): ?string
     {
-        if (preg_match('/\+?\d[\d\s\-]{6,}/u', $text) === 1) {
-            return 'a phone number';
-        }
-
-        if (preg_match('/\d+\s*(جنيه|ج\.م|ريال|درهم|دولار|EGP|USD|AED)/iu', $text) === 1) {
-            return 'a price';
-        }
-
-        return null;
+        return app(PhonePriceGuard::class)->find($text);
     }
 }

@@ -7,6 +7,7 @@ use App\Models\AlcoholType;
 use App\Models\Answer;
 use App\Models\Comment;
 use App\Models\Question;
+use App\Support\PhonePriceGuard;
 use App\Models\Tag;
 use App\Models\User;
 use App\Services\QuestionDuplicates;
@@ -794,20 +795,7 @@ class ImportQa extends Command
      */
     private function unsafeOrCommercial(string $text): ?string
     {
-        if (preg_match('/(?:\+?20|0)\s?1[0125](?:\s?\d){8}/u', $text) === 1) {
-            return 'a phone number';
-        }
-
-        if (preg_match('/\d[\d.,]*\s*(?:جنيه|ج\.?\s?م|جنية|EGP)/iu', $text) === 1
-            || preg_match('/(?:جنيه|ج\.?\s?م)\s*\d/iu', $text) === 1) {
-            return 'a price';
-        }
-
-        if (preg_match('/(?:واتس\s?اب|واتساب|تواصل|كلمني|كلموني|رقم تليفون|رقم الموبايل|مس(?:ؤ|ئ)ول مبيعات|مندوب)/u', $text) === 1) {
-            return 'a supplier contact line';
-        }
-
-        return null;
+        return app(PhonePriceGuard::class)->find($text);
     }
 
     private function licenceAllowsReuse(string $licence): bool
