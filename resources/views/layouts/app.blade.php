@@ -54,18 +54,39 @@
             </span>
         </a>
 
+        @inject('settings', \App\Services\Settings::class)
         <nav class="nav">
             <a href="{{ route('questions.index') }}" class="{{ request()->routeIs('questions.*') ? 'active' : '' }}">{{ __('qa.nav.questions') }}</a>
+            @if ($settings->on('section_codes'))
             <a href="{{ route('codes.index') }}" class="{{ request()->routeIs('codes.*') ? 'active' : '' }}">{{ __('codes.nav') }}</a>
+            @endif
+            @if ($settings->on('section_formulas'))
             <a href="{{ route('formulas.index') }}" class="{{ request()->routeIs('formulas.*') ? 'active' : '' }}">{{ __('site.nav.formulas') }}</a>
+            @endif
+            @if ($settings->on('section_oils'))
             <a href="{{ route('oils.index') }}" class="{{ request()->routeIs('oils.*') ? 'active' : '' }}">{{ __('site.nav.oils') }}</a>
+            @endif
+            @if ($settings->on('section_alcohols'))
             <a href="{{ route('alcohols.index') }}" class="{{ request()->routeIs('alcohols.*') ? 'active' : '' }}">{{ __('site.nav.alcohols') }}</a>
+            @endif
+            @if ($settings->on('section_tips'))
             <a href="{{ route('tips.index') }}" class="{{ request()->routeIs('tips.*') ? 'active' : '' }}">{{ __('site.tips.title') }}</a>
+            @endif
+            @if ($settings->on('section_sections'))
             <a href="{{ route('sections.index') }}" class="{{ request()->routeIs('sections.*') ? 'active' : '' }}">{{ __('site.nav.sections') }}</a>
+            @endif
+            @if ($settings->on('section_houses'))
             <a href="{{ route('houses.index') }}" class="{{ request()->routeIs('houses.*') ? 'active' : '' }}">{{ __('site.nav.houses') }}</a>
+            @endif
+            @if ($settings->on('section_traders'))
             <a href="{{ route('traders.index') }}" class="{{ request()->routeIs('traders.*') ? 'active' : '' }}">{{ __('site.nav.traders') }}</a>
+            @endif
+            @if ($settings->on('section_tags'))
             <a href="{{ route('tags.index') }}" class="{{ request()->routeIs('tags.*') ? 'active' : '' }}">{{ __('qa.nav.tags') }}</a>
+            @endif
+            @if ($settings->on('section_people'))
             <a href="{{ route('people.index') }}" class="{{ request()->routeIs('people.*') ? 'active' : '' }}">{{ __('site.nav.people') }}</a>
+            @endif
             <button type="button" class="theme-toggle" data-theme-toggle
                     aria-label="{{ __('site.theme.toggle') }}" title="{{ __('site.theme.toggle') }}">
                 <span class="theme-icon-dark"><x-icon name="moon" :size="16" /></span>
@@ -114,11 +135,19 @@
             <div class="small">{{ $tagline }}</div>
         </div>
         <div class="row small">
+            @if ($settings->on('section_sections'))
             <a href="{{ route('sections.index') }}">{{ __('site.nav.sections') }}</a>
+            @endif
+            @if ($settings->on('section_formulas'))
             <a href="{{ route('formulas.index') }}">{{ __('site.nav.formulas') }}</a>
+            @endif
             <a href="{{ route('questions.index') }}">{{ __('qa.nav.questions') }}</a>
+            @if ($settings->on('section_tips'))
             <a href="{{ route('tips.index') }}">{{ __('site.tips.title') }}</a>
+            @endif
+            @if ($settings->on('section_people'))
             <a href="{{ route('people.index') }}">{{ __('site.nav.people') }}</a>
+            @endif
             <a href="{{ route('pages.areas') }}">مناطق العطور</a>
             <a href="{{ route('makers.index') }}">المحلات والتجار</a>
             <a href="{{ route('pages.rules') }}">{{ __('site.footer.rules') }}</a>

@@ -3,34 +3,37 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Setting;
+use App\Services\Settings;
+use App\Support\SiteSwitches;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class SettingController extends Controller
 {
-    public const SWITCHES = [
-        'views_oils' => 'عدد المشاهدات في صفحة الزيت',
-        'views_houses' => 'عدد المشاهدات في صفحة بيت العطور',
-        'views_makers' => 'عدد المشاهدات في صفحة المحل',
-    ];
+    public function __construct(private readonly Settings $settings) {}
 
     public function index(): View
     {
-        return view('admin.settings', [
-            'switches' => collect(self::SWITCHES)->map(fn ($label, $key) => [
+        $values = $this->settings->values();
+        $groups = [];
+
+        foreach (SiteSwitches::groups() as $title => $switches) {
+            $groups[$title] = collect($switches)->map(fn (array $definition, string $key) => [
                 'key' => $key,
-                'label' => $label,
-                'on' => Setting::flag($key),
-            ])->values(),
-        ]);
+                'label' => $definition['label'],
+                'on' => $values[$key] ?? $definition['default'],
+                'default' => $definition['default'],
+            ])->values();
+        }
+
+        return view('admin.settings', ['groups' => $groups]);
     }
 
     public function update(Request $request): RedirectResponse
     {
-        foreach (array_keys(self::SWITCHES) as $key) {
-            Setting::setFlag($key, $request->boolean($key));
+        foreach (array_keys(SiteSwitches::all()) as $key) {
+            $this->settings->set($key, $request->boolean($key));
         }
 
         return redirect()->route('admin.settings.index')->with('status', 'اتحفظ.');

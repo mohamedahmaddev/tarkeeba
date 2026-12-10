@@ -2,6 +2,8 @@
 
 @section('title', $house->displayName())
 
+@inject('settings', \App\Services\Settings::class)
+
 @section('content')
 <nav class="small muted"><a href="{{ route('houses.index') }}">{{ __('site.house.plural') }}</a></nav>
 
@@ -15,7 +17,7 @@
             <div class="row">
                 @if ($house->is_verified)<span class="chip chip-ok">{{ __('site.house.verified') }}</span>@endif
                 @if ($house->country)<span class="chip">{{ $house->country }}</span>@endif
-                @if ($house->kindLabel())<span class="chip chip-soft">{{ $house->kindLabel() }}</span>@endif
+                @if ($settings->on('house_kind_labels') && $house->kindLabel())<span class="chip chip-soft">{{ $house->kindLabel() }}</span>@endif
                 @if ($house->website)
                     <a class="chip" href="{{ $house->website }}" target="_blank" rel="nofollow noopener">{{ __('site.house.website') }} ↗</a>
                 @endif

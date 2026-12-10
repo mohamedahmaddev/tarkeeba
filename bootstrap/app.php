@@ -21,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
             'not-banned' => \App\Http\Middleware\EnsureUserIsNotBanned::class,
+            'section' => \App\Http\Middleware\EnsureSectionVisible::class,
         ]);
 
         $middleware->redirectGuestsTo(fn () => route('login'));

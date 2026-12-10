@@ -80,7 +80,7 @@ class TradersPageTest extends TestCase
         @unlink($file);
     }
 
-    public function test_a_directory_name_shows_without_a_badge_but_under_the_note(): void
+    public function test_a_directory_name_shows_without_a_badge(): void
     {
         House::query()->create([
             'slug' => 'mhl-mn-aldlyl',
@@ -93,7 +93,6 @@ class TradersPageTest extends TestCase
 
         $this->get('/traders')
             ->assertSee('محل من الدليل')
-            ->assertSee(__('site.traders.directory_note'))
             ->assertDontSee(__('site.traders.source_web_unchecked'))
             ->assertDontSee('chip-ok', false);
     }

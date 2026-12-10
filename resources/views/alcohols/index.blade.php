@@ -10,10 +10,13 @@
     </div>
 </div>
 
-<div class="notice notice-danger" role="note">
-    <x-icon name="alert" :size="16" />
-    <span>{{ __('site.alcohol.safety_line') }}</span>
-</div>
+@inject('settings', \App\Services\Settings::class)
+@if ($settings->on('alcohol_safety_line'))
+    <div class="notice notice-danger" role="note">
+        <x-icon name="alert" :size="16" />
+        <span>{{ __('site.alcohol.safety_line') }}</span>
+    </div>
+@endif
 
 <div class="grid grid-2 mt-4">
     @foreach ($types as $type)

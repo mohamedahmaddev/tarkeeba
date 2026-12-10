@@ -14,6 +14,8 @@
             <a class="btn btn-plain" href="{{ route('formulas.index') }}">{{ __('site.home.cta_browse') }}</a>
         </div>
 
+        @inject('settings', \App\Services\Settings::class)
+        @if ($settings->on('home_stats'))
         <div class="stats">
             <div class="stat"><b>{{ number_format($stats['questions']) }}</b><span>{{ __('qa.index.stat_questions') }}</span></div>
             <div class="stat"><b>{{ number_format($stats['answers']) }}</b><span>{{ __('qa.index.stat_answers') }}</span></div>
@@ -22,6 +24,7 @@
             <div class="stat"><b>{{ number_format($stats['contributors']) }}</b><span>{{ __('site.home.stats_contributors') }}</span></div>
             <div class="stat"><b>{{ number_format($stats['reviews']) }}</b><span>{{ __('site.home.stats_reviews') }}</span></div>
         </div>
+        @endif
     </div>
 
     <aside class="hero-aside">

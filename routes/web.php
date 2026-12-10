@@ -48,20 +48,20 @@ Route::get('/en/{path?}', EnglishPathController::class)->where('path', '.*')->na
 
 Route::get('/questions', [QuestionController::class, 'index'])->name('questions.index');
 Route::get('/questions/{question}', [QuestionController::class, 'show'])->name('questions.show');
-Route::get('/tags', [TagController::class, 'index'])->name('tags.index');
+Route::get('/tags', [TagController::class, 'index'])->name('tags.index')->middleware('section:section_tags');
 Route::get('/tags/{tag}', [TagController::class, 'show'])->name('tags.show');
 
-Route::get('/sections', [SectionController::class, 'index'])->name('sections.index');
+Route::get('/sections', [SectionController::class, 'index'])->name('sections.index')->middleware('section:section_sections');
 Route::get('/sections/{slug}', [SectionController::class, 'show'])->name('sections.show');
 
-Route::get('/oils', [OilController::class, 'index'])->name('oils.index');
-Route::get('/alcohols', [\App\Http\Controllers\AlcoholController::class, 'index'])->name('alcohols.index');
-Route::get('/tips', [\App\Http\Controllers\TipController::class, 'index'])->name('tips.index');
+Route::get('/oils', [OilController::class, 'index'])->name('oils.index')->middleware('section:section_oils');
+Route::get('/alcohols', [\App\Http\Controllers\AlcoholController::class, 'index'])->name('alcohols.index')->middleware('section:section_alcohols');
+Route::get('/tips', [\App\Http\Controllers\TipController::class, 'index'])->name('tips.index')->middleware('section:section_tips');
 Route::get('/alcohols/brand/{slug}', [\App\Http\Controllers\AlcoholController::class, 'brand'])->name('alcohols.brand');
 Route::get('/alcohols/type/{slug}', [\App\Http\Controllers\AlcoholController::class, 'type'])->name('alcohols.type');
 Route::get('/oils/{slug}', [OilController::class, 'show'])->name('oils.show');
 
-Route::get('/formulas', [FormulaController::class, 'index'])->name('formulas.index');
+Route::get('/formulas', [FormulaController::class, 'index'])->name('formulas.index')->middleware('section:section_formulas');
 Route::get('/formulas/{formula}', [FormulaController::class, 'show'])->name('formulas.show');
 Route::get('/formulas/{formula}/batches/{batchSlug}', [BatchController::class, 'show'])->scopeBindings()->name('batches.show');
 
@@ -71,16 +71,16 @@ Route::get('/experiments/{experiment}', [ExperimentController::class, 'show'])->
 Route::get('/lookup/oils', [LookupController::class, 'oils'])->middleware('throttle:search')->name('lookup.oils');
 Route::get('/lookup/offers', [LookupController::class, 'offers'])->middleware('throttle:search')->name('lookup.offers');
 
-Route::get('/houses', [HouseController::class, 'index'])->name('houses.index');
+Route::get('/houses', [HouseController::class, 'index'])->name('houses.index')->middleware('section:section_houses');
 Route::get('/houses/{slug}', [HouseController::class, 'show'])->name('houses.show');
 
-Route::get('/traders', [TraderController::class, 'index'])->name('traders.index');
+Route::get('/traders', [TraderController::class, 'index'])->name('traders.index')->middleware('section:section_traders');
 Route::redirect('/shops', '/traders');
-Route::get('/codes', [\App\Http\Controllers\CodeController::class, 'index'])->name('codes.index');
+Route::get('/codes', [\App\Http\Controllers\CodeController::class, 'index'])->name('codes.index')->middleware('section:section_codes');
 Route::get('/codes/{code}', [\App\Http\Controllers\CodeController::class, 'show'])->name('codes.show');
 Route::get('/guide/troubleshooting', [\App\Http\Controllers\GuideController::class, 'troubleshooting'])->name('guide.troubleshooting');
 
-Route::get('/people', [PersonController::class, 'index'])->name('people.index');
+Route::get('/people', [PersonController::class, 'index'])->name('people.index')->middleware('section:section_people');
 Route::get('/people/{user:username}', [PersonController::class, 'show'])->name('people.show');
 
 Route::get('/search', [SearchController::class, 'index'])->middleware('throttle:search')->name('search.index');

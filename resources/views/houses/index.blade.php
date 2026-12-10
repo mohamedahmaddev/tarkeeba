@@ -2,6 +2,8 @@
 
 @section('title', __('site.house.plural'))
 
+@inject('settings', \App\Services\Settings::class)
+
 @section('content')
 <div class="row-between">
     <h1>{{ __('site.house.plural') }}</h1>
@@ -20,7 +22,7 @@
             <div class="small muted">{{ $house->country }}</div>
             <div class="row mt-2">
                 <span class="chip">{{ $house->offers_count }} {{ __('site.oil.offers_count') }}</span>
-                @if ($house->kindLabel())<span class="chip chip-soft">{{ $house->kindLabel() }}</span>@endif
+                @if ($settings->on('house_kind_labels') && $house->kindLabel())<span class="chip chip-soft">{{ $house->kindLabel() }}</span>@endif
             </div>
         </a>
     @empty

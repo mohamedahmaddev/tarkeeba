@@ -1,0 +1,70 @@
+<?php
+
+namespace App\Support;
+
+/**
+ * Every display element the admin can turn on or off, in one place.
+ *
+ * Nothing visible is decided in a view: a view asks Settings whether a switch
+ * is on, and the switch lives here with its default. Adding a new visible
+ * element means adding it here, not editing a blade file.
+ */
+class SiteSwitches
+{
+    /**
+     * @return array<string, array<string, array{label: string, default: bool}>>
+     */
+    public static function groups(): array
+    {
+        return [
+            'صفحة التجار والمحلات' => [
+                'traders_note' => ['label' => 'السطر اللي فوق: بعض السجلات من أدلة تجار وممكن تكون قديمة', 'default' => false],
+                'traders_verified_badge' => ['label' => 'شيب «متحقق» على السجلات اللي اتأكدنا منها', 'default' => true],
+                'traders_source_chip' => ['label' => 'شيب المصدر (من دليل عام / من كلام الجروب) مع لينك المنشور', 'default' => true],
+                'traders_stocks' => ['label' => 'سطر «بيوفّر» اللي بيقول التاجر بيبيع إيه', 'default' => true],
+                'traders_area' => ['label' => 'شيب المنطقة أو المحافظة', 'default' => true],
+                'traders_description' => ['label' => 'النبذة القصيرة تحت اسم التاجر', 'default' => true],
+            ],
+            'أقسام الموقع' => [
+                'section_traders' => ['label' => 'قسم التجار والمحلات (اللينك في القائمة والصفحة)', 'default' => true],
+                'section_formulas' => ['label' => 'قسم التركيبات', 'default' => true],
+                'section_houses' => ['label' => 'قسم بيوت العطور', 'default' => true],
+                'section_tips' => ['label' => 'قسم النصائح', 'default' => true],
+                'section_codes' => ['label' => 'قسم أكواد العطور', 'default' => true],
+                'section_alcohols' => ['label' => 'قسم الكحول', 'default' => true],
+                'section_oils' => ['label' => 'قسم الزيوت', 'default' => true],
+                'section_sections' => ['label' => 'قسم الأقسام', 'default' => true],
+                'section_tags' => ['label' => 'قسم الوسوم', 'default' => true],
+                'section_people' => ['label' => 'قسم المساهمين', 'default' => true],
+            ],
+            'بلوكات نصية في الصفحات' => [
+                'alcohol_safety_line' => ['label' => 'سطر تحذير المذيبات فوق قايمة الكحول', 'default' => true],
+                'home_stats' => ['label' => 'أرقام الموقع في الصفحة الرئيسية', 'default' => true],
+                'house_kind_labels' => ['label' => 'شيب نوع البيت (بيت زيوت / شركة مركبات / محل / مورد)', 'default' => true],
+            ],
+        ];
+    }
+
+    /** @return array<string, array{label: string, default: bool}> */
+    public static function all(): array
+    {
+        $flat = [];
+
+        foreach (self::groups() as $switches) {
+            $flat += $switches;
+        }
+
+        return $flat;
+    }
+
+    /** @return array<string, array{label: string, default: bool}> */
+    public static function group(string $title): array
+    {
+        return self::groups()[$title] ?? [];
+    }
+
+    public static function default(string $key): bool
+    {
+        return self::all()[$key]['default'] ?? true;
+    }
+}
