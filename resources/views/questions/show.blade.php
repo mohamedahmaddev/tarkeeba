@@ -77,6 +77,8 @@
                 </p>
             @endif
 
+            @include('partials.report-button', ['type' => 'question', 'id' => $question->id])
+
             @if ($question->wording === 'quoted')
                 <div class="notice notice-soft" dir="auto">
                     <x-icon name="message" :size="15" />
@@ -203,6 +205,8 @@
                             @endauth
                         </div>
                     </div>
+
+                    @include('partials.report-button', ['type' => 'answer', 'id' => $answer->id])
 
                     <x-comments :commentable="$answer" :comments="$answer->comments" />
                 </div>

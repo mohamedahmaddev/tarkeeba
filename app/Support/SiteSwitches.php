@@ -37,6 +37,9 @@ class SiteSwitches
                 'section_tags' => ['label' => 'قسم الوسوم', 'default' => true],
                 'section_people' => ['label' => 'قسم المساهمين', 'default' => true],
             ],
+            'أزرار العضو' => [
+                'report_button' => ['label' => 'زر «فيه حاجة مش مظبوطة؟» في صفحة السؤال والإجابات', 'default' => true],
+            ],
             'بلوكات نصية في الصفحات' => [
                 'alcohol_safety_line' => ['label' => 'سطر تحذير المذيبات فوق قايمة الكحول', 'default' => true],
                 'home_stats' => ['label' => 'أرقام الموقع في الصفحة الرئيسية', 'default' => true],

@@ -6,8 +6,10 @@ use App\Models\AlcoholBrand;
 use App\Models\AlcoholType;
 use App\Models\Batch;
 use App\Models\Formula;
+use App\Models\Answer;
 use App\Models\Oil;
 use App\Models\OilOffer;
+use App\Models\Question;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -19,6 +21,8 @@ class ReviewTarget
     {
         return match ($type) {
             'formula' => Formula::query()->findOrFail($id),
+            'question' => Question::query()->findOrFail($id),
+            'answer' => Answer::query()->findOrFail($id),
             'batch' => Batch::query()->findOrFail($id),
             'oil' => Oil::query()->findOrFail($id),
             'offer' => OilOffer::query()->findOrFail($id),

@@ -13,14 +13,25 @@ class ReportController extends Controller
     {
         $target = ReviewTarget::resolve($type, $id);
 
-        Report::query()->create([
-            'user_id' => $request->user()->id,
-            'reportable_type' => $target->getMorphClass(),
-            'reportable_id' => $target->getKey(),
-            'reason' => $request->validated('reason'),
-            'details' => $request->validated('details'),
-        ]);
+        // One member, one open report per item: a second press is the same
+        // complaint, not a new one, and the queue should not fill with it.
+        $alreadyOpen = Report::query()
+            ->where('user_id', $request->user()->id)
+            ->where('reportable_type', $target->getMorphClass())
+            ->where('reportable_id', $target->getKey())
+            ->where('status', Report::STATUS_OPEN)
+            ->exists();
 
-        return back()->with('status', __('site.report.sent'));
+        if (! $alreadyOpen) {
+            Report::query()->create([
+                'user_id' => $request->user()->id,
+                'reportable_type' => $target->getMorphClass(),
+                'reportable_id' => $target->getKey(),
+                'reason' => $request->validated('reason'),
+                'details' => $request->validated('details'),
+            ]);
+        }
+
+        return back()->with('status', __('site.report.thanks'));
     }
 }

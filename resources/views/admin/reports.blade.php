@@ -13,6 +13,7 @@
     <table class="table">
         <thead>
             <tr>
+                <th>{{ __('site.report.item') }}</th>
                 <th>{{ __('site.report.reason') }}</th>
                 <th>{{ __('site.report.details') }}</th>
                 <th>{{ __('site.admin.users') }}</th>
@@ -21,7 +22,19 @@
         </thead>
         <tbody>
             @forelse ($reports as $report)
+                @php($item = $report->reportable)
                 <tr>
+                    <td class="small">
+                        @if ($item === null)
+                            <span class="muted">—</span>
+                        @elseif ($item instanceof \App\Models\Answer)
+                            <a href="{{ $item->url() }}">{{ __('site.report.answer_on') }}: {{ \Illuminate\Support\Str::limit($item->question?->title ?? '#'.$item->getKey(), 60) }}</a>
+                        @elseif (method_exists($item, 'url'))
+                            <a href="{{ $item->url() }}">{{ \Illuminate\Support\Str::limit($item->title ?? $item->name ?? '#'.$item->getKey(), 60) }}</a>
+                        @else
+                            {{ \Illuminate\Support\Str::limit($item->title ?? $item->name ?? '#'.$item->getKey(), 60) }}
+                        @endif
+                    </td>
                     <td class="small">{{ __('site.report.reasons.'.$report->reason) }}</td>
                     <td class="small muted">{{ \Illuminate\Support\Str::limit($report->details, 120) }}</td>
                     <td class="small">{{ $report->user?->name }}</td>
