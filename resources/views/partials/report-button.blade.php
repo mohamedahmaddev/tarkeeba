@@ -11,7 +11,7 @@
                 @csrf
                 <label class="small" for="report-reason-{{ $type }}-{{ $id }}">{{ __('site.report.reason') }}</label>
                 <select id="report-reason-{{ $type }}-{{ $id }}" name="reason" required>
-                    @foreach (__('site.report.reasons') as $reasonKey => $reasonLabel)
+                    @foreach (collect(__('site.report.reasons'))->except('description') as $reasonKey => $reasonLabel)
                         <option value="{{ $reasonKey }}">{{ $reasonLabel }}</option>
                     @endforeach
                 </select>

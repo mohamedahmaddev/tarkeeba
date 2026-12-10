@@ -39,6 +39,7 @@ class SiteSwitches
             ],
             'أزرار العضو' => [
                 'report_button' => ['label' => 'زر «فيه حاجة مش مظبوطة؟» في صفحة السؤال والإجابات', 'default' => true],
+                'oil_description_form' => ['label' => 'زر «أضف وصف» على صفحة الزيت اللي وصفها لسه مش مكتوب', 'default' => true],
             ],
             'بلوكات نصية في الصفحات' => [
                 'alcohol_safety_line' => ['label' => 'سطر تحذير المذيبات فوق قايمة الكحول', 'default' => true],

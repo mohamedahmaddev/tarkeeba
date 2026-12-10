@@ -44,6 +44,11 @@
     @endif
     @if ($oil->description)
         <p class="prose mt-2" dir="auto">{{ $oil->description }}</p>
+    @else
+        @push('head')
+            <meta name="robots" content="noindex,follow">
+        @endpush
+        @include('partials.oil-blank', ['oil' => $oil])
     @endif
 </div>
 

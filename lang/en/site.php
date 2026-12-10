@@ -156,6 +156,13 @@ return [
         'currency' => 'Currency',
         'url' => 'Product link',
         'offer_notes' => 'Notes about this offer',
+        'blank' => [
+            'title' => 'The description is not written yet',
+            'body' => 'This page holds the name and nothing more. What the row itself tells us is above, and we are not going to describe a smell nobody here has smelled.',
+            'original' => 'The original this blend follows',
+            'hint' => 'If you have worked with this oil, write two lines: what it smells like and how it behaves in a blend. It goes to review first.',
+            'submit' => 'Send the description for review',
+        ],
         'same_family' => 'Oils in the same family',
         'same_family_hint' => 'Our family grouping comes from the scent description. It does not mean one oil substitutes for another. Try it on a small batch first.',
         'used_in' => 'Formulas using this oil',
@@ -376,6 +383,7 @@ return [
             'wrong' => 'Dangerous or misleading information',
             'copyright' => 'Copyright',
             'other' => 'Something else',
+            'description' => 'A suggested description',
         ],
     ],
     'errors' => [
