@@ -24,6 +24,18 @@ class ImportTraders extends Command
 
     protected $description = 'Import shops and raw-material suppliers, each with the link it came from';
 
+    /**
+     * Domains the traders directory lists that no longer answer. A dead site
+     * is dropped rather than published, and it no longer counts as proof that
+     * the record is live. Checked with curl on 10 Dec 2026.
+     *
+     * @var array<int, string>
+     */
+    private const DEAD_WEBSITES = [
+        'shamperfeme.com',
+        'hashem-brothers.com',
+    ];
+
     /** @var array<int, string> */
     private array $problems = [];
 
@@ -82,6 +94,13 @@ class ImportTraders extends Command
             if ($existing !== null) {
                 $dirty = false;
 
+                if (! empty($clean['_clear_website']) && $existing->website !== null) {
+                    $existing->website = null;
+                    $dirty = true;
+                }
+
+                unset($clean['_clear_website']);
+
                 foreach ($clean as $field => $value) {
                     if ($value !== null && $existing->{$field} !== $value) {
                         $existing->{$field} = $value;
@@ -103,6 +122,8 @@ class ImportTraders extends Command
 
                 continue;
             }
+
+            unset($clean['_clear_website']);
 
             if (! $dry) {
                 House::query()->create($clean + ['slug' => $slugger->unique($clean['name'], House::class)]);
@@ -248,6 +269,16 @@ class ImportTraders extends Command
         $website = trim((string) ($record['website'] ?? ''));
         $verification = mb_strtolower(trim((string) ($record['verification'] ?? '')));
 
+        $clearWebsite = false;
+
+        foreach (self::DEAD_WEBSITES as $dead) {
+            if ($website !== '' && str_contains($website, $dead)) {
+                $this->problems[] = "record {$index}: {$dead} no longer answers, so its website was dropped";
+                $website = '';
+                $clearWebsite = true;
+            }
+        }
+
         $clean = [
             'name' => $name,
             'kind' => $kind,
@@ -258,6 +289,10 @@ class ImportTraders extends Command
 
         if ($website !== '') {
             $clean['website'] = $website;
+        }
+
+        if ($clearWebsite) {
+            $clean['_clear_website'] = true;
         }
 
         $fields = [

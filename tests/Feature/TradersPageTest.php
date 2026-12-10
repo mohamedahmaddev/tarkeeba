@@ -97,6 +97,28 @@ class TradersPageTest extends TestCase
             ->assertDontSee('chip-ok', false);
     }
 
+    public function test_a_supplier_whose_website_is_dead_is_not_published_as_verified(): void
+    {
+        $path = tempnam(sys_get_temp_dir(), 'traders').'.csv';
+
+        file_put_contents($path, implode("\n", [
+            'الاسم,النوع,بيبيع إيه,المنطقة/المحافظة,العنوان,موقع,لينك المصدر,نوع المصدر,التحقق,ملاحظات',
+            'شركة شام,مورد مواد خام,زيوت عطرية,,,https://shamperfeme.com,https://example.com/dir,دليل تجار (albanknote),directory,',
+            'شركة سقارة,مورد مواد خام,زيوت عطرية,,,https://sakkaraessentialoil.com,https://example.com/dir,دليل تجار (albanknote),directory,',
+        ]));
+
+        $this->artisan('traders:import', ['file' => $path])->assertSuccessful();
+
+        $sham = House::query()->where('name', 'شركة شام')->firstOrFail();
+        $this->assertFalse($sham->is_verified);
+        $this->assertNull($sham->website);
+
+        // A site that answers still counts.
+        $sakkara = House::query()->where('name', 'شركة سقارة')->firstOrFail();
+        $this->assertTrue($sakkara->is_verified);
+        $this->assertSame('https://sakkaraessentialoil.com', $sakkara->website);
+    }
+
     public function test_the_import_keeps_phone_numbers_and_prices_out(): void
     {
         $file = tempnam(sys_get_temp_dir(), 'traders').'.json';
