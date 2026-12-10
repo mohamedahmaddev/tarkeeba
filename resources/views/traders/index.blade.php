@@ -35,7 +35,7 @@
 
                 <div class="row mt-2">
                     @if ($trader->source_url)
-                        <span class="chip chip-soft">{{ __('site.traders.source') }}</span>
+                        <span class="chip chip-soft">{{ $trader->source_kind === \App\Models\House::SOURCE_GROUP ? __('site.traders.source') : __('site.traders.source_web') }}</span>
                         <a class="small" href="{{ $trader->source_url }}" target="_blank" rel="nofollow noopener">{{ __('site.traders.source_link') }}</a>
                     @endif
                     <a class="small" href="{{ $trader->url() }}">{{ __('site.traders.open_page', ['name' => $trader->displayName()]) }}</a>

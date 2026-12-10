@@ -18,6 +18,8 @@ class TradersPageTest extends TestCase
             'kind' => House::KIND_SUPPLIER,
             'area' => 'العباسية',
             'stocks' => 'كحول 96، كحول 70',
+            'is_verified' => true,
+            'source_kind' => House::SOURCE_GROUP,
             'source_url' => 'https://www.facebook.com/groups/658672759525736/posts/1449503920442612',
         ]);
 
@@ -42,9 +44,54 @@ class TradersPageTest extends TestCase
             'slug' => 'mward-zywt',
             'name' => 'مورد زيوت',
             'kind' => House::KIND_SUPPLIER,
+            'is_verified' => true,
+            'source_kind' => House::SOURCE_WEB,
+            'source_url' => 'https://example.com/listing',
         ]);
 
-        $this->get('/traders')->assertSee(__('site.house.kind.supplier'));
+        $this->get('/traders')
+            ->assertSee(__('site.house.kind.supplier'))
+            ->assertSee(__('site.traders.source_web'));
+    }
+
+    public function test_two_shops_from_one_directory_page_both_land(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'traders').'.json';
+
+        file_put_contents($file, json_encode(['records' => [
+            [
+                'name' => 'محل أول',
+                'kind' => 'shop',
+                'area' => 'العتبة',
+                'source_url' => 'https://invest.albanknote.com/selling-wholesale-perfumes',
+            ],
+            [
+                'name' => 'محل تاني',
+                'kind' => 'shop',
+                'area' => 'الموسكي',
+                'source_url' => 'https://invest.albanknote.com/selling-wholesale-perfumes',
+            ],
+        ]], JSON_UNESCAPED_UNICODE));
+
+        $this->artisan('traders:import', ['file' => $file])->assertSuccessful();
+
+        $this->assertSame(2, House::query()->where('kind', House::KIND_SHOP)->count());
+
+        @unlink($file);
+    }
+
+    public function test_a_directory_name_is_kept_off_the_public_page(): void
+    {
+        House::query()->create([
+            'slug' => 'mhl-mn-aldlyl',
+            'name' => 'محل من الدليل',
+            'kind' => House::KIND_SHOP,
+            'area' => 'شبرا',
+            'is_verified' => false,
+            'source_url' => 'https://invest.albanknote.com/selling-wholesale-perfumes',
+        ]);
+
+        $this->get('/traders')->assertDontSee('محل من الدليل');
     }
 
     public function test_the_import_keeps_phone_numbers_and_prices_out(): void

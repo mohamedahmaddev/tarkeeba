@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['slug', 'name', 'name_en', 'kind', 'country', 'area', 'stocks', 'website', 'description', 'source_note', 'source_url', 'is_verified', 'created_by'])]
+#[Fillable(['slug', 'name', 'name_en', 'kind', 'country', 'area', 'address', 'stocks', 'website', 'description', 'source_note', 'source_url', 'source_kind', 'is_verified', 'created_by'])]
 class House extends Model
 {
     public const KIND_CLONE = 'clone_house';
@@ -16,6 +16,12 @@ class House extends Model
     public const KIND_SHOP = 'shop';
 
     public const KIND_SUPPLIER = 'supplier';
+
+    /** The record came from a post in the members' group. */
+    public const SOURCE_GROUP = 'group';
+
+    /** The record came from a public web listing or the shop's own page. */
+    public const SOURCE_WEB = 'web';
 
     public const KIND_UNCLEAR = 'unclear';
 

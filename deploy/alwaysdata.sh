@@ -92,6 +92,16 @@ for file in database/data/qa/*.json; do
   php artisan qa:import "$file" --batch="$(basename "$file" .json)"
 done
 
+echo "== step: traders"
+# Shops and raw-material suppliers. A directory listing is stored unverified
+# and stays off the public page until an admin marks it; the import is
+# idempotent, so a deploy that changes nothing reports "unchanged".
+for file in database/data/traders/*; do
+  [ -f "$file" ] || continue
+  echo "-- $(basename "$file")"
+  php artisan traders:import "$file"
+done
+
 echo "== step: tips"
 # Run again after the import so a tip that came out of a thread links to it.
 php artisan db:seed --class="Database\Seeders\TipsSeeder" --force

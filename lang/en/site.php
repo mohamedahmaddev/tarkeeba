@@ -172,6 +172,7 @@ return [
         'shops' => 'Shops',
         'stocks' => 'Stocks',
         'source' => 'From the group',
+        'source_web' => 'From a public web listing',
         'source_link' => 'The post',
         'open_page' => ':name page',
         'empty' => 'Nobody is listed here yet. Real posts from the group will be added with their link.',

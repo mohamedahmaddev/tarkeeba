@@ -7,19 +7,22 @@ use App\Services\Slugger;
 use Illuminate\Console\Command;
 
 /**
- * Import shops and raw-material suppliers the group talks about.
+ * Import shops and raw-material suppliers, either from a group batch or from
+ * a harvest of public web listings (JSON or CSV).
  *
- * Three rules are enforced rather than trusted to the file:
- *  - every record carries the post it came from, so the claim can be checked;
- *  - a record the harvester could not read without joining the group is refused,
- *    because we only publish what was actually public;
- *  - no phone numbers and no prices, since the site does not carry either.
+ * Four rules are enforced rather than trusted to the file:
+ *  - every record carries the link it came from, so the claim can be checked;
+ *  - a record the harvester could not read without joining the group is refused;
+ *  - no phone numbers and no prices, since the site does not carry either;
+ *  - a record is only published when it was seen live or has its own website.
+ *    Directory names and addresses are stored unverified for the admin, never
+ *    put on the public page, so nobody drives to a shop that closed.
  */
 class ImportTraders extends Command
 {
-    protected $signature = 'traders:import {file : JSON file of trader records} {--dry-run} {--batch=traders}';
+    protected $signature = 'traders:import {file : JSON or CSV file of trader records} {--dry-run} {--batch=traders}';
 
-    protected $description = 'Import shops and raw-material suppliers from group posts, each with its post link';
+    protected $description = 'Import shops and raw-material suppliers, each with the link it came from';
 
     /** @var array<int, string> */
     private array $problems = [];
@@ -32,6 +35,10 @@ class ImportTraders extends Command
 
     private int $skipped = 0;
 
+    private int $published = 0;
+
+    private int $unverified = 0;
+
     public function handle(Slugger $slugger): int
     {
         $path = (string) $this->argument('file');
@@ -42,10 +49,9 @@ class ImportTraders extends Command
             return self::FAILURE;
         }
 
-        $decoded = json_decode((string) file_get_contents($path), true);
-        $records = is_array($decoded) ? ($decoded['records'] ?? $decoded) : [];
+        $records = $this->load($path);
 
-        if (! is_array($records) || $records === []) {
+        if ($records === []) {
             $this->error('No records in the file.');
 
             return self::FAILURE;
@@ -62,8 +68,16 @@ class ImportTraders extends Command
                 continue;
             }
 
-            $existing = House::query()->where('source_url', $clean['source_url'])->first()
-                ?? House::query()->where('name', $clean['name'])->first();
+            $clean['is_verified'] ? $this->published++ : $this->unverified++;
+
+            // A directory page lists many shops under one link, so the name is
+            // the identity and the link is only the evidence.
+            $existing = House::query()
+                ->where('name', $clean['name'])
+                ->when(! empty($clean['area']), fn ($query) => $query->where(
+                    fn ($inner) => $inner->where('area', $clean['area'])->orWhereNull('area')
+                ))
+                ->first();
 
             if ($existing !== null) {
                 $dirty = false;
@@ -103,6 +117,8 @@ class ImportTraders extends Command
             ['traders updated', $this->updated],
             ['traders unchanged', $this->unchanged],
             ['traders skipped', $this->skipped],
+            ['published (live or own website)', $this->published],
+            ['kept unverified for the admin', $this->unverified],
         ]);
 
         foreach (array_slice($this->problems, 0, 10) as $problem) {
@@ -117,7 +133,79 @@ class ImportTraders extends Command
     }
 
     /**
-     * @return array<string, string>|null
+     * @return array<int, array<string, mixed>>
+     */
+    private function load(string $path): array
+    {
+        if (str_ends_with(mb_strtolower($path), '.csv')) {
+            return $this->loadCsv($path);
+        }
+
+        $decoded = json_decode((string) file_get_contents($path), true);
+
+        return is_array($decoded) ? ($decoded['records'] ?? $decoded) : [];
+    }
+
+    /**
+     * The harvest writes Arabic headers, so the columns are mapped by name.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function loadCsv(string $path): array
+    {
+        $handle = fopen($path, 'r');
+
+        if ($handle === false) {
+            return [];
+        }
+
+        $header = fgetcsv($handle);
+
+        if ($header === false) {
+            fclose($handle);
+
+            return [];
+        }
+
+        // The harvest writes a UTF-8 BOM before the first header cell.
+        $header = array_map(fn ($cell) => trim(str_replace("\u{FEFF}", '', (string) $cell)), $header);
+
+        $columns = [
+            'الاسم' => 'name',
+            'النوع' => 'kind',
+            'بيبيع إيه' => 'stocks',
+            'المنطقة/المحافظة' => 'area',
+            'العنوان' => 'address',
+            'موقع' => 'website',
+            'لينك المصدر' => 'source_url',
+            'نوع المصدر' => 'source_label',
+            'التحقق' => 'verification',
+            'ملاحظات' => 'notes',
+        ];
+
+        $records = [];
+
+        while (($row = fgetcsv($handle)) !== false) {
+            $record = [];
+
+            foreach ($header as $position => $title) {
+                $key = $columns[$title] ?? null;
+
+                if ($key !== null) {
+                    $record[$key] = trim((string) ($row[$position] ?? ''));
+                }
+            }
+
+            $records[] = $record;
+        }
+
+        fclose($handle);
+
+        return $records;
+    }
+
+    /**
+     * @return array<string, mixed>|null
      */
     private function clean(mixed $record, int $index): ?array
     {
@@ -144,27 +232,49 @@ class ImportTraders extends Command
         $sourceUrl = trim((string) ($record['source_url'] ?? ''));
 
         if (! preg_match('#^https://#i', $sourceUrl)) {
-            $this->problems[] = "record {$index}: no https post link, so the claim cannot be checked";
+            $this->problems[] = "record {$index}: no https source link, so the claim cannot be checked";
 
             return null;
         }
 
-        $kind = (string) ($record['kind'] ?? House::KIND_SUPPLIER);
+        $kind = $this->kindOf((string) ($record['kind'] ?? ''));
 
-        if (! in_array($kind, [House::KIND_SUPPLIER, House::KIND_SHOP], true)) {
-            $this->problems[] = "record {$index}: kind «{$kind}» is neither a supplier nor a shop";
+        if ($kind === null) {
+            $this->problems[] = "record {$index}: the kind «{$record['kind']}» is neither a supplier nor a shop";
 
             return null;
         }
+
+        $website = trim((string) ($record['website'] ?? ''));
+        $verification = mb_strtolower(trim((string) ($record['verification'] ?? '')));
 
         $clean = [
             'name' => $name,
             'kind' => $kind,
             'source_url' => $sourceUrl,
+            'source_kind' => House::SOURCE_WEB,
+            'is_verified' => $verification === 'live' || $website !== '',
         ];
 
-        foreach (['area' => 80, 'stocks' => 200, 'description' => 1000] as $field => $limit) {
+        if ($website !== '') {
+            $clean['website'] = $website;
+        }
+
+        $fields = [
+            'area' => 80,
+            'address' => 255,
+            'stocks' => 200,
+            'description' => 1000,
+            'source_note' => 255,
+        ];
+
+        foreach ($fields as $field => $limit) {
             $value = trim((string) ($record[$field] ?? ''));
+
+            if ($value === '' && $field === 'source_note') {
+                $value = trim((string) ($record['source_label'] ?? '').' — '.trim((string) ($record['notes'] ?? '')));
+                $value = trim($value, " —-");
+            }
 
             if ($value === '') {
                 continue;
@@ -177,8 +287,7 @@ class ImportTraders extends Command
             $reason = $this->commercialOrPhone($value);
 
             if ($reason !== null) {
-                $this->problems[] = "record {$index}: {$field} carries {$reason}, so it was dropped";
-                $this->skipped++;
+                $this->problems[] = "record {$index}: {$field} carries {$reason}, so the record was left out";
 
                 return null;
             }
@@ -187,6 +296,29 @@ class ImportTraders extends Command
         }
 
         return $clean;
+    }
+
+    private function kindOf(string $kind): ?string
+    {
+        $kind = trim($kind);
+
+        if (in_array($kind, [House::KIND_SUPPLIER, House::KIND_SHOP], true)) {
+            return $kind;
+        }
+
+        if ($kind === '') {
+            return null;
+        }
+
+        if (str_contains($kind, 'مورد') || str_contains($kind, 'خام')) {
+            return House::KIND_SUPPLIER;
+        }
+
+        if (str_contains($kind, 'محل') || str_contains($kind, 'تاجر') || str_contains($kind, 'متجر')) {
+            return House::KIND_SHOP;
+        }
+
+        return null;
     }
 
     private function commercialOrPhone(string $text): ?string
