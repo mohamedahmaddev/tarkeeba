@@ -104,6 +104,7 @@ done
 
 echo "== step: tips"
 # Run again after the import so a tip that came out of a thread links to it.
+php artisan db:seed --class="Database\Seeders\CloneOriginalsSeeder" --force
 php artisan db:seed --class="Database\Seeders\TipsSeeder" --force
 
 echo "== step: caches"
