@@ -572,6 +572,32 @@ return [
             'unknown' => 'not stated',
             'entry_summary' => 'An alcohol brand sold at :strength in the Egyptian market.',
         ],
+        'guide' => [
+            'title' => 'Before you pick',
+            'intro' => 'What the maker reports and questions on this site add up to, split three ways: what you use, how you dilute it, and what to avoid. Every line carries its source.',
+            'source' => 'Source',
+            'uses_title' => 'What you use',
+            'uses' => [
+                ['text' => 'For a spray perfume: 96% ethanol, and the names Egyptian makers keep repeating are Biokim, Pyramid and perfumers\' alcohol.', 'source' => 'the type cards above'],
+                ['text' => 'Linen and room sprays are made from a fragrance oil, a linen-spray base and water; alcohol is not required.', 'source' => 'a question in the Q&A'],
+                ['text' => 'Concentrated fragrance oils never go straight on skin; they are diluted in a carrier oil first.', 'source' => 'a question in the Q&A'],
+                ['text' => '70% sanitising alcohol is not for perfume: half the bottle is water, and water is what clouds a blend and flattens the scent.', 'source' => 'the 70% card'],
+            ],
+            'dilution_title' => 'Dilution',
+            'dilution' => [
+                ['text' => 'The ratios reported in the trials on this site run from 20% to 25% oil, the rest alcohol.', 'source' => 'type reports and formulas'],
+                ['text' => '96% already holds distilled water, so nothing needs adding. Adding water is what clouds a blend.', 'source' => 'the Biokim report'],
+                ['text' => 'Rest it somewhere dark, away from heat and humidity; the periods reported run from 21 to 45 days.', 'source' => 'the Pyramid report and formulas'],
+                ['text' => 'No single ratio is right for every oil. Start small and write down what you did so you can return to it.', 'source' => 'site note from the trials'],
+            ],
+            'safety_title' => 'Safety',
+            'safety' => [
+                ['text' => '99% does not make a blend project further, and one report ties it to skin redness.', 'source' => 'the Pyramid report'],
+                ['text' => 'Methanol is off limits entirely. Ethanol or isopropanol only.', 'source' => 'the site warning above'],
+                ['text' => 'Alcohol is highly flammable: keep the blend away from any flame and work somewhere ventilated.', 'source' => 'site guidance'],
+                ['text' => 'Test any blend on a small patch of skin before using it more widely.', 'source' => 'site guidance'],
+            ],
+        ],
         'social' => [
             'open' => 'Ratings and questions',
             'back' => 'All alcohols',

@@ -18,6 +18,8 @@
     </div>
 @endif
 
+@include('partials.alcohol-guide')
+
 <div class="grid grid-2 mt-4">
     @foreach ($types as $type)
         <article class="card">

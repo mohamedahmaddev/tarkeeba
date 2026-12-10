@@ -42,6 +42,7 @@ class SiteSwitches
             ],
             'بلوكات نصية في الصفحات' => [
                 'alcohol_safety_line' => ['label' => 'سطر تحذير المذيبات فوق قايمة الكحول', 'default' => true],
+                'alcohol_guide' => ['label' => 'دليل «قبل ما تختار» في صفحة الكحول (الاستخدام والتخفيف والأمان)', 'default' => true],
                 'home_stats' => ['label' => 'أرقام الموقع في الصفحة الرئيسية', 'default' => true],
                 'house_kind_labels' => ['label' => 'شيب نوع البيت (بيت زيوت / شركة مركبات / محل / مورد)', 'default' => true],
             ],
