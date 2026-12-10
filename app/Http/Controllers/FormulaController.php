@@ -7,9 +7,9 @@ use App\Http\Requests\StoreFormulaRequest;
 use App\Models\Formula;
 use App\Models\Oil;
 use App\Models\Unit;
-use App\Repositories\Contracts\FormulaRepositoryInterface;
-use App\Repositories\Contracts\ReviewRepositoryInterface;
-use App\Repositories\Contracts\SectionRepositoryInterface;
+use App\Repositories\Eloquent\EloquentFormulaRepository;
+use App\Repositories\Eloquent\EloquentReviewRepository;
+use App\Repositories\Eloquent\EloquentSectionRepository;
 use App\Services\AggregateService;
 use App\Services\DuplicateGuard;
 use App\Services\FormulaService;
@@ -21,9 +21,9 @@ use Illuminate\View\View;
 class FormulaController extends Controller
 {
     public function __construct(
-        private readonly FormulaRepositoryInterface $formulas,
-        private readonly ReviewRepositoryInterface $reviews,
-        private readonly SectionRepositoryInterface $sections,
+        private readonly EloquentFormulaRepository $formulas,
+        private readonly EloquentReviewRepository $reviews,
+        private readonly EloquentSectionRepository $sections,
         private readonly FormulaService $service,
         private readonly DuplicateGuard $duplicates,
         private readonly AggregateService $aggregates,

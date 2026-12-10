@@ -7,18 +7,18 @@ use App\Models\AlcoholType;
 use App\Models\House;
 use App\Models\Question;
 use App\Models\Section;
-use App\Repositories\Contracts\FormulaRepositoryInterface;
-use App\Repositories\Contracts\OilRepositoryInterface;
-use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Repositories\Eloquent\EloquentFormulaRepository;
+use App\Repositories\Eloquent\EloquentOilRepository;
+use App\Repositories\Eloquent\EloquentUserRepository;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
 class SearchService
 {
     public function __construct(
-        private readonly FormulaRepositoryInterface $formulas,
-        private readonly OilRepositoryInterface $oils,
-        private readonly UserRepositoryInterface $users,
+        private readonly EloquentFormulaRepository $formulas,
+        private readonly EloquentOilRepository $oils,
+        private readonly EloquentUserRepository $users,
     ) {}
 
     /**

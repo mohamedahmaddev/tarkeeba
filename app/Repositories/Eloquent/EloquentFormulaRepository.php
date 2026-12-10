@@ -6,12 +6,12 @@ use App\Models\Formula;
 use App\Models\Oil;
 use App\Models\Section;
 use App\Models\User;
-use App\Repositories\Contracts\FormulaRepositoryInterface;
+use App\Repositories\Eloquent\EloquentFormulaRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
-class EloquentFormulaRepository implements FormulaRepositoryInterface
+class EloquentFormulaRepository
 {
     public function paginate(array $filters, int $perPage = 30): LengthAwarePaginator
     {

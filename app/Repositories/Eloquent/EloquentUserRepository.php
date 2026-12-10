@@ -3,10 +3,10 @@
 namespace App\Repositories\Eloquent;
 
 use App\Models\User;
-use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Repositories\Eloquent\EloquentUserRepository;
 use Illuminate\Database\Eloquent\Collection;
 
-class EloquentUserRepository implements UserRepositoryInterface
+class EloquentUserRepository
 {
     public function topContributors(int $limit = 8): Collection
     {

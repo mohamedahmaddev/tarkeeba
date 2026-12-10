@@ -11,14 +11,14 @@ use App\Models\Oil;
 use App\Models\OilOffer;
 use App\Models\Review;
 use App\Models\User;
-use App\Repositories\Contracts\ReviewRepositoryInterface;
+use App\Repositories\Eloquent\EloquentReviewRepository;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\ValidationException;
 
 class ReviewService
 {
     public function __construct(
-        private readonly ReviewRepositoryInterface $reviews,
+        private readonly EloquentReviewRepository $reviews,
         private readonly SpamGuard $spam,
         private readonly AggregateService $aggregates,
     ) {}

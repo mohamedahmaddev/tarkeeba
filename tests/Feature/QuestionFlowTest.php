@@ -7,7 +7,7 @@ use App\Models\Formula;
 use App\Models\Oil;
 use App\Models\Question;
 use App\Models\User;
-use App\Repositories\Contracts\OilRepositoryInterface;
+use App\Repositories\Eloquent\EloquentOilRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -198,7 +198,7 @@ class QuestionFlowTest extends TestCase
             'is_published' => true,
         ]);
 
-        $oils = app(OilRepositoryInterface::class);
+        $oils = app(EloquentOilRepository::class);
 
         $oud = $oils->paginate(['q' => 'oud'], 10);
         $this->assertGreaterThan(0, $oud->total());

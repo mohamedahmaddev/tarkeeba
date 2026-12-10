@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Section;
-use App\Repositories\Contracts\SectionRepositoryInterface;
+use App\Repositories\Eloquent\EloquentSectionRepository;
 use App\Services\Slugger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,7 +13,7 @@ use Illuminate\View\View;
 class SectionAdminController extends Controller
 {
     public function __construct(
-        private readonly SectionRepositoryInterface $sections,
+        private readonly EloquentSectionRepository $sections,
         private readonly Slugger $slugger,
     ) {}
 

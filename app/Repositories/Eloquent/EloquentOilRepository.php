@@ -6,13 +6,13 @@ use App\Models\Oil;
 use App\Support\OilAliases;
 use App\Support\SearchText;
 use App\Models\Section;
-use App\Repositories\Contracts\OilRepositoryInterface;
+use App\Repositories\Eloquent\EloquentOilRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
-class EloquentOilRepository implements OilRepositoryInterface
+class EloquentOilRepository
 {
     public function paginate(array $filters, int $perPage = 30): LengthAwarePaginator
     {

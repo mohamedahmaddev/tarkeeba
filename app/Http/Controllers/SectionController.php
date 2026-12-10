@@ -2,18 +2,18 @@
 
 namespace App\Http\Controllers;
 
-use App\Repositories\Contracts\FormulaRepositoryInterface;
-use App\Repositories\Contracts\OilRepositoryInterface;
-use App\Repositories\Contracts\SectionRepositoryInterface;
+use App\Repositories\Eloquent\EloquentFormulaRepository;
+use App\Repositories\Eloquent\EloquentOilRepository;
+use App\Repositories\Eloquent\EloquentSectionRepository;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class SectionController extends Controller
 {
     public function __construct(
-        private readonly SectionRepositoryInterface $sections,
-        private readonly FormulaRepositoryInterface $formulas,
-        private readonly OilRepositoryInterface $oils,
+        private readonly EloquentSectionRepository $sections,
+        private readonly EloquentFormulaRepository $formulas,
+        private readonly EloquentOilRepository $oils,
     ) {}
 
     public function index(): View

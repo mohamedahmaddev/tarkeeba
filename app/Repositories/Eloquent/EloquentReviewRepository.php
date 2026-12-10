@@ -4,11 +4,11 @@ namespace App\Repositories\Eloquent;
 
 use App\Models\Review;
 use App\Models\User;
-use App\Repositories\Contracts\ReviewRepositoryInterface;
+use App\Repositories\Eloquent\EloquentReviewRepository;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
-class EloquentReviewRepository implements ReviewRepositoryInterface
+class EloquentReviewRepository
 {
     public function forTarget(Model $target, int $limit = 20): Collection
     {

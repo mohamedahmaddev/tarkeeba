@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Repositories\Contracts\FormulaRepositoryInterface;
-use App\Repositories\Contracts\OilRepositoryInterface;
-use App\Repositories\Contracts\ReviewRepositoryInterface;
-use App\Repositories\Contracts\SectionRepositoryInterface;
-use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Repositories\Eloquent\EloquentFormulaRepository;
+use App\Repositories\Eloquent\EloquentOilRepository;
+use App\Repositories\Eloquent\EloquentReviewRepository;
+use App\Repositories\Eloquent\EloquentSectionRepository;
+use App\Repositories\Eloquent\EloquentUserRepository;
 use App\Models\Question;
 use App\Services\StatsService;
 use Illuminate\View\View;
@@ -14,11 +14,11 @@ use Illuminate\View\View;
 class HomeController extends Controller
 {
     public function __construct(
-        private readonly FormulaRepositoryInterface $formulas,
-        private readonly OilRepositoryInterface $oils,
-        private readonly UserRepositoryInterface $users,
-        private readonly ReviewRepositoryInterface $reviews,
-        private readonly SectionRepositoryInterface $sections,
+        private readonly EloquentFormulaRepository $formulas,
+        private readonly EloquentOilRepository $oils,
+        private readonly EloquentUserRepository $users,
+        private readonly EloquentReviewRepository $reviews,
+        private readonly EloquentSectionRepository $sections,
         private readonly StatsService $stats,
     ) {}
 

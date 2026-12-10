@@ -9,11 +9,6 @@ use App\Models\Formula;
 use App\Models\Oil;
 use App\Models\OilOffer;
 use App\Models\Review;
-use App\Repositories\Contracts\FormulaRepositoryInterface;
-use App\Repositories\Contracts\OilRepositoryInterface;
-use App\Repositories\Contracts\ReviewRepositoryInterface;
-use App\Repositories\Contracts\SectionRepositoryInterface;
-use App\Repositories\Contracts\UserRepositoryInterface;
 use App\Repositories\Eloquent\EloquentFormulaRepository;
 use App\Repositories\Eloquent\EloquentOilRepository;
 use App\Repositories\Eloquent\EloquentReviewRepository;
@@ -29,11 +24,6 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->bind(FormulaRepositoryInterface::class, EloquentFormulaRepository::class);
-        $this->app->bind(OilRepositoryInterface::class, EloquentOilRepository::class);
-        $this->app->bind(ReviewRepositoryInterface::class, EloquentReviewRepository::class);
-        $this->app->bind(UserRepositoryInterface::class, EloquentUserRepository::class);
-        $this->app->bind(SectionRepositoryInterface::class, EloquentSectionRepository::class);
     }
 
     public function boot(): void

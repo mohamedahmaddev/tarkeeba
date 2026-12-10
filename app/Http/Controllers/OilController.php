@@ -7,10 +7,10 @@ use App\Http\Requests\StoreOfferRequest;
 use App\Http\Requests\StoreOilRequest;
 use App\Models\House;
 use App\Models\Oil;
-use App\Repositories\Contracts\FormulaRepositoryInterface;
-use App\Repositories\Contracts\OilRepositoryInterface;
-use App\Repositories\Contracts\ReviewRepositoryInterface;
-use App\Repositories\Contracts\SectionRepositoryInterface;
+use App\Repositories\Eloquent\EloquentFormulaRepository;
+use App\Repositories\Eloquent\EloquentOilRepository;
+use App\Repositories\Eloquent\EloquentReviewRepository;
+use App\Repositories\Eloquent\EloquentSectionRepository;
 use App\Services\OilService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,10 +20,10 @@ use Illuminate\View\View;
 class OilController extends Controller
 {
     public function __construct(
-        private readonly OilRepositoryInterface $oils,
-        private readonly ReviewRepositoryInterface $reviews,
-        private readonly FormulaRepositoryInterface $formulas,
-        private readonly SectionRepositoryInterface $sections,
+        private readonly EloquentOilRepository $oils,
+        private readonly EloquentReviewRepository $reviews,
+        private readonly EloquentFormulaRepository $formulas,
+        private readonly EloquentSectionRepository $sections,
         private readonly OilService $service,
     ) {}
 

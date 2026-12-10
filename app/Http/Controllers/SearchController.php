@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Repositories\Contracts\SectionRepositoryInterface;
+use App\Repositories\Eloquent\EloquentSectionRepository;
 use App\Services\SearchService;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -11,7 +11,7 @@ class SearchController extends Controller
 {
     public function __construct(
         private readonly SearchService $search,
-        private readonly SectionRepositoryInterface $sections,
+        private readonly EloquentSectionRepository $sections,
     ) {}
 
     public function index(Request $request): View

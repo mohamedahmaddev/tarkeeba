@@ -5,18 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\Answer;
 use App\Models\Question;
 use App\Models\User;
-use App\Repositories\Contracts\FormulaRepositoryInterface;
-use App\Repositories\Contracts\ReviewRepositoryInterface;
-use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Repositories\Eloquent\EloquentFormulaRepository;
+use App\Repositories\Eloquent\EloquentReviewRepository;
+use App\Repositories\Eloquent\EloquentUserRepository;
 use App\Support\Schema;
 use Illuminate\View\View;
 
 class PersonController extends Controller
 {
     public function __construct(
-        private readonly UserRepositoryInterface $users,
-        private readonly FormulaRepositoryInterface $formulas,
-        private readonly ReviewRepositoryInterface $reviews,
+        private readonly EloquentUserRepository $users,
+        private readonly EloquentFormulaRepository $formulas,
+        private readonly EloquentReviewRepository $reviews,
     ) {}
 
     public function index(): View

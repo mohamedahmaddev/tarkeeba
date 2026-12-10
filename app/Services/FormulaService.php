@@ -9,14 +9,14 @@ use App\Models\Experiment;
 use App\Models\Formula;
 use App\Models\Oil;
 use App\Models\User;
-use App\Repositories\Contracts\FormulaRepositoryInterface;
+use App\Repositories\Eloquent\EloquentFormulaRepository;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class FormulaService
 {
     public function __construct(
-        private readonly FormulaRepositoryInterface $formulas,
+        private readonly EloquentFormulaRepository $formulas,
         private readonly Slugger $slugger,
         private readonly SpamGuard $spam,
         private readonly BatchService $batches,

@@ -5,14 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\AlcoholBrand;
 use App\Models\AlcoholType;
 use App\Models\Question;
-use App\Repositories\Contracts\ReviewRepositoryInterface;
+use App\Repositories\Eloquent\EloquentReviewRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class AlcoholController extends Controller
 {
-    public function __construct(private readonly ReviewRepositoryInterface $reviews) {}
+    public function __construct(private readonly EloquentReviewRepository $reviews) {}
 
     public function index(): View
     {

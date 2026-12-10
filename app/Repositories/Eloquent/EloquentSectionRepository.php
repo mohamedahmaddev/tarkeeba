@@ -3,10 +3,10 @@
 namespace App\Repositories\Eloquent;
 
 use App\Models\Section;
-use App\Repositories\Contracts\SectionRepositoryInterface;
+use App\Repositories\Eloquent\EloquentSectionRepository;
 use Illuminate\Database\Eloquent\Collection;
 
-class EloquentSectionRepository implements SectionRepositoryInterface
+class EloquentSectionRepository
 {
     public function tree(): Collection
     {

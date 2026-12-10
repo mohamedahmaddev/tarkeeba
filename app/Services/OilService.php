@@ -6,13 +6,13 @@ use App\Data\OilData;
 use App\Models\Oil;
 use App\Models\OilOffer;
 use App\Models\User;
-use App\Repositories\Contracts\OilRepositoryInterface;
+use App\Repositories\Eloquent\EloquentOilRepository;
 use Illuminate\Validation\ValidationException;
 
 class OilService
 {
     public function __construct(
-        private readonly OilRepositoryInterface $oils,
+        private readonly EloquentOilRepository $oils,
         private readonly Slugger $slugger,
         private readonly SpamGuard $spam,
     ) {}
