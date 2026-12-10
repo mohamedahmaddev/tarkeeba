@@ -1,7 +1,10 @@
 @extends('layouts.app')
 
 @section('title', $oil->displayName())
-@section('description', \Illuminate\Support\Str::limit($oil->description, 150))
+{{-- Str::limit(null) comes back null, and @section with a null body opens an
+     output buffer that nothing ever closes. Cast so the section always holds
+     a string: that stray buffer was the source of the risky tests. --}}
+@section('description', (string) \Illuminate\Support\Str::limit((string) $oil->description, 150))
 
 @section('content')
 <nav class="small muted"><a href="{{ route('oils.index') }}">{{ __('site.oil.plural') }}</a></nav>
