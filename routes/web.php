@@ -26,6 +26,7 @@ use App\Http\Controllers\FormulaController;
 use App\Http\Controllers\LookupController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HouseController;
+use App\Http\Controllers\TraderController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\OilController;
 use App\Http\Controllers\QuestionController;
@@ -72,6 +73,9 @@ Route::get('/lookup/offers', [LookupController::class, 'offers'])->middleware('t
 
 Route::get('/houses', [HouseController::class, 'index'])->name('houses.index');
 Route::get('/houses/{slug}', [HouseController::class, 'show'])->name('houses.show');
+
+Route::get('/traders', [TraderController::class, 'index'])->name('traders.index');
+Route::redirect('/shops', '/traders');
 Route::get('/codes', [\App\Http\Controllers\CodeController::class, 'index'])->name('codes.index');
 Route::get('/codes/{code}', [\App\Http\Controllers\CodeController::class, 'show'])->name('codes.show');
 Route::get('/guide/troubleshooting', [\App\Http\Controllers\GuideController::class, 'troubleshooting'])->name('guide.troubleshooting');

@@ -165,6 +165,17 @@ return [
         'offer_created' => 'Offer added.',
         'empty' => 'No oils yet.',
     ],
+    'traders' => [
+        'title' => 'Traders and shops',
+        'intro' => 'The people selling the raw materials and perfumes the group talks about, taken from what members said in the group. The name they go by, what they stock, and the post it came from.',
+        'suppliers' => 'Raw-material suppliers',
+        'shops' => 'Shops',
+        'stocks' => 'Stocks',
+        'source' => 'From the group',
+        'source_link' => 'The post',
+        'open_page' => ':name page',
+        'empty' => 'Nobody is listed here yet. Real posts from the group will be added with their link.',
+    ],
     'house' => [
         'plural' => 'Houses',
         'one' => 'House',
@@ -173,6 +184,7 @@ return [
             'clone_house' => 'Oil house',
             'compound' => 'Compound maker',
             'shop' => 'Shop',
+            'supplier' => 'Raw-material supplier',
             'unclear' => 'Unclear house',
         ],
         'country' => 'Country',
@@ -389,6 +401,8 @@ return [
         'people_desc' => 'Who do people actually trust? Contributors ranked by reputation earned from published formulas and community ratings.',
         'houses_title' => 'Perfume houses, their offers and ratings',
         'houses_desc' => 'Perfume houses listed on Tarkeeba, with every oil offer and its community rating.',
+        'traders_title' => 'Traders and shops selling the raw materials',
+        'traders_desc' => 'Raw-material suppliers and shops the group talks about, each with the post it came from.',
     ],
 
     'common' => [

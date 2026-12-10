@@ -63,6 +63,7 @@
             <a href="{{ route('tips.index') }}" class="{{ request()->routeIs('tips.*') ? 'active' : '' }}">{{ __('site.tips.title') }}</a>
             <a href="{{ route('sections.index') }}" class="{{ request()->routeIs('sections.*') ? 'active' : '' }}">{{ __('site.nav.sections') }}</a>
             <a href="{{ route('houses.index') }}" class="{{ request()->routeIs('houses.*') ? 'active' : '' }}">{{ __('site.nav.houses') }}</a>
+            <a href="{{ route('traders.index') }}" class="{{ request()->routeIs('traders.*') ? 'active' : '' }}">{{ __('site.nav.traders') }}</a>
             <a href="{{ route('tags.index') }}" class="{{ request()->routeIs('tags.*') ? 'active' : '' }}">{{ __('qa.nav.tags') }}</a>
             <a href="{{ route('people.index') }}" class="{{ request()->routeIs('people.*') ? 'active' : '' }}">{{ __('site.nav.people') }}</a>
             <button type="button" class="theme-toggle" data-theme-toggle
