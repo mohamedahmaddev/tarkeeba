@@ -49,6 +49,7 @@ class SiteSettingsTest extends TestCase
         $page = $this->actingAs($this->admin())->get('/admin/settings');
         $page->assertOk();
         $page->assertSee('إعدادات الموقع');
+        $page->assertDontSee('site.admin.');
 
         foreach (SiteSwitches::all() as $key => $definition) {
             $page->assertSee($key);
