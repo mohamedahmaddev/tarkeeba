@@ -9,6 +9,8 @@ use App\Models\Question;
 use App\Models\Tag;
 use App\Services\BadgeService;
 use App\Services\QuestionDuplicates;
+use App\Services\QuestionListing;
+use App\Services\QuestionPageBuilder;
 use App\Services\ReputationService;
 use App\Services\Slugger;
 use App\Services\TagService;
@@ -27,120 +29,26 @@ class QuestionController extends Controller
         private readonly BadgeService $badges,
         private readonly VoteService $votes,
         private readonly QuestionDuplicates $duplicates,
+        private readonly QuestionListing $listing,
+        private readonly QuestionPageBuilder $page,
     ) {}
 
     public function index(Request $request): View
     {
-        $sort = $request->string('sort')->toString() ?: 'newest';
-        $tagSlug = $request->string('tag')->toString();
-        $term = trim($request->string('q')->toString());
-
-        $query = Question::query()->published()->with(['user.badges', 'tags']);
-
-        if ($tagSlug !== '') {
-            $query->whereHas('tags', fn ($tag) => $tag->where('slug', $tagSlug));
-        }
-
-        if ($term !== '') {
-            $like = '%'.mb_strtolower($term).'%';
-            $query->where(function ($inner) use ($like) {
-                $inner->whereRaw('lower(title) like ?', [$like])
-                    ->orWhereRaw('lower(body) like ?', [$like]);
-            });
-        }
-
-        match ($sort) {
-            'votes' => $query->orderByDesc('votes_count')->orderByDesc('created_at'),
-            'active' => $query->orderByDesc('last_activity_at'),
-            'unanswered' => $query->where('answers_count', 0)->orderByDesc('created_at'),
-            default => $query->orderByDesc('created_at'),
-        };
-
-        return view('questions.index', [
-            'questions' => $query->paginate(30)->withQueryString(),
-            'sort' => $sort,
-            'term' => $term,
-            'activeTag' => $tagSlug !== '' ? Tag::query()->where('slug', $tagSlug)->first() : null,
-            'tags' => Tag::query()->orderByDesc('questions_count')->limit(24)->get(),
-            'stats' => [
-                'questions' => Question::query()->published()->count(),
-                'answers' => DB::table('answers')->count(),
-                'answered' => Question::query()->published()->where('answers_count', '>', 0)->count(),
-            ],
-            'seo' => [
-                'title' => __('qa.index.title'),
-                'description' => __('qa.index.lead'),
-            ],
-        ]);
+        return view('questions.index', $this->listing->page($request));
     }
 
     public function show(Request $request, Question $question): View
     {
         abort_unless($question->status === 'published', 404);
 
+        // One view per question per session, so a refresh is not a new reader.
         if (! $request->session()->has('question.viewed.'.$question->id)) {
             $question->increment('views');
             $request->session()->put('question.viewed.'.$question->id, true);
         }
 
-        $question->load(['user.badges', 'tags', 'formula', 'alcoholBrand', 'alcoholType', 'comments.user', 'comments.replies.user', 'duplicateOf', 'acceptedFormula']);
-
-        $allAnswers = $question->orderedAnswers();
-        $answers = $allAnswers->where('is_safety', false)->values();
-        $safetyAnswers = $allAnswers->where('is_safety', true)->values();
-        $viewer = $request->user();
-
-        $related = Question::query()
-            ->published()
-            ->whereKeyNot($question->id)
-            ->whereHas('tags', fn ($tag) => $tag->whereIn('tags.id', $question->tags->pluck('id')))
-            ->orderByDesc('votes_count')
-            ->limit(5)
-            ->get();
-
-        return view('questions.show', [
-            'question' => $question,
-            'answers' => $answers,
-            'safetyAnswers' => $safetyAnswers,
-            'related' => $related,
-            'myQuestionVote' => $this->votes->myVote($viewer, $question),
-            'myAnswerVotes' => $answers->mapWithKeys(fn ($answer) => [$answer->id => $this->votes->myVote($viewer, $answer)]),
-            'canAccept' => $viewer && ((int) $viewer->id === (int) $question->user_id || $viewer->isAdmin()),
-            'canClose' => $viewer && ((int) $viewer->id === (int) $question->user_id || $viewer->isAdmin()),
-            'duplicateCandidates' => $question->isDuplicate() ? collect() : $this->duplicates->forQuestion($question),
-            'seo' => [
-                'type' => 'article',
-                'title' => $question->title,
-                'description' => $question->excerpt(155),
-                'jsonld' => [[
-                    '@context' => 'https://schema.org',
-                    '@type' => 'QAPage',
-                    'mainEntity' => [
-                        '@type' => 'Question',
-                        'name' => $question->title,
-                        'text' => $question->excerpt(400),
-                        'dateCreated' => $question->created_at?->toIso8601String(),
-                        'author' => ['@type' => 'Person', 'name' => $question->user?->name],
-                        'answerCount' => $answers->count(),
-                        'upvoteCount' => $question->votes_count,
-                        'acceptedAnswer' => ($accepted = $answers->firstWhere('is_accepted', true)) ? [
-                            '@type' => 'Answer',
-                            'text' => $accepted->excerpt(600),
-                            'dateCreated' => $accepted->created_at?->toIso8601String(),
-                            'upvoteCount' => $accepted->votes_count,
-                            'author' => ['@type' => 'Person', 'name' => $accepted->user?->name],
-                        ] : null,
-                        'suggestedAnswer' => $answers->where('is_accepted', false)->take(5)->map(fn ($answer) => [
-                            '@type' => 'Answer',
-                            'text' => $answer->excerpt(400),
-                            'dateCreated' => $answer->created_at?->toIso8601String(),
-                            'upvoteCount' => $answer->votes_count,
-                            'author' => ['@type' => 'Person', 'name' => $answer->user?->name],
-                        ])->values()->all(),
-                    ],
-                ]],
-            ],
-        ]);
+        return view('questions.show', $this->page->viewData($request, $question));
     }
 
     public function create(Request $request): View
