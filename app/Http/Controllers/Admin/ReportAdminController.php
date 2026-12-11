@@ -18,6 +18,7 @@ class ReportAdminController extends Controller
             'reports' => Report::query()
                 ->with(['user', 'reportable'])
                 ->when($status !== 'all', fn ($q) => $q->where('status', $status))
+                ->orderByRaw("case when status = 'open' and community_action = 'escalate' then 0 else 1 end")
                 ->latest()
                 ->paginate(25)
                 ->withQueryString(),

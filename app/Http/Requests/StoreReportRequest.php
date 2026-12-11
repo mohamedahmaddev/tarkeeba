@@ -14,9 +14,15 @@ class StoreReportRequest extends FormRequest
 
     public function rules(): array
     {
+        $isOil = $this->route('type') === 'oil';
+        $keys = array_keys(__('site.report.reasons'));
+        if (! $isOil) {
+            $keys = array_diff($keys, ['description']);
+        }
+
         return [
-            'reason' => ['required', 'string', Rule::in(array_keys(__('site.report.reasons')))],
-            'details' => ['nullable', 'string', 'max:1000'],
+            'reason' => ['required', 'string', Rule::in($keys)],
+            'details' => ['required_if:reason,description', 'nullable', 'string', 'max:1000'],
         ];
     }
 }

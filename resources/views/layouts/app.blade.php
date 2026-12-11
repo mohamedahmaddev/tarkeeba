@@ -108,6 +108,9 @@
                 </a>
                 <a class="btn btn-ghost btn-sm" href="{{ route('saved.index') }}">{{ __('site.save.short') }}</a>
                 <a class="btn btn-ghost btn-sm" href="{{ auth()->user()->url() }}">{{ __('site.nav.profile') }}</a>
+                @if (app(\App\Services\CommunityReview::class)->allowed(auth()->user()))
+                    <a class="btn btn-plain btn-sm" href="{{ route('community-review.index') }}">{{ __('site.community_review.title') }}</a>
+                @endif
                 @if (auth()->user()->isAdmin())
                     <a class="btn btn-plain btn-sm" href="{{ route('admin.dashboard') }}">{{ __('site.nav.admin') }}</a>
                 @endif

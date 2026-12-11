@@ -368,6 +368,14 @@ return [
         'label_ar' => 'Arabic label',
         'label_en' => 'English label',
     ],
+    'community_review' => [
+        'title' => 'Community review',
+        'intro' => 'Read the question or answer before deciding. Your recommendation goes to the admins. It does not hide the post or close the case.',
+        'escalate' => 'Send to admins first',
+        'keep' => 'Recommend no change',
+        'recorded' => 'Your recommendation was recorded.',
+        'empty' => 'There is nothing waiting for your review.',
+    ],
     'report' => [
         'title' => 'Content that needs review',
         'button' => 'Something wrong here?',

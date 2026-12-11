@@ -147,7 +147,9 @@ Route::middleware(['auth', 'not-banned'])->group(function () {
 
     Route::post('/reviews/{type}/{id}', [ReviewController::class, 'store'])->middleware('throttle:reviews')->name('reviews.store');
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
-    Route::post('/reports/{type}/{id}', [ReportController::class, 'store'])->name('reports.store');
+    Route::post('/reports/{type}/{id}', [ReportController::class, 'store'])->middleware('throttle:reviews')->name('reports.store');
+    Route::get('/community-review', [\App\Http\Controllers\CommunityReviewController::class, 'index'])->name('community-review.index');
+    Route::post('/community-review/{report}', [\App\Http\Controllers\CommunityReviewController::class, 'store'])->middleware('throttle:reviews')->name('community-review.store');
 });
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {

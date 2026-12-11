@@ -35,7 +35,12 @@
                             {{ \Illuminate\Support\Str::limit($item->title ?? $item->name ?? '#'.$item->getKey(), 60) }}
                         @endif
                     </td>
-                    <td class="small">{{ __('site.report.reasons.'.$report->reason) }}</td>
+                    <td class="small">
+                        {{ __('site.report.reasons.'.$report->reason) }}
+                        @if ($report->community_action)
+                            <div class="tiny muted">{{ __('site.community_review.title') }}: {{ __('site.community_review.'.$report->community_action) }}</div>
+                        @endif
+                    </td>
                     <td class="small muted">{{ \Illuminate\Support\Str::limit($report->details, 120) }}</td>
                     <td class="small">{{ $report->user?->name }}</td>
                     <td>
@@ -54,7 +59,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="4" class="small muted">{{ __('site.admin.no_pending') }}</td></tr>
+                <tr><td colspan="5" class="small muted">{{ __('site.admin.no_pending') }}</td></tr>
             @endforelse
         </tbody>
     </table>

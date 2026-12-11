@@ -38,6 +38,7 @@ class SiteSwitches
                 'section_people' => ['label' => 'قسم المساهمين', 'default' => true],
             ],
             'أزرار العضو' => [
+                'community_review' => ['label' => 'مراجعة المجتمع للأعضاء اللي وصلوا لـ١٠٠ نقطة سمعة', 'default' => true],
                 'report_button' => ['label' => 'زر «فيه حاجة مش مظبوطة؟» في صفحة السؤال والإجابات', 'default' => true],
                 'oil_description_form' => ['label' => 'زر «أضف وصف» على صفحة الزيت اللي وصفها لسه مش مكتوب', 'default' => true],
             ],
