@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\OilAliases;
+use App\Support\PerfumeSearchAliases;
 use App\Support\SearchText;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -25,6 +26,9 @@ class Oil extends Model
                 $oil->name, $oil->name_en, $oil->origin, $oil->cas,
                 implode(' ', OilAliases::latinTerms($oil->name.' '.$oil->name_en)),
             ])));
+            $oil->search_latin = SearchText::normalize(implode(' ', [
+                $oil->name_en, $oil->inspired_by, PerfumeSearchAliases::latinIndex($oil->name),
+            ]));
         });
     }
 

@@ -11,7 +11,7 @@
         <input id="q" type="search" name="q" value="{{ $results['term'] }}" placeholder="{{ __('site.search.placeholder') }}">
     </div>
     <div class="field">
-        <label for="type">{{ __('site.filters.section') }}</label>
+        <label for="type">{{ __('site.search.content_type') }}</label>
         <select id="type" name="type">
             <option value="">{{ __('site.search.all') }}</option>
             @foreach (['questions' => 'qa', 'formulas' => 'formula.plural', 'oils' => 'oil.plural', 'people' => 'person.plural'] as $key => $label)
@@ -102,7 +102,7 @@
         </section>
     @endif
 
-    @if ($results['formulas']->isEmpty() && $results['oils']->isEmpty() && $results['people']->isEmpty() && $results['houses']->isEmpty() && empty($results['alcohols']))
+    @if ($results['questions']->isEmpty() && $results['formulas']->isEmpty() && $results['oils']->isEmpty() && $results['people']->isEmpty() && $results['houses']->isEmpty() && empty($results['alcohols']))
         <p class="muted">{{ __('site.search.nothing') }}</p>
     @endif
 @endif

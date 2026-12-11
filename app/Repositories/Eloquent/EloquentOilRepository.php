@@ -33,7 +33,8 @@ class EloquentOilRepository
             $aliases = array_map([SearchText::class, 'normalize'], OilAliases::expand((string) $filters['q']));
 
             $query->where(function (Builder $inner) use ($plainQuery, $terms, $aliases) {
-                $inner->where('search_text', 'like', '%'.$plainQuery.'%');
+                $inner->where('search_text', 'like', '%'.$plainQuery.'%')
+                    ->orWhere('search_latin', 'like', '%'.$plainQuery.'%');
 
                 foreach (array_merge($terms, $aliases) as $term) {
                     if ($term !== '') {
@@ -45,7 +46,7 @@ class EloquentOilRepository
 
         if ($plainQuery !== '') {
             // The whole phrase the person typed first, then the rest.
-            $query->orderByRaw('case when search_text like ? then 0 else 1 end', ['%'.$plainQuery.'%']);
+            $query->orderByRaw('case when search_text like ? or search_latin like ? then 0 else 1 end', ['%'.$plainQuery.'%', '%'.$plainQuery.'%']);
         }
 
         $scope = (string) ($filters['scope'] ?? '');
@@ -89,7 +90,7 @@ class EloquentOilRepository
             return null;
         }
 
-        $base = Oil::query()->published()->select(['id', 'name', 'name_en', 'origin', 'cas', 'search_text']);
+        $base = Oil::query()->published()->select(['id', 'name', 'name_en', 'origin', 'cas', 'search_text', 'search_latin']);
 
         if (! empty($filters['section_ids'])) {
             $base->whereIn('section_id', (array) $filters['section_ids']);
@@ -106,6 +107,7 @@ class EloquentOilRepository
                 $oil->name, $oil->name_en, $oil->origin, $oil->cas,
             ]))));
 
+            $haystack .= ' '.$oil->search_latin;
             $total = 0;
 
             foreach ($terms as $term) {

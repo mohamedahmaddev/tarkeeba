@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use App\Support\SearchText;
+use App\Support\PerfumeSearchAliases;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -170,12 +171,35 @@ class Question extends Model
         return $this->morphMany(\App\Models\Save::class, 'saveable');
     }
 
+    public function scopeMatchingText(\Illuminate\Database\Eloquent\Builder $query, string $term, bool $includeAnswers = false): void
+    {
+        $plain = SearchText::normalize($term);
+        $query->where(function ($inner) use ($term, $plain, $includeAnswers) {
+            $literal = '%'.mb_strtolower($term).'%';
+            if ($plain !== '') {
+                $like = '%'.$plain.'%';
+                $inner->where('search_text', 'like', $like)
+                    ->orWhere('search_body', 'like', $like)
+                    ->orWhere('search_latin', 'like', $like);
+            } else {
+                $inner->whereRaw('lower(title) like ?', [$literal])->orWhereRaw('lower(body) like ?', [$literal]);
+            }
+            if ($includeAnswers) {
+                $inner->orWhereHas('answers', fn ($answers) => $answers->whereRaw('lower(body) like ?', [$literal]));
+            }
+        });
+    }
+
     protected static function booted(): void
     {
         // The folded title the duplicate check searches on. Kept in step with
         // the title on every save so a rename cannot leave a stale copy.
         static::saving(function (Question $question): void {
-            $question->search_text = SearchText::normalize($question->title);
+            if ($question->isDirty(['title', 'body'])) {
+                $question->search_text = SearchText::normalize($question->title);
+                $question->search_body = SearchText::normalize($question->body);
+                $question->search_latin = PerfumeSearchAliases::latinIndex($question->title, $question->body);
+            }
         });
     }
 }

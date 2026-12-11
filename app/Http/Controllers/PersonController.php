@@ -34,7 +34,7 @@ class PersonController extends Controller
     {
         abort_if($user->isBanned(), 404);
 
-        $user->loadCount(['followers', 'following']);
+        $user->loadCount(['followers', 'following', 'formulas as published_formulas_count' => fn ($query) => $query->published()]);
 
         return view('people.show', [
             'person' => $user,
@@ -43,7 +43,7 @@ class PersonController extends Controller
                 'title' => __('site.seo.person_title', ['name' => $user->name]),
                 'description' => __('site.seo.person_desc', [
                     'name' => $user->name,
-                    'formulas' => $user->formulas_count,
+                    'formulas' => $user->published_formulas_count,
                     'rep' => $user->reputation,
                     'rating' => number_format((float) $user->rating_avg, 1),
                 ]),

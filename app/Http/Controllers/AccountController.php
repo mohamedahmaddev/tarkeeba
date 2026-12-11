@@ -36,6 +36,8 @@ class AccountController extends Controller
             throw ValidationException::withMessages(['password' => 'كلمة السر مش صح.']);
         }
 
+        $request->validate(['confirm_deletion' => ['accepted']]);
+
         DB::transaction(function () use ($user): void {
             $questionIds = Question::query()->where('user_id', $user->id)->pluck('id')->all();
 

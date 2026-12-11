@@ -63,7 +63,7 @@ class AccountDeletionTest extends TestCase
             'body' => 'نص السؤال بالتفصيل الكافي للاختبار هنا.',
         ]);
 
-        $this->actingAs($leaving)->post('/account/delete', ['password' => 'secret-password'])
+        $this->actingAs($leaving)->post('/account/delete', ['password' => 'secret-password', 'confirm_deletion' => '1'])
             ->assertRedirect('/');
 
         $this->assertNull(User::query()->find($leaving->id));
@@ -75,6 +75,16 @@ class AccountDeletionTest extends TestCase
 
         $this->assertNotNull(Question::query()->find($otherQuestion->id));
         $this->assertNotNull(User::query()->find($staying->id));
+    }
+
+    public function test_a_correct_password_without_confirmation_keeps_the_account(): void
+    {
+        $member = $this->member('محاول');
+
+        $this->actingAs($member)->post('/account/delete', ['password' => 'secret-password'])
+            ->assertSessionHasErrors('confirm_deletion');
+
+        $this->assertNotNull($member->fresh());
     }
 
     public function test_a_wrong_password_keeps_the_account(): void

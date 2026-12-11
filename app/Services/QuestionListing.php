@@ -28,11 +28,7 @@ class QuestionListing
         }
 
         if ($term !== '') {
-            $like = '%'.mb_strtolower($term).'%';
-            $query->where(function ($inner) use ($like) {
-                $inner->whereRaw('lower(title) like ?', [$like])
-                    ->orWhereRaw('lower(body) like ?', [$like]);
-            });
+            $query->matchingText($term);
         }
 
         match ($sort) {

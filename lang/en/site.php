@@ -291,6 +291,7 @@ return [
         'welcome' => 'Welcome :name, your account is ready.',
     ],
     'search' => [
+        'content_type' => 'Content type',
         'title' => 'Search',
         'placeholder' => 'Search an oil, a formula, or a person',
         'results_for' => 'Results for',

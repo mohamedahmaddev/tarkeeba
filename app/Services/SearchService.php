@@ -41,12 +41,7 @@ class SearchService
 
         $questions = Question::query()
             ->published()
-            ->where(function (Builder $query) use ($term) {
-                $like = '%'.mb_strtolower($term).'%';
-                $query->whereRaw('lower(title) like ?', [$like])
-                    ->orWhereRaw('lower(body) like ?', [$like])
-                    ->orWhereHas('answers', fn ($answers) => $answers->whereRaw('lower(body) like ?', [$like]));
-            })
+            ->matchingText($term, includeAnswers: true)
             ->with(['user', 'tags'])
             ->orderByDesc('votes_count')
             ->limit(15)

@@ -15,7 +15,7 @@
     <div class="row mt-3">
         <span class="chip chip-gold">{{ __('site.person.reputation') }} {{ $person->reputation }}</span>
         <span class="chip">{{ __('site.person.tiers.'.$person->tier()) }}</span>
-        <span class="chip">{{ $person->formulas_count }} {{ __('site.person.formulas_count') }}</span>
+        <span class="chip">{{ $person->published_formulas_count }} {{ __('site.person.formulas_count') }}</span>
         <span class="chip">{{ $person->reviews_count }} {{ __('site.review.plural') }}</span>
         <span class="chip">{{ $person->followers_count }} {{ __('site.person.followers') }}</span>
         <span class="chip">{{ $person->following_count }} {{ __('site.person.following') }}</span>
@@ -124,11 +124,18 @@
             <div class="section-head"><h2>{{ __('site.account.delete_title') }}</h2></div>
             <div class="card">
                 <p class="small" dir="auto">{{ __('site.account.delete_lead') }}</p>
-                <form method="post" action="{{ route('account.delete') }}" onsubmit="return confirm('{{ __('site.account.delete_confirm') }}')">
+                <form method="post" action="{{ route('account.delete') }}">
                     @csrf
                     <label class="small" for="account-password">{{ __('site.account.password') }}</label>
                     <input id="account-password" type="password" name="password" required autocomplete="current-password">
                     @error('password')
+                        <p class="tiny" style="color:#b3261e">{{ $message }}</p>
+                    @enderror
+                    <label class="small" style="display:block;margin-block:.7rem">
+                        <input type="checkbox" name="confirm_deletion" value="1" required>
+                        {{ __('site.account.delete_confirm') }}
+                    </label>
+                    @error('confirm_deletion')
                         <p class="tiny" style="color:#b3261e">{{ $message }}</p>
                     @enderror
                     <button class="btn btn-plain btn-sm" type="submit">{{ __('site.account.delete_button') }}</button>

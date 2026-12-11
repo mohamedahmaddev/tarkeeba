@@ -292,6 +292,7 @@ return [
         'welcome' => 'أهلاً :name، حسابك جاهز.',
     ],
     'search' => [
+        'content_type' => 'نوع المحتوى',
         'title' => 'بحث',
         'placeholder' => 'ابحث عن زيت، تركيبة، أو شخص',
         'results_for' => 'نتائج البحث عن',
