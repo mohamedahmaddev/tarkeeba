@@ -368,6 +368,12 @@ return [
         'label_ar' => 'Arabic label',
         'label_en' => 'English label',
     ],
+    'retag' => [
+        'title' => 'Edit question tags',
+        'instructions' => 'Choose one to five existing tags. This changes the category labels, not the question text or perfume ratios.',
+        'tags' => 'Tags',
+        'saved' => 'Question tags updated.',
+    ],
     'duplicate_ballots' => [
         'close' => 'Vote to mark duplicate',
         'reopen' => 'Vote to reopen',

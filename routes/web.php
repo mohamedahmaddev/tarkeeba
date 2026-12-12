@@ -132,6 +132,8 @@ Route::middleware(['auth', 'not-banned'])->group(function () {
 
     Route::get('/questions/create/new', [QuestionController::class, 'create'])->name('questions.create');
     Route::post('/questions', [QuestionController::class, 'store'])->middleware('throttle:posting')->name('questions.store');
+    Route::get('/questions/{question}/retag', [\App\Http\Controllers\QuestionRetagController::class, 'edit'])->name('questions.retag.edit');
+    Route::patch('/questions/{question}/retag', [\App\Http\Controllers\QuestionRetagController::class, 'update'])->middleware('throttle:reviews')->name('questions.retag.update');
     Route::get('/questions/{question}/edit', [QuestionController::class, 'edit'])->name('questions.edit');
     Route::put('/questions/{question}', [QuestionController::class, 'update'])->middleware('throttle:posting')->name('questions.update');
     Route::delete('/questions/{question}', [QuestionController::class, 'destroy'])->name('questions.destroy');

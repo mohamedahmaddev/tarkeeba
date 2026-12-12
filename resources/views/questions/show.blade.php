@@ -110,6 +110,10 @@
                 @endauth
             </div>
 
+            @if (app(\App\Http\Controllers\QuestionRetagController::class)->allowed(auth()->user(), $question))
+                <a class="btn btn-plain btn-sm mt-2" href="{{ route('questions.retag.edit', $question) }}">{{ __('site.retag.title') }}</a>
+            @endif
+
             @include('partials.duplicate-ballot')
 
             @if ($canClose && ! $question->duplicateOf && $duplicateCandidates->isNotEmpty())
