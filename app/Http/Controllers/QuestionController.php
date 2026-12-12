@@ -180,13 +180,11 @@ class QuestionController extends Controller
             ->whereKeyNot($question->id)
             ->first();
 
-        if (! $canonical || $canonical->isDuplicate()) {
+        if (! $canonical || ! app(\App\Services\DuplicateBallots::class)->override($question, $canonical->id)) {
             return redirect()
                 ->route('questions.show', $question->slug)
                 ->withErrors(['canonical' => __('qa.duplicate.bad_canonical')]);
         }
-
-        $question->forceFill(['duplicate_of_id' => $canonical->id])->save();
 
         return redirect()
             ->route('questions.show', $question->slug)
@@ -197,7 +195,7 @@ class QuestionController extends Controller
     {
         $this->authorizeAuthor($request, $question);
 
-        $question->forceFill(['duplicate_of_id' => null])->save();
+        abort_unless(app(\App\Services\DuplicateBallots::class)->override($question, null), 404);
 
         return redirect()
             ->route('questions.show', $question->slug)

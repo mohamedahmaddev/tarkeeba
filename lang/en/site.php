@@ -368,6 +368,14 @@ return [
         'label_ar' => 'Arabic label',
         'label_en' => 'English label',
     ],
+    'duplicate_ballots' => [
+        'close' => 'Vote to mark duplicate',
+        'reopen' => 'Vote to reopen',
+        'rule' => 'The change takes effect after :count different members agree.',
+        'canonical' => 'Choose the original question or paste its Tarkeeba link.',
+        'vote' => 'Cast vote',
+        'recorded' => 'Your vote was recorded.',
+    ],
     'post_edits' => [
         'suggest' => 'Suggest an edit',
         'history' => 'Edit history',

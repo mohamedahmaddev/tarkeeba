@@ -110,6 +110,8 @@
                 @endauth
             </div>
 
+            @include('partials.duplicate-ballot')
+
             @if ($canClose && ! $question->duplicateOf && $duplicateCandidates->isNotEmpty())
                 <form class="dup-form" method="post" action="{{ route('questions.duplicate', $question->slug) }}">
                     @csrf

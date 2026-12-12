@@ -135,6 +135,7 @@ Route::middleware(['auth', 'not-banned'])->group(function () {
     Route::get('/questions/{question}/edit', [QuestionController::class, 'edit'])->name('questions.edit');
     Route::put('/questions/{question}', [QuestionController::class, 'update'])->middleware('throttle:posting')->name('questions.update');
     Route::delete('/questions/{question}', [QuestionController::class, 'destroy'])->name('questions.destroy');
+    Route::post('/questions/{question}/duplicate-ballot', [\App\Http\Controllers\DuplicateBallotController::class, 'store'])->middleware('throttle:reviews')->name('duplicate-ballots.store');
     Route::post('/questions/{question}/duplicate', [QuestionController::class, 'markDuplicate'])->name('questions.duplicate');
     Route::delete('/questions/{question}/duplicate', [QuestionController::class, 'unmarkDuplicate'])->name('questions.unduplicate');
 

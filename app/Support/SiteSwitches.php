@@ -38,6 +38,7 @@ class SiteSwitches
                 'section_people' => ['label' => 'قسم المساهمين', 'default' => true],
             ],
             'أزرار العضو' => [
+                'duplicate_ballots' => ['label' => 'تصويت الأعضاء على الأسئلة المكررة وإعادة فتحها', 'default' => true],
                 'post_edit_suggestions' => ['label' => 'اقتراح تعديل على سؤال أو إجابة', 'default' => true],
                 'post_edit_history' => ['label' => 'سجل تعديلات الأسئلة والإجابات', 'default' => true],
                 'community_review' => ['label' => 'مراجعة المجتمع للأعضاء اللي وصلوا لـ١٠٠ نقطة سمعة', 'default' => true],
