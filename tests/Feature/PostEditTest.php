@@ -31,7 +31,6 @@ class PostEditTest extends TestCase
         $body = 'تفاصيل الاختبار الجديدة بعد التصحيح.';
         $path = route('post-edits.store', ['question', $post->id]);
         $this->actingAs($member)->get(route('post-edits.create', ['question', $post->id]))->assertOk()->assertSee($post->body);
-        file_put_contents(public_path('_post_edit_preview.html'), str_replace('http://localhost', 'http://127.0.0.1:8194', $this->get(route('post-edits.create', ['question', $post->id]))->getContent()));
         $this->post($path, ['title' => $post->title, 'body' => $body, 'summary' => 'وضحت الجملة', 'version' => app(PostEdits::class)->version($post)])->assertRedirect($post->url());
         $edit = PostEdit::firstOrFail();
         $this->assertSame('pending', $edit->status);
