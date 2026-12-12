@@ -78,6 +78,7 @@
             @endif
 
             @include('partials.report-button', ['type' => 'question', 'id' => $question->id])
+            @include('partials.post-edit-links', ['type' => 'question', 'post' => $question])
 
             @if ($question->wording === 'quoted')
                 <div class="notice notice-soft" dir="auto">
@@ -207,6 +208,7 @@
                     </div>
 
                     @include('partials.report-button', ['type' => 'answer', 'id' => $answer->id])
+                    @include('partials.post-edit-links', ['type' => 'answer', 'post' => $answer])
 
                     <x-comments :commentable="$answer" :comments="$answer->comments" />
                 </div>

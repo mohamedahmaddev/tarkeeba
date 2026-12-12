@@ -40,6 +40,8 @@ use App\Http\Controllers\SectionController;
 use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/post-history/{type}/{id}', [\App\Http\Controllers\PostEditController::class, 'history'])->whereNumber('id')->name('post-edits.history');
+
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/lang/{locale}', [LocaleController::class, 'update'])->name('locale.update');
 
@@ -147,6 +149,8 @@ Route::middleware(['auth', 'not-banned'])->group(function () {
 
     Route::post('/reviews/{type}/{id}', [ReviewController::class, 'store'])->middleware('throttle:reviews')->name('reviews.store');
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy'])->name('reviews.destroy');
+    Route::get('/post-edits/{type}/{id}', [\App\Http\Controllers\PostEditController::class, 'create'])->whereNumber('id')->name('post-edits.create');
+    Route::post('/post-edits/{type}/{id}', [\App\Http\Controllers\PostEditController::class, 'store'])->whereNumber('id')->middleware('throttle:posting')->name('post-edits.store');
     Route::post('/reports/{type}/{id}', [ReportController::class, 'store'])->middleware('throttle:reviews')->name('reports.store');
     Route::get('/community-review', [\App\Http\Controllers\CommunityReviewController::class, 'index'])->name('community-review.index');
     Route::post('/community-review/{report}', [\App\Http\Controllers\CommunityReviewController::class, 'store'])->middleware('throttle:reviews')->name('community-review.store');
@@ -166,6 +170,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('/reviews/{review}/status', [ReviewModerationController::class, 'updateStatus'])->name('reviews.status');
     Route::delete('/reviews/{review}', [ReviewModerationController::class, 'destroy'])->name('reviews.destroy');
 
+    Route::get('/post-edits', [\App\Http\Controllers\PostEditController::class, 'queue'])->name('post-edits.index');
+    Route::patch('/post-edits/{postEdit}', [\App\Http\Controllers\PostEditController::class, 'review'])->name('post-edits.review');
     Route::get('/reports', [ReportAdminController::class, 'index'])->name('reports.index');
     Route::patch('/reports/{report}', [ReportAdminController::class, 'handle'])->name('reports.handle');
 

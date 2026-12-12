@@ -136,15 +136,21 @@ class QuestionController extends Controller
         $this->authorizeAuthor($request, $question);
         $data = $this->validated($request);
 
-        $question->update([
-            'title' => $data['title'],
-            'body' => $data['body'],
-            'formula_id' => $data['formula_id'] ?? null,
-            'details' => $data['details'] ?: null,
-        ]);
+        \Illuminate\Support\Facades\DB::transaction(function () use ($data, $question, $request): void {
+            $question = Question::query()->lockForUpdate()->findOrFail($question->id);
+            $edits = app(\App\Services\PostEdits::class);
+            $before = $edits->snapshot($question);
+            $question->update([
+                'title' => $data['title'],
+                'body' => $data['body'],
+                'formula_id' => $data['formula_id'] ?? null,
+                'details' => $data['details'] ?: null,
+            ]);
 
-        $question->tags()->sync($this->tags->resolve($data['tags'] ?? [])->pluck('id')->all());
-        $this->tags->refreshCounts();
+            $question->tags()->sync($this->tags->resolve($data['tags'] ?? [])->pluck('id')->all());
+            $this->tags->refreshCounts();
+            $edits->record($question, $request->user(), $before, $edits->snapshot($question), '', 'applied');
+        }, 3);
 
         return redirect()->route('questions.show', $question->slug)->with('status', __('qa.flash.question_updated'));
     }
