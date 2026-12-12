@@ -53,6 +53,15 @@
         @endpush
         @include('partials.oil-blank', ['oil' => $oil])
     @endif
+    @if ($oil->sources->isNotEmpty() && app(\App\Services\Settings::class)->on('oil_catalogue_sources'))
+        <div class="row small mt-2" style="gap:.4rem;flex-wrap:wrap">
+            @foreach ($oil->sources as $source)
+                @if (str_starts_with($source->url, 'https://'))
+                    <a class="chip chip-soft" href="{{ $source->url }}" rel="nofollow noopener noreferrer">{{ __('site.common.source') }}: {{ $source->platform ?: $source->domain() }}</a>
+                @endif
+            @endforeach
+        </div>
+    @endif
 </div>
 
 @include('oils._codes', ['oil' => $oil])

@@ -169,7 +169,7 @@ class EloquentOilRepository
     {
         return Oil::query()
             ->where('slug', $slug)
-            ->with(['section', 'offers' => fn ($q) => $q->orderByDesc('rating_avg'), 'offers.house'])
+            ->with(['section', 'sources', 'offers' => fn ($q) => $q->orderByDesc('rating_avg'), 'offers.house'])
             ->first();
     }
 
