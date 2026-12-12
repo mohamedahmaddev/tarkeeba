@@ -299,6 +299,10 @@ return [
         'all' => 'All',
     ],
     'sections' => [
+        'directory_intro' => 'Choose a topic, or go straight to the oils or formulas listed under it.',
+        'quick_links' => 'Browse content',
+        'oils_count' => ':count oils',
+        'all_oils' => 'Show all oils',
         'title' => 'Sections',
         'subsections' => 'Sub-sections',
         'formulas_count' => ':count formulas',

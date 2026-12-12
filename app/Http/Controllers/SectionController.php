@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Repositories\Eloquent\EloquentFormulaRepository;
 use App\Repositories\Eloquent\EloquentOilRepository;
 use App\Repositories\Eloquent\EloquentSectionRepository;
+use App\Services\SectionDirectory;
+use App\Services\Settings;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -16,8 +18,12 @@ class SectionController extends Controller
         private readonly EloquentOilRepository $oils,
     ) {}
 
-    public function index(): View
+    public function index(Settings $settings, SectionDirectory $directory): View
     {
+        if ($settings->on('section_directory')) {
+            return view('sections.directory', ['groups' => $directory->index()]);
+        }
+
         return view('sections.index', [
             'sections' => $this->sections->tree(),
         ]);
@@ -27,6 +33,8 @@ class SectionController extends Controller
     {
         $section = $this->sections->findBySlug($slug);
         abort_if($section === null || ! $section->is_active, 404);
+
+        $section->load(['children' => fn ($query) => $query->active()]);
 
         $filters = [
             'sort' => $request->string('sort')->toString() ?: 'newest',

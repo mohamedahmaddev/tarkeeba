@@ -68,12 +68,16 @@ class Section extends Model
         return route('sections.show', $this->slug);
     }
 
-    public function descendantIds(): array
+    public function descendantIds(array $visited = []): array
     {
+        if (in_array($this->id, $visited, true)) {
+            return [];
+        }
         $ids = [$this->id];
+        $visited[] = $this->id;
 
-        foreach ($this->children as $child) {
-            $ids = array_merge($ids, $child->descendantIds());
+        foreach ($this->children->where('is_active', true) as $child) {
+            $ids = array_merge($ids, $child->descendantIds($visited));
         }
 
         return $ids;

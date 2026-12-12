@@ -300,6 +300,10 @@ return [
         'all' => 'الكل',
     ],
     'sections' => [
+        'directory_intro' => 'اختار موضوع، أو افتح الزيوت والتركيبات اللي تحته على طول.',
+        'quick_links' => 'تصفّح المحتوى',
+        'oils_count' => ':count زيت',
+        'all_oils' => 'عرض كل الزيوت',
         'title' => 'الأقسام',
         'subsections' => 'الأقسام الفرعية',
         'formulas_count' => ':count تركيبة',

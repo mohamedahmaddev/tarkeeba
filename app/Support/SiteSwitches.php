@@ -33,6 +33,7 @@ class SiteSwitches
                 'section_codes' => ['label' => 'قسم أكواد العطور', 'default' => true],
                 'section_alcohols' => ['label' => 'قسم الكحول', 'default' => true],
                 'section_oils' => ['label' => 'قسم الزيوت', 'default' => true],
+                'section_directory' => ['label' => 'دليل الأقسام الجديد مع عدد الزيوت والتركيبات', 'default' => true],
                 'section_sections' => ['label' => 'قسم الأقسام', 'default' => true],
                 'section_tags' => ['label' => 'قسم الوسوم', 'default' => true],
                 'section_people' => ['label' => 'قسم المساهمين', 'default' => true],

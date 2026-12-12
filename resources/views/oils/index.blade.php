@@ -16,7 +16,11 @@
 
 <x-banner key="oils" />
 
+@if ($section)
+    <p class="row small mt-2" style="gap:.5rem"><span class="chip">{{ $section->name() }}</span><a href="{{ route('oils.index') }}">{{ __('site.sections.all_oils') }}</a></p>
+@endif
 <form class="filter-bar mt-3" method="get" action="{{ route('oils.index') }}">
+    @if ($section)<input type="hidden" name="section" value="{{ $section->slug }}">@endif
     <div class="field">
         <label for="q">{{ __('site.filters.q') }}</label>
         <input id="q" type="search" name="q" value="{{ $filters['q'] ?? '' }}">

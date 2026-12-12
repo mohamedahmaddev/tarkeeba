@@ -29,9 +29,14 @@ class OilController extends Controller
 
     public function index(Request $request): View
     {
+        $sectionSlug = $request->string('section')->toString();
+        $section = $sectionSlug !== '' ? $this->sections->findBySlug($sectionSlug) : null;
+        abort_if($sectionSlug !== '' && (! $section || ! $section->is_active), 404);
+
         $filters = [
             'q' => $request->string('q')->toString(),
             'family' => $request->string('family')->toString(),
+            'section_ids' => $section?->descendantIds() ?? [],
             'scope' => $request->string('scope')->toString(),
             'sort' => $request->string('sort')->toString() ?: 'popular',
         ];
@@ -43,6 +48,7 @@ class OilController extends Controller
             ],
             'oils' => $this->oils->paginate($filters),
             'filters' => $filters,
+            'section' => $section,
             'families' => Oil::query()->published()->whereNotNull('family')->distinct()->orderBy('family')->pluck('family'),
             'aliases' => \App\Support\OilAliases::expand($filters['q']),
         ]);
