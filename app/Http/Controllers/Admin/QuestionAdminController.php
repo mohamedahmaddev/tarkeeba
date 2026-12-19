@@ -16,6 +16,7 @@ use App\Models\Question;
 use App\Services\QuestionDuplicates;
 use App\Services\Slugger;
 use App\Support\PhonePriceGuard;
+use App\Support\SearchText;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -66,9 +67,12 @@ class QuestionAdminController extends Controller
             return back()->withInput()->withErrors(['answers' => __('site.admin.needs_answer')]);
         }
 
+        $reserved = $this->reserve($record);
         $report = $this->run([$record], 'admin');
 
         if ($report->created === 0 && $report->updated === 0 && $report->unchanged === 0) {
+            $reserved?->delete();
+
             return back()->withInput()->withErrors(['title' => $this->problems($report)]);
         }
 
@@ -94,6 +98,10 @@ class QuestionAdminController extends Controller
         $report = $this->run($records, 'admin-import', $data['mode'] === 'preview');
 
         if ($data['mode'] === 'run') {
+            foreach ($records as $record) {
+                $this->reserve($record);
+            }
+
             return redirect()
                 ->route('admin.questions.index')
                 ->with('status', $this->summary($report).$this->problems($report, true));
@@ -273,6 +281,51 @@ class QuestionAdminController extends Controller
         $record['source_label'] = trim((string) ($record['source_label'] ?? '')) ?: __('site.admin.team_source');
 
         return $this->defaults($record);
+    }
+
+    /**
+     * A second question from one link is legitimate: one article answers more
+     * than one question. The corpus rule is one link one question, so the run
+     * would adopt the older question and rewrite it. Writing this question's
+     * row first gives it its own key, and the run then finds it by its title
+     * instead of taking over the question that was already there.
+     *
+     * @param  array<string, mixed>  $record
+     */
+    private function reserve(array $record): ?Question
+    {
+        $url = trim((string) ($record['source_url'] ?? ''));
+        $title = trim((string) ($record['title'] ?? ''));
+
+        if ($url === '' || $title === '') {
+            return null;
+        }
+
+        $onLink = Question::query()->where('source_url', $url)->get(['id', 'title']);
+
+        if ($onLink->isEmpty() || $onLink->contains(fn (Question $question) => $question->title === $title)) {
+            return null;
+        }
+
+        $account = (new AuthorPicker())->importAccount();
+
+        return Question::query()->create([
+            'user_id' => $account->id,
+            'title' => $title,
+            'slug' => app(Slugger::class)->unique($title, Question::class),
+            'body' => trim((string) ($record['body'] ?? '')) ?: $title,
+            'source_url' => $url,
+            'source_label' => trim((string) ($record['source_label'] ?? '')) ?: null,
+            'source_platform' => trim((string) ($record['source_platform'] ?? '')) ?: null,
+            'published_at' => trim((string) ($record['published_at'] ?? '')) ?: null,
+            'licence' => trim((string) ($record['licence'] ?? '')) ?: null,
+            'wording' => (string) ($record['wording'] ?? 'paraphrase'),
+            'import_key' => hash('sha256', SearchText::normalize($url).'|'.SearchText::normalize($title)),
+            'import_batch' => 'admin',
+            'status' => 'published',
+            'is_seeded' => true,
+            'last_activity_at' => now(),
+        ]);
     }
 
     /**
