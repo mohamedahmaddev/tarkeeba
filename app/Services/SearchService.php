@@ -19,6 +19,7 @@ class SearchService
         private readonly EloquentFormulaRepository $formulas,
         private readonly EloquentOilRepository $oils,
         private readonly EloquentUserRepository $users,
+        private readonly FuzzySearch $fuzzy,
     ) {}
 
     /**
@@ -37,6 +38,12 @@ class SearchService
 
         $formulas = $this->formulas->paginate(['q' => $term, 'section_ids' => $sectionIds], 20)->getCollection();
         $oils = $this->oils->paginate(['q' => $term, 'section_ids' => $sectionIds], 20)->getCollection();
+
+        // A word with a letter missing or swapped is retried before the page
+        // says nothing matched: the same fallback the oil catalogue has.
+        if ($formulas->isEmpty()) {
+            $formulas = $this->fuzzy->formulas($term, 20);
+        }
         $people = $this->users->search($term, 12);
 
         $questions = Question::query()
@@ -46,6 +53,10 @@ class SearchService
             ->orderByDesc('votes_count')
             ->limit(15)
             ->get();
+
+        if ($questions->isEmpty()) {
+            $questions = $this->fuzzy->questions($term, 15);
+        }
 
         $like = '%'.mb_strtolower($term).'%';
         $houses = House::query()
