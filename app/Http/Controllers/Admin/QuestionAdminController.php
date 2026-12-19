@@ -78,7 +78,7 @@ class QuestionAdminController extends Controller
 
         return redirect()
             ->route('admin.questions.index')
-            ->with('status', $this->summary($report).$this->problems($report, true));
+            ->with('status', $this->summary($report, $reserved === null ? 0 : 1).$this->problems($report, true));
     }
 
     public function import(Request $request): View|RedirectResponse
@@ -367,10 +367,10 @@ class QuestionAdminController extends Controller
         return $report;
     }
 
-    private function summary(ImportReport $report): string
+    private function summary(ImportReport $report, int $reserved = 0): string
     {
         return implode(' · ', [
-            __('site.admin.qa_created', ['count' => $report->created]),
+            __('site.admin.qa_created', ['count' => $report->created + $reserved]),
             __('site.admin.qa_updated', ['count' => $report->updated + $report->unchanged]),
             __('site.admin.qa_rejected', ['count' => $report->rejected]),
             __('site.admin.qa_answers_created', ['count' => $report->answersCreated]),
