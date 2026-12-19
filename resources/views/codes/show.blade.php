@@ -26,7 +26,8 @@
         <p class="prose mt-2" dir="auto">{{ app()->getLocale() === 'en' && $code->note_en ? $code->note_en : $code->note_ar }}</p>
     @endif
 
-    @if ($code->hasPoll())
+    @inject('settings', \App\Services\Settings::class)
+    @if ($code->hasPoll() && $settings->on('codes_numbers_note'))
         <div class="notice notice-soft" dir="auto">
             <x-icon name="alert" :size="16" />
             <span>{{ __('codes.numbers.lead') }}</span>
