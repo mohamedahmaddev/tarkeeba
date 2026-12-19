@@ -1,0 +1,43 @@
+{
+  "batch": "public-sources-3",
+  "note": "سؤالان مكتوبان بالعربي من الأول من مصادر عامة: منتدى Basenotes عن نسبة الماء اللي بتعكّر الخلطة، ومقال Fragrantica عن التعتيق جوه المصنع. الأصل الإنجليزي محفوظ جنب كل إجابة.",
+  "records": [
+    {
+      "title": "حطيت ٣٠٪ ماء على الكحول والزيت فطلعت الخلطة عكرة — إيه الغلط؟",
+      "body": "خلطت كحول عطري مع زيت صندل وماء مقطر، والخلطة بقت عكرة. إيه الغلط فى المقادير، وإيه القاعدة الصح للماء فى العطر؟",
+      "source_url": "https://basenotes.com/threads/cloudy-mixture.382347/",
+      "source_label": "Basenotes — Cloudy mixture",
+      "source_platform": "forum",
+      "published_at": "2014-06-08",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "تعتيق وفلترة",
+      "tags": ["ماء", "عكارة", "كحول"],
+      "answers": [
+        {"body": "الزيت والماء مش بيتخلطوا: سيب الماء المقطر بره وجرّب تانى.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://basenotes.com/threads/cloudy-mixture.382347/", "original_body": "Oil and water don't mix. Leave out the distilled water, and try again."},
+        {"body": "نسبة ٣٠٪ ماء غالباً هتعمل مشاكل. ممكن تضيف ماء قليل جداً حسب كمية الزيت، بس مش بالنسبة دى.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://basenotes.com/threads/cloudy-mixture.382347/", "original_body": "You can sometimes add a little water, depending on how much oil that has been added but 30% water is likely to cause problems."},
+        {"body": "نصيحة المبتدئين: مفيش ماء خالص فى أول شغل ليك، لأن فرصة إن الخلطة تبوظ عالية ومفيش داعى ليها.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://basenotes.com/threads/cloudy-mixture.382347/", "original_body": "The tip is no water.... ever. Water can be added in certain situations but the chances of it going wrong, especially for a beginner, are quite high and there's really no need for it."}
+      ]
+    },
+    {
+      "title": "التعتيق جوه المصنع: كام أسبوع بيسيبوا العطر قبل التعبئة؟",
+      "body": "بسمع إن العطور بتتعتى قبل ما تتباع. إيه اللي بيحصل جوه المصنع بالظبط، وكام مدة بيستنى فيها العطر قبل التعبئة؟",
+      "source_url": "https://www.fragrantica.com/news/Dear-Fragrantica-How-Does-Fragrance-Maturation-Work-13086.html",
+      "source_label": "Fragrantica — Dear Fragrantica: How Does Fragrance Maturation Work?",
+      "source_platform": "magazine",
+      "published_at": "2019-12-17",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "تعتيق وفلترة",
+      "tags": ["تعتيق", "تصنيع", "تخزين"],
+      "answers": [
+        {"body": "فى الإنتاج فيه مكان مخصوص اسمه «مكان التعتيق» بتقعد فيه البراميل من أسبوعين لتلاتة أسابيع قبل ما تتعبأ فى الأزازز.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://www.fragrantica.com/news/Dear-Fragrantica-How-Does-Fragrance-Maturation-Work-13086.html", "original_body": "There is a dedicated waiting space for the liquid to \"sit\" before being filled into individual bottles, which is indeed called \"the maceration place\" where barrels sit for two to three weeks."},
+        {"body": "قبل ما ينزل السوق، العطر بيتعرض لاختبارات إجهاد: حرارة وبرودة وأشعة فوق بنفسجية، والمطلوب إن اللون والريحة ما يتغيروش وما يظهرش راسب.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://www.fragrantica.com/news/Dear-Fragrantica-How-Does-Fragrance-Maturation-Work-13086.html", "original_body": "Several stress tests are performed, like exposure to heat, cold, ultraviolet, etc. The fragrance must not change its color or smell, and no sediments should appear."},
+        {"body": "الاختبارات دى بتاخد حوالى ستة شهور، وفيها كمان اختبار توافق العطر مع الأزازة والرشاش نفسهم.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://www.fragrantica.com/news/Dear-Fragrantica-How-Does-Fragrance-Maturation-Work-13086.html", "original_body": "The testing takes about six months. At the same time... finished fragrances are poured into flacons with sprays and again subjected to stress tests to check the compatibility of the fragrance solution with the chosen bottle and spray design."},
+        {"body": "معنى ده إن العطر اللى بيوصلك نظرياً جاهز، وأى تغيير بعده فى الأزازة بيبقى تعتيق بطيء أو تلف حسب التخزين، مش خطوة إنتاج ناقصة.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://www.fragrantica.com/news/Dear-Fragrantica-How-Does-Fragrance-Maturation-Work-13086.html", "original_body": "You can therefore rest assured that the production frame does allow for adequate time of \"melding together,\" and theoretically the finished fragrance is ready to be enjoyed by the person buying it."}
+      ]
+    }
+  ]
+}
