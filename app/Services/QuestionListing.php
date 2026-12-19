@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Question;
+use App\Services\FuzzySearch;
 use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -38,8 +39,15 @@ class QuestionListing
             default => $query->orderByDesc('created_at'),
         };
 
+        $questions = $query->paginate(30)->withQueryString();
+
+        if ($term !== '' && $questions->total() === 0) {
+            $fuzzy = app(FuzzySearch::class);
+            $questions = $fuzzy->page($fuzzy->questions($term, 120), 30)?->withQueryString() ?? $questions;
+        }
+
         return [
-            'questions' => $query->paginate(30)->withQueryString(),
+            'questions' => $questions,
             'sort' => $sort,
             'term' => $term,
             'activeTag' => $tagSlug !== '' ? Tag::query()->where('slug', $tagSlug)->first() : null,
