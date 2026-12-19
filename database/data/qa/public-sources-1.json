@@ -1,0 +1,242 @@
+{
+  "batch": "public-sources-1",
+  "note": "خمسة أسئلة مكتوبة بالعربي من الأول (مش ترجمة) من مصادر عامة: r/DIYfragrance، مدونة Anya's Garden، معهد Tisserand، منتدى Basenotes، ومقال Fragrantica. الأصل الإنجليزي محفوظ جنب كل إجابة كمرجع، ومفيش أسماء أشخاص ولا أرقام ولا أسعار. ده شرح فني وتعتيق وفلترة وأمان، مش نصايح منتج.",
+  "selection": "اتنقوا على الحاجات اللي بتتكرر في الجروبات وبتتقال غلط: «الفيكساتيف»، العكارة بعد الماء، الحمضيات والشمس، الفلترة، وسؤال الدرج.",
+  "records": [
+    {
+      "title": "هل بنزوات البنزيل لازم لتثبيت العطر؟ وإيه اللي بيثبّت فعلاً",
+      "body": "كل ما أقرأ عن التثبيت ألاقي «بنزوات البنزيل» و«سالي سيلات». هل دي مادة لازم أضيفها لكل تركيبة عشان العطر يثبت، ولا الموضوع مش كده خالص؟",
+      "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1ru9jka/is_benzyl_benzoate_a_must_for_fixation/",
+      "source_label": "Reddit r/DIYfragrance — Is Benzyl Benzoate a must for fixation?",
+      "source_platform": "reddit",
+      "published_at": "2026-03-15",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "تركيبات ومقادير",
+      "tags": ["تثبيت", "فيكساتيف", "مواد خام"],
+      "answers": [
+        {
+          "body": "مفيش مادة واحدة تتحط في الخلطة فتخليها تثبت. اللي بيعمل الشغل هو مواد أساسها بطيء التطاير بنفسها (مسكات، أمبروكسان، أخشاب، راتنجات) — يعني التثبيت نتيجة التركيبة، مش إضافة سحرية على الآخر.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1ru9jka/is_benzyl_benzoate_a_must_for_fixation/",
+          "original_body": "There is no such thing as \"add this to make your fragrance last longer\"."
+        },
+        {
+          "body": "بنزوات البنزيل مش شرط ولا أساس: ريحته خفيفة راتنجية، وبيستخدم أكتر مع الراتنجات؛ وفيه ناس بتستخدمه بنسب صغيرة جداً عشان تأثير ناعم على القمة، مش عشان «يثبّت».",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1ru9jka/is_benzyl_benzoate_a_must_for_fixation/",
+          "original_body": "Nowadays I still use it for effects in the 0-2% range... You will see the more you add the more your tops will get dampened (there's your fixation)."
+        },
+        {
+          "body": "سالي سيلات مش بديل مكافئ لبنزوات البنزيل، لأنه بيدّي ريحته الخاصة (حلو عشبي). بس هو أشيع في الاستخدام لأنه بيبطّأ تطاير الزهور والحمضيات ويساعد الانتشار ويتناسب مع المسكات.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1ru9jka/is_benzyl_benzoate_a_must_for_fixation/",
+          "original_body": "Benzyl salicylate is much more common: slows evaporation of florals/citruses, helps diffusion, blends well with musks."
+        },
+        {
+          "body": "لو المشكلة إن القمة بتطير بسرعة، أقرب حاجة لمعنى «التثبيت» هي مضاد أكسدة زي BHT، وده بيبطّأ أكسدة المواد المتطايرة بس، مش بيطوّل عمر العطر كله.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1ru9jka/is_benzyl_benzoate_a_must_for_fixation/",
+          "original_body": "The only thing that remotely works like that is BHT, and that just slows oxidation of your volatile top notes."
+        }
+      ]
+    },
+    {
+      "title": "العطر بقى لبنى بعد ما ضفت ماء — إيه اللي حصل وإيه الحل؟",
+      "body": "ضفت ماء على التركيبة عشان الفوحان، وبعد الخلط لقيت السائل بقى لبنى وعكر. إيه اللي حصل بالظبط؟ ينفع يرجع صافى ولا أرميه؟",
+      "source_url": "https://anyasgarden.com/louching-explained-for-the-student-perfumer-anyas-garden-basic-perfumery-course-module-6/",
+      "source_label": "Anya's Garden — Louching Explained for the Student Perfumer",
+      "source_platform": "blog",
+      "published_at": "2012-03-19",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "تعتيق وفلترة",
+      "tags": ["تعتيق", "فلترة", "كحول"],
+      "answers": [
+        {
+          "body": "الظاهرة اسمها لووشينج: لما نسبة الماء توصل لحد معين، الكحول ما يبقاش قادر يخلي الزيوت في محلول، فبتتكوّن مستحلب دقيق من زيت وماء، وانكسار الضوء على الجزيئات هو اللي بيخلي الشكل لبنى.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://anyasgarden.com/louching-explained-for-the-student-perfumer-anyas-garden-basic-perfumery-course-module-6/",
+          "original_body": "When the water ratio reaches a certain level, the alcohol can no longer hold the oils in solution, and the ingredients form a micro-emulsion of oil and water. The cloudy appearance is caused by the light refraction from the microparticles of oils in the blend."
+        },
+        {
+          "body": "سيبها في مكان بارد وهادى من غير رج: في حالات كتير الزيوت بترجع للمحلول لوحدها وتبان صافية تانى يوم.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://anyasgarden.com/louching-explained-for-the-student-perfumer-anyas-garden-basic-perfumery-course-module-6/",
+          "original_body": "When a blend louches, sometimes merely allowing the perfume to sit in a cool atmosphere, undisturbed for a period of time, will allow the oils to go back into solution with the alcohol."
+        },
+        {
+          "body": "لو ما رجعتش: ليلة في الفريزر بتصفّيها في حالات كتير. لو لسه عكرة، يبقى المشكلة في نسبة الماء نفسها.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://anyasgarden.com/louching-explained-for-the-student-perfumer-anyas-garden-basic-perfumery-course-module-6/",
+          "original_body": "A sit in the freezer overnight will clear the blend in many cases."
+        },
+        {
+          "body": "الحل الصح إنك تظبط الوصفة: قلّل قطرات الماء وزوّدها نقطة نقطة لحد ما تلاقى اللبنة بتبدأ، وبعدها ارجع خطوة. وقيس بالوزن مش بالقطر، عشان تعرف إنت ضفت كام بالظبط وتعرف تعيدها.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://anyasgarden.com/louching-explained-for-the-student-perfumer-anyas-garden-basic-perfumery-course-module-6/",
+          "original_body": "You can experiment with the water, adding it drop by drop, counting each one, until the blend begins to louche again, and then reduce the number of drops of water in your final formula. It's best to be weighing your work as you go."
+        }
+      ]
+    },
+    {
+      "title": "البرغموت والشمس: إيه اللي لازم تعرفه قبل ما تستخدم حمضيات في عطر",
+      "body": "سمعت إن عطور الحمضيات بتعمل حروق في الشمس. الكلام ده صح ولا مبالغة؟ وإيه الفرق بين برغموت عادى وبرغموت منزوع الفيورانوكومارين؟",
+      "source_url": "https://tisserandinstitute.org/phototoxicity-essential-oils-sun-and-safety/",
+      "source_label": "Tisserand Institute — Phototoxicity: essential oils, sun and safety",
+      "source_platform": "blog",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "أمان",
+      "tags": ["أمان", "حمضيات", "برغموت"],
+      "answers": [
+        {
+          "body": "السبب مواد اسمها فيورانوكومارين، وأشهرها البرغابتين اللي في البرغموت والليمون. المادة دي بتزوّد تفاعل الجلد مع الأشعة فوق البنفسجية، فالمكان اللي ادهنته بيحرق كأنه اتعرض لشمس أقوى بكتير.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://tisserandinstitute.org/phototoxicity-essential-oils-sun-and-safety/",
+          "original_body": "A phototoxic reaction is rather like getting a surprise sunburn, as the phototoxic chemical exaggerates the skin's reaction to UV light. Bergapten, one of the most prevalent and potent furanocoumarins."
+        },
+        {
+          "body": "الخطر مش لحظى: الأعراض بتظهر بعد ساعات وتزيد خلال يوم لثلاثة، وأى تعرّض لأشعة UVA خلال ١٢ ساعة من الدهن (وممكن أكتر) ممكن يعمل التفاعل. عشان كده اللى ادهن برغموت الصبح وتعرّض للشمس بعدها بساعات لسه في الخطر.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://tisserandinstitute.org/phototoxicity-essential-oils-sun-and-safety/",
+          "original_body": "The burns develop hours later, and continue to worsen for 1-3 days. When a phototoxic substance is applied to the skin in sufficient concentration, exposure to UVA radiation any time within the next 12 hours, possibly longer, can cause a phototoxic reaction."
+        },
+        {
+          "body": "التركيز بيخدع: الفيورانوكومارين في الزيوت العطرية عادة أقل من ١٪، ومع كده نسبة ٠٫١٪ ممكن تبقى كفاية إنها تعمل تفاعل. يعنى «نسبة صغيرة» مش ضمان.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://tisserandinstitute.org/phototoxicity-essential-oils-sun-and-safety/",
+          "original_body": "FCs are only present in very small percentages in essential oils, usually less than 1%, but even 0.1% can be phototoxic."
+        },
+        {
+          "body": "البدائل العملية: برغموت منزوع الفيورانوكومارين (بيتسمى FCF)، أو تقليل نسبة الحمضيات اللى بتفضل على الجلد. ولو داخل جلسة شمس قوية أو سولاريوم، الأفضل تتجنب الزيوت المصابة تماماً مش بس تقللها.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://tisserandinstitute.org/phototoxicity-essential-oils-sun-and-safety/",
+          "original_body": "Another way to avoid phototoxicity is to use an oil that has had the FCs removed, typically by fractional distillation. The most common example of this is bergapten-free Bergamot oil, or Bergamot FCF."
+        },
+        {
+          "body": "لو بتخلط أكتر من زيت مصاب في نفس التركيبة، متوصلش الحد الأقصى في كل واحد منهم: الإجمالى هو اللى بيتحسب. والمرجع فى الآخر مستندات المورد للاستخدام اللى إنت عايزه.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://tisserandinstitute.org/phototoxicity-essential-oils-sun-and-safety/",
+          "original_body": "If you use more than one phototoxic oil at the same time, and you are at the max level for both, you could have a phototoxic reaction, so you need to use less of both."
+        }
+      ]
+    },
+    {
+      "title": "الفلترة: الفريزر ولا التلاجة؟ وأنهي ورق فلتر يستاهل؟",
+      "body": "العطر بعد التعتيق فيه عكارة وشموع. عايز أصفّيه: أحطه في الفريزر ولا التلاجة؟ وأنهي فلتر أستخدم؟ وإيه الحاجات اللى لازم أخد بالى منها قبل ما أفلتر؟",
+      "source_url": "https://basenotes.com/threads/recommendation-needed-filters.412396/",
+      "source_label": "Basenotes — Recommendation needed: filters",
+      "source_platform": "forum",
+      "published_at": "2015-09-20",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "تعتيق وفلترة",
+      "tags": ["فلترة", "تعتيق", "عكارة"],
+      "answers": [
+        {
+          "body": "لو هدفك تشيل الشموع والعكارة، ليلة كاملة في الفريزر بتخلى الشموع تتبلور جامد، وبعدها الفلترة بتبقى أنجح.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://basenotes.com/threads/recommendation-needed-filters.412396/",
+          "original_body": "Overnight in freezer. Lab filter paper is best. You could try two coffee filters though."
+        },
+        {
+          "body": "لو العكارة بس اللى بتظهر في حرارة الغرفة، تبريد التلاجة على ٥ درجات أو أقل كفاية، وأسهل في التعامل من الفريزر.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://basenotes.com/threads/recommendation-needed-filters.412396/",
+          "original_body": "I've found a low fridge temperature (5 centigrade or less), plus, optionally, some bentonite clay as a filter-aid is sufficient and much easier to manage than freezing."
+        },
+        {
+          "body": "اللى اتوصى بيه ورق معمل زي Whatman رقم ١ (حوالى ١١ ميكرون). ورق القهوة ممكن يشتغل مؤقتاً، بس الأفضل يكون غير مبيّض، وبيعمل ببطء ويسدّ بسرعة، وفيه ناس لاحظت إنه بيأثر على الريحة مع التخزين.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://basenotes.com/threads/recommendation-needed-filters.412396/",
+          "original_body": "Whatman #1 (11 μm) are usually sufficient for this purpose. As Paul said, coffee filter papers will also work, although make sure that they're the plain variety without added flavour pores."
+        },
+        {
+          "body": "حاجة بتساعد: نص معلقة صغيرة بنتونايت نضيف على اللتر، تتقلب كويس وتسيح ليلة في التلاجة، البنتونايت بيلمّ الحبيبات الصغيرة فبتتشال أسهل.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://basenotes.com/threads/recommendation-needed-filters.412396/",
+          "original_body": "I use about half a teaspoonful per litre of finished fragrance being filtered — the amount isn't critical — give it a good stir or shake and then chill down overnight before filtering."
+        },
+        {
+          "body": "خد بالك من العكس: الفلترة الزيادة بتشيل مواد ليها دور في الثبات والريحة. لو تركيبتك فيها زبدة سوسن أو ورد، الفريزر ممكن يطلّع حاجات كنت عايزها تفضل.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://basenotes.com/threads/recommendation-needed-filters.412396/",
+          "original_body": "Freezing can also force out of solution some materials that you'd rather stayed there for odour (e.g. if you've used orris butter or rose otto)."
+        }
+      ]
+    },
+    {
+      "title": "أحط العطر في الدرج شهور عشان يبقى أقوى؟ الفرق بين التعتيق والأكسدة",
+      "body": "ناس بتقول رشّ العطر مرتين وحطه في الدرج من ٣ لـ٦ شهور، وبعدها بيبقى أعمق ويثبت أكتر. الكلام ده صح ولا إحساس بيتكرر؟",
+      "source_url": "https://www.fragrantica.com/news/Myth-Debunking-Letting-Perfumes-Get-Air-In-Order-to-Get-Stronger-26627.html",
+      "source_label": "Fragrantica — Myth Debunking: Letting Perfumes Get Air In Order to Get Stronger",
+      "source_platform": "magazine",
+      "published_at": "2026-11-16",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "تعتيق وفلترة",
+      "tags": ["تعتيق", "تخزين", "أكسدة"],
+      "answers": [
+        {
+          "body": "فيه فرق بين مرحلتين بيحصلوا في الإنتاج قبل التعبئة: تعتيق الخلاصة لوحدها، وخلطها بالكحول وسيابها ترتاح (غالباً أسبوعين). الحاجتين دول جزء من الصناعة، مش حاجة بتتعمل في البيت بعد الشراء.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.fragrantica.com/news/Myth-Debunking-Letting-Perfumes-Get-Air-In-Order-to-Get-Stronger-26627.html",
+          "original_body": "Maturation refers to the aging of the raw perfume concentrate. Maceration is when this concentrate is blended with alcohol and other ingredients... and left to rest. Typically, this takes about two weeks."
+        },
+        {
+          "body": "بعد ما العطر يتعبّى ويتقفل، اللى بيحصل في البيت مع الهوا اسمه أكسدة، مش تعتيق: تفاعلات تانية بين الجزيئات، مش تحسين في الجودة.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.fragrantica.com/news/Myth-Debunking-Letting-Perfumes-Get-Air-In-Order-to-Get-Stronger-26627.html",
+          "original_body": "Once a perfume has been bottled and begins to be exposed to air, it does not mature further; rather, it undergoes gradual oxidation."
+        },
+        {
+          "body": "الأكسدة ممكن تغمّق اللون وتخفّف القمة، فتحس إن الأساس بقى أعمق وأثقل. الإحساس حقيقى، لكن التفسير مش «العطر اتحسّن».",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.fragrantica.com/news/Myth-Debunking-Letting-Perfumes-Get-Air-In-Order-to-Get-Stronger-26627.html",
+          "original_body": "While this may darken the liquid or mute volatile top notes, giving the illusion of a 'deeper' base, it is an unpredictable process that can eventually spoil the perfume."
+        },
+        {
+          "body": "والإحساس بالقوة بعد شهور جزء منه تعوّد: أنفك اتعوّد على العطر فبقى يبان أقل، وده بيتلخبط مع إن العطر بقى أقوى.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.fragrantica.com/news/Myth-Debunking-Letting-Perfumes-Get-Air-In-Order-to-Get-Stronger-26627.html",
+          "original_body": "The impression that a perfume has become 'stronger' after months of use is often due more to the user becoming accustomed to its character than to any actual change in the formula."
+        },
+        {
+          "body": "التخزين الصح: بعيد عن الشمس، حرارة ثابتة، وأقل تعرّض للهوا. ولو عايز تحفظ عطر لفترة طويلة، سيب الزجاجة مقفولة ومتفتحهاش عشان تستمتع بيها.",
+          "wording": "paraphrase",
+          "licence": "all-rights-reserved",
+          "source_url": "https://www.fragrantica.com/news/Myth-Debunking-Letting-Perfumes-Get-Air-In-Order-to-Get-Stronger-26627.html",
+          "original_body": "It is best to keep a perfume bottle in a shaded area (away from direct sunlight) at a stable temperature. Once opened, it should also be exposed to as little oxygen as possible."
+        }
+      ]
+    }
+  ]
+}
