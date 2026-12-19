@@ -15,7 +15,16 @@ class EloquentFormulaRepository
 {
     public function paginate(array $filters, int $perPage = 30): LengthAwarePaginator
     {
-        return $this->query($filters)->paginate($perPage)->withQueryString();
+        $page = $this->query($filters)->paginate($perPage)->withQueryString();
+
+        // The same second attempt the oil catalogue makes: one letter out and
+        // the formula still turns up instead of an empty page.
+        if (($filters['q'] ?? '') !== '' && $page->total() === 0) {
+            $fuzzy = app(\App\Services\FuzzySearch::class);
+            $page = $fuzzy->page($fuzzy->formulas((string) $filters['q'], 120), $perPage)?->withQueryString() ?? $page;
+        }
+
+        return $page;
     }
 
     public function featured(int $limit = 3): Collection
