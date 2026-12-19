@@ -1,0 +1,47 @@
+{
+  "batch": "group-verbatim-6",
+  "allow_short_answers": true,
+  "source": {
+    "group": "https://www.facebook.com/groups/658672759525736/",
+    "name": "مستلزمات وعطور الجامع الاحمر",
+    "platform": "facebook_group",
+    "note": "النصوص زي ما اتكتبت (verbatim) من بوستات وتعليقات الجروب. الأسماء الشخصية وأسماء المحلات وأرقام التليفونات والإعلانات والأسعار متشالة."
+  },
+  "records": [
+    {
+      "title": "كحول ميسببش عطس مع بيانكو لاتيه: العيب فى الكحول ولا فى النوتة؟",
+      "body": "هل فى كحول كويس ميسببش عطس مع بيانكو لاتيه؟ أنا تقريباً جربت معظم أنواع الكحول ومعظم أنواع البيانكو لاتيه نفس النتيجة.",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1530043585721978/",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبى بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "wording": "quoted",
+      "topic": "كحولات",
+      "tags": ["كحول", "بيانكو لاتيه", "تهيج"],
+      "answers": [
+        {"body": "العيب فى بيانكو يا حبى مش الكحول: فيه نوتة معينة فى بيانكو لما بتدوب فى الكحول بتحرق فى المناخير.", "wording": "quoted", "licence": "all-rights-reserved", "source_url": "https://www.facebook.com/groups/658672759525736/posts/1530043585721978/"},
+        {"body": "جرّب يورو فارم.", "wording": "quoted", "licence": "all-rights-reserved", "source_url": "https://www.facebook.com/groups/658672759525736/posts/1530043585721978/"},
+        {"body": "بيانكو فعلاً فيه تهييج للأنف خفيف مع البعض، وفيه أكواد بيانكو غير APA بتشتغل أحسن.", "wording": "quoted", "licence": "all-rights-reserved", "source_url": "https://www.facebook.com/groups/658672759525736/posts/1530043585721978/"}
+      ]
+    },
+    {
+      "title": "جوكر شيروتى: أنهى بيت عطور بيعمله؟",
+      "body": "جوكر شيروتى يا محترمين.",
+      "source_url": "https://www.facebook.com/groups/658672759525736/posts/1529418402451163/",
+      "source_label": "مستلزمات وعطور الجامع الاحمر — جروب فيسبوك عام",
+      "source_platform": "facebook_group",
+      "published_at": null,
+      "published_at_note": "الجروب بيعرض وقت نسبى بس، فمفيش تاريخ مطلق.",
+      "licence": "all-rights-reserved",
+      "wording": "quoted",
+      "topic": "جواكر",
+      "tags": ["جواكر", "بيوت العطور"],
+      "answers": [
+        {"body": "جنرال.", "wording": "quoted", "licence": "all-rights-reserved", "source_url": "https://www.facebook.com/groups/658672759525736/posts/1529418402451163/"},
+        {"body": "جينرال مميزة عن تجربة.", "wording": "quoted", "licence": "all-rights-reserved", "source_url": "https://www.facebook.com/groups/658672759525736/posts/1529418402451163/"}
+      ]
+    }
+  ]
+}
