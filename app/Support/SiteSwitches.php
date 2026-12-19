@@ -48,6 +48,8 @@ class SiteSwitches
                 'oil_description_form' => ['label' => 'زر «أضف وصف» على صفحة الزيت اللي وصفها لسه مش مكتوب', 'default' => true],
             ],
             'بلوكات نصية في الصفحات' => [
+                'codes_numbers_note' => ['label' => 'تنبيه «الأكواد مش أرقام جرامات» في صفحة الأكواد وصفحة الكود', 'default' => true],
+                'codes_source_note' => ['label' => 'سطرا المصدر والتحذير تحت تنبيه الأكواد', 'default' => true],
                 'questions_safety_line' => ['label' => 'سطر تنبيه النسب فوق قايمة الأسئلة', 'default' => true],
                 'questions_stats' => ['label' => 'أرقام الأسئلة والأجوبة في صفحة الأسئلة', 'default' => true],
                 'oils_reference_scope' => ['label' => 'سطر «مدخل مرجعي مش دليل على السلامة» في صفحة الزيوت', 'default' => true],
