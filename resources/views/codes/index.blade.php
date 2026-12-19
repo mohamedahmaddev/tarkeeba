@@ -9,13 +9,18 @@
 
 <p class="prose" dir="auto">{{ __('codes.lead') }}</p>
 
-<div class="notice notice-soft" dir="auto">
-    <x-icon name="alert" :size="16" />
-    <span>{{ __('codes.numbers.lead') }}</span>
-</div>
+@inject('settings', \App\Services\Settings::class)
+@if ($settings->on('codes_numbers_note'))
+    <div class="notice notice-soft" dir="auto">
+        <x-icon name="alert" :size="16" />
+        <span>{{ __('codes.numbers.lead') }}</span>
+    </div>
+@endif
 
-<p class="small muted" dir="auto">{{ __('codes.source') }}</p>
-<p class="small muted" dir="auto">{{ __('codes.caveat') }}</p>
+@if ($settings->on('codes_source_note'))
+    <p class="small muted" dir="auto">{{ __('codes.source') }}</p>
+    <p class="small muted" dir="auto">{{ __('codes.caveat') }}</p>
+@endif
 
 <div class="row mt-2" style="gap:.4rem;flex-wrap:wrap">
     <span class="small muted">{{ __('codes.labels.filter_house') }}:</span>
