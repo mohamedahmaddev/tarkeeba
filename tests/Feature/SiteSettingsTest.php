@@ -66,6 +66,8 @@ class SiteSettingsTest extends TestCase
         $payload['questions_safety_line'] = '0';
         $payload['questions_stats'] = '0';
         $payload['oils_reference_scope'] = '0';
+        $payload['codes_numbers_note'] = '0';
+        $payload['codes_source_note'] = '0';
 
         $this->actingAs($this->admin())->patch('/admin/settings', $payload)->assertRedirect();
 
@@ -73,6 +75,10 @@ class SiteSettingsTest extends TestCase
             ->assertDontSee(__('site.safety.ratios_body'))
             ->assertDontSee('qa-stats', false);
         $this->get('/oils')->assertOk()->assertDontSee(__('site.safety.reference_scope'));
+        $this->get('/codes')->assertOk()
+            ->assertDontSee(__('codes.numbers.lead'))
+            ->assertDontSee(__('codes.source'))
+            ->assertDontSee(__('codes.caveat'));
     }
 
     public function test_the_traders_note_is_off_by_default_and_can_be_switched_on(): void
