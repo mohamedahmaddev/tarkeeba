@@ -57,6 +57,24 @@ class SiteSettingsTest extends TestCase
         }
     }
 
+    public function test_the_question_and_oil_notes_are_switched_from_the_admin_screen(): void
+    {
+        $this->get('/questions')->assertOk()->assertSee(__('site.safety.ratios_body'));
+        $this->get('/oils')->assertOk()->assertSee(__('site.safety.reference_scope'));
+
+        $payload = array_fill_keys(array_keys(SiteSwitches::all()), '1');
+        $payload['questions_safety_line'] = '0';
+        $payload['questions_stats'] = '0';
+        $payload['oils_reference_scope'] = '0';
+
+        $this->actingAs($this->admin())->patch('/admin/settings', $payload)->assertRedirect();
+
+        $this->get('/questions')->assertOk()
+            ->assertDontSee(__('site.safety.ratios_body'))
+            ->assertDontSee('qa-stats', false);
+        $this->get('/oils')->assertOk()->assertDontSee(__('site.safety.reference_scope'));
+    }
+
     public function test_the_traders_note_is_off_by_default_and_can_be_switched_on(): void
     {
         $this->trader();
