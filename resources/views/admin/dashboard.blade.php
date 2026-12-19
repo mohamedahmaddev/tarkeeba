@@ -4,6 +4,8 @@
 
 @section('admin')
 <div class="grid grid-4">
+    <a class="stat" href="{{ route('admin.questions.index') }}"><b>{{ number_format($questionCount) }}</b><span>{{ __('site.admin.questions') }}</span></a>
+    <a class="stat" href="{{ route('admin.questions.index') }}"><b>{{ number_format($answerCount) }}</b><span>{{ __('site.admin.answers_word') }}</span></a>
     <div class="stat"><b>{{ $pendingFormulas }}</b><span>{{ __('site.admin.pending') }}</span></div>
     <div class="stat"><b>{{ $openReports }}</b><span>{{ __('site.admin.open_reports') }}</span></div>
     <div class="stat"><b>{{ $hiddenReviews }}</b><span>{{ __('site.admin.reviews') }}</span></div>
