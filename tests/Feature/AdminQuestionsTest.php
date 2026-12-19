@@ -91,6 +91,37 @@ class AdminQuestionsTest extends TestCase
         $this->assertSame('مصدر عام', $question->source_label);
     }
 
+    public function test_a_second_question_from_one_link_does_not_take_over_the_first(): void
+    {
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->post(route('admin.questions.store'), [
+            'title' => 'أول سؤال من مقال واحد عن الكحول',
+            'body' => 'أول سؤال من مقال واحد عن الكحول وأنواعه.',
+            'answers' => '- إجابة أول سؤال من المقال',
+            'licence' => 'all-rights-reserved',
+            'wording' => 'paraphrase',
+            'source_url' => 'https://example.com/one-article',
+        ])->assertRedirect(route('admin.questions.index'));
+
+        $this->actingAs($admin)->post(route('admin.questions.store'), [
+            'title' => 'تانى سؤال من نفس المقال عن التعتيق',
+            'body' => 'تانى سؤال من نفس المقال عن التعتيق ومدته.',
+            'answers' => '- إجابة تانى سؤال من المقال',
+            'licence' => 'all-rights-reserved',
+            'wording' => 'paraphrase',
+            'source_url' => 'https://example.com/one-article',
+        ])->assertRedirect(route('admin.questions.index'));
+
+        $this->assertSame(2, Question::query()->count());
+
+        $first = Question::query()->where('title', 'أول سؤال من مقال واحد عن الكحول')->firstOrFail();
+        $second = Question::query()->where('title', 'تانى سؤال من نفس المقال عن التعتيق')->firstOrFail();
+
+        $this->assertSame(['إجابة أول سؤال من المقال'], $first->answers()->pluck('body')->all());
+        $this->assertSame(['إجابة تانى سؤال من المقال'], $second->answers()->pluck('body')->all());
+    }
+
     public function test_adding_an_answer_keeps_the_answers_already_there(): void
     {
         $admin = $this->admin();
