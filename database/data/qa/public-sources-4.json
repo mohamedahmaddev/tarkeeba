@@ -1,0 +1,44 @@
+{
+  "batch": "public-sources-4",
+  "note": "سؤالان مكتوبان بالعربي من الأول من مصادر عامة: أكاديمية Esans عن الفرق بين الجرام والمللى والكثافة، ودليل PerfuMate عن مدة صلاحية العطر المصنوع فى البيت. الأصل الإنجليزي محفوظ جنب كل إجابة.",
+  "records": [
+    {
+      "title": "النسبة مكتوبة بالجرام وأنا بقيس بالمللى — إيه الفرق وإزاى أحوّل صح؟",
+      "body": "الوصفة بتقول ١٠ جرام زيت وأنا بعبّى بالمللى. هل الجرام = المللى؟ وإزاى أحوّل بينهم صح من غير ما الخلطة تبوظ؟",
+      "source_url": "https://esans.tr/akademi/en/density-vs-weight-ml-to-gram-conversion-traps-perfumery/",
+      "source_label": "Esans Academy — Density vs. Weight: The Hidden Traps of ml ↔ g Conversion in Perfumery",
+      "source_platform": "reference",
+      "published_at": "2026-10-21",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "تركيبات ومقادير",
+      "tags": ["مقادير", "كثافة", "وزن"],
+      "answers": [
+        {"body": "الجرام وحدة كتلة والمللى وحدة حجم، والجسر بينهم هو الكثافة. المعادلة: الكتلة (جرام) = الحجم (مللى) × الكثافة (جرام/مللى).", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://esans.tr/akademi/en/density-vs-weight-ml-to-gram-conversion-traps-perfumery/", "original_body": "A gram is a unit of mass, and a millilitre is a unit of volume. There is only one bridge between the two: density... mass (g) = volume (ml) × density (g/ml)."},
+        {"body": "المية كثافتها ١ تقريباً، وده اللى بيخلى الناس تفتكر إن كل حاجة كده. الحقيقة إن المواد العطرية بتختلف: الكحول العطرى حوالى ٠٫٧٩–٠٫٨١، زيوت الحمضيات ٠٫٨٤–٠٫٨٨، أغلب الزيوت الزهرية والخشبية ٠٫٩٠–١٫٠٠، والراتنجات والمواد التقيلة ١٫٠٥–١٫٢٠ وأكتر.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://esans.tr/akademi/en/density-vs-weight-ml-to-gram-conversion-traps-perfumery/", "original_body": "Ethanol (perfumer's alcohol) ~0.79–0.81; Citrus oils ~0.84–0.88; Most floral/woody fragrance oils ~0.90–1.00; Heavy resins, some synthetic fixatives ~1.05–1.20+."},
+        {"body": "يعنى ١٠ مللى كحول وزنهم حوالى ٨ جرام، و١٠ مللى راتنج تقيل ممكن يوصلوا ١٢ جرام. الفرق ده لو اتجمع على خلطة ٥٠ مللى بيقلب المقادير كلها.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://esans.tr/akademi/en/density-vs-weight-ml-to-gram-conversion-traps-perfumery/", "original_body": "Between 10 ml of ethanol and 10 ml of a heavy resin, there is a difference of nearly 4 grams. In a single ingredient this may seem negligible; accumulated across a 50 ml batch, it can throw the entire formula out of balance."},
+        {"body": "عايز تعرف كثافة مادة عندك؟ زنّ برطمان ١٠ مللى فاضى، املاه بالمادة بالقطارة لحد العلامة، وزنه تانى، واقسم الوزن بالجرام على ١٠. خد ٣ قراءات وخد المتوسط، والأفضل ترجع لورقة بيانات المورد (TDS) لو موجودة.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://esans.tr/akademi/en/density-vs-weight-ml-to-gram-conversion-traps-perfumery/", "original_body": "To measure the density of an unknown raw material, tare an empty 10 ml vessel, fill it exactly with the material using a pipette, and weigh it. The result in grams ÷ 10 = the density in g/ml. Take three readings and use the average."}
+      ]
+    },
+    {
+      "title": "العطر اللى بعمله بنفسى يقعد صالح قد إيه؟ وإزاى أعرف إنه باظ؟",
+      "body": "بعد ما أعبّى العطر اللى عملته بنفسى، يقعد صالح قد إيه؟ وإزاى أفرّق بين عطر بيتحسن وعطر بيبوظ؟",
+      "source_url": "https://perfumate.app/learn/how-long-does-homemade-perfume-last",
+      "source_label": "PerfuMate — How long does homemade perfume last?",
+      "source_platform": "reference",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "تخزين وصلاحية",
+      "tags": ["تخزين", "صلاحية", "أكسدة"],
+      "answers": [
+        {"body": "مفيش تاريخ ثابت: المدة بتعتمد على المكونات وطريقة التخزين. تركيبة أساسها أخشاب ومسكات وراتنجات بتتغير ببطء، والكولونيا الحمضية بتتغير أسرع لأن زيوت الحمضيات بتتأكسد.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://perfumate.app/learn/how-long-does-homemade-perfume-last", "original_body": "There is no honest fixed date, because it depends on what is in it and how it is kept. A formula built on woods, musks and resins changes slowly. A citrus cologne changes soonest, because citrus oils and terpenes oxidise."},
+        {"body": "مقفول وفى مكان بارد ومظلم: العطر بيقعد سنين. الساعة اللى بتفرق فعلاً بتبدأ لما هوا يدخل الأزازة، وكل استخدام بيدخّل هوا، والقمة الحمضية أول حاجة بتتأثر.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://perfumate.app/learn/how-long-does-homemade-perfume-last", "original_body": "A perfume in alcohol, kept sealed, cool and dark, can stay good for years, and the clock that matters starts when air gets in... opened, each use lets in air, and the citrus top notes are the first to flatten or sour."},
+        {"body": "علامات البوظ: قمة حامضة أو حادة أو ريحة بلاستيك، أو قمة اختفت خالص والأساس زى ما هو. لو العطر بضايق جلدك، بطّل استخدامه مهما كان عمره.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://perfumate.app/learn/how-long-does-homemade-perfume-last", "original_body": "A sour, sharp or rancid top, a plasticky note, or a top that has vanished while the base smells as it always did are the usual signs... If a perfume irritates your skin, stop using it, whatever its age."},
+        {"body": "قبل ما تستخدمه لازم يرتاح: حوالى ٢ لـ٤ شهور حسب التركيز — لحد ١٥٪ حوالى ٦٠ يوم، لحد ٢٥٪ حوالى ٩٠ يوم، وأقوى من كده ١٢٠ يوم.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://perfumate.app/learn/how-long-does-homemade-perfume-last", "original_body": "PerfuMate's maceration schedule rests a perfume up to 15 percent for 60 days, one up to 25 percent for 90 and anything stronger for 120."},
+        {"body": "ومفيش قانون فى أمريكا بيفرض تاريخ صلاحية على مستحضرات التجميل، وفى أوروبا المنتج اللى بيقعد ٣٠ شهر أو أقل لازم يكتب تاريخ «يُستخدم قبل»، والأطول بياخد علامة البرطمان المفتوح بعدد الشهور. واللى بيهمك كمصنع: احفظ تاريخ الخلط لكل دفعة.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://perfumate.app/learn/how-long-does-homemade-perfume-last", "original_body": "No US law requires cosmetics to carry an expiry date or a set shelf life; their safety is the maker's responsibility (FDA). In the EU, a product that keeps for 30 months or less must show a \"best used before\" date..."}
+      ]
+    }
+  ]
+}
