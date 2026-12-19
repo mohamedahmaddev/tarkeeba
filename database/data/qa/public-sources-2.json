@@ -1,0 +1,62 @@
+{
+  "batch": "public-sources-2",
+  "note": "ثلاثة أسئلة مكتوبة بالعربي من الأول (مش ترجمة) من مصادر عامة: دليل اختبار الحساسية، دليل Perfume Society لتركيزات العطر، وصفحة DermNet عن حساسية العطور. الأصل الإنجليزي محفوظ جنب كل إجابة، ومفيش أسماء ولا أرقام ولا أسعار.",
+  "records": [
+    {
+      "title": "قبل ما تستخدم تركيبة جديدة على جلدك: إزاى تعمل اختبار حساسية صح",
+      "body": "عملت تركيبة جديدة وعايز أجرّبها على جلدى من غير مخاطرة. إزاى أعمل اختبار حساسية بطريقة صح، وكم يوم أسيبها قبل ما أحكم؟",
+      "source_url": "https://essentialoilsforperfumemaking.com/blog/how-to-patch-test-perfume/",
+      "source_label": "Essential Oils for Perfume Making — How to Patch Test Homemade Perfume",
+      "source_platform": "blog",
+      "published_at": "2026-11-23",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "أمان",
+      "tags": ["أمان", "حساسية", "اختبار"],
+      "answers": [
+        {"body": "حط كمية صغيرة من العطر النهائى المخفف (مش الزيت الخام) على منطقة قد عملة معدنية فى باطن الذراع أو ثنية الكوع، مكان مش هيتفرك ولا يتغسل، وبلاش الوش.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://essentialoilsforperfumemaking.com/blog/how-to-patch-test-perfume/", "original_body": "A patch about the size of a quarter on the inner arm or the crease of the elbow, where nothing will rub it off. Not the face. Use the finished, diluted perfume oil in the same thin layer you would normally wear."},
+        {"body": "كرر الدهان مرتين فى اليوم من 7 لـ10 أيام. حساسية الجلد مش بتبان فوراً: أغلب التفاعلات بتظهر بعد 24 لـ72 ساعة، فدهنة واحدة وتشوف بعد ساعة مش كفاية.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://essentialoilsforperfumemaking.com/blog/how-to-patch-test-perfume/", "original_body": "The AAD advises applying twice a day for 7 to 10 days. Allergic reactions to essential oils usually show up 24 to 72 hours after contact, so a single dab checked after an hour is not enough."},
+        {"body": "أى احمرار أو حكة أو تورم: اغسل المكان بلطف وبلاش تستخدم العطر تانى، وكمادات باردة لو الجلد متضايق.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://essentialoilsforperfumemaking.com/blog/how-to-patch-test-perfume/", "original_body": "If anything appears, wash the perfume off gently and do not use it again. A cool compress helps if skin feels uncomfortable."},
+        {"body": "الاختبار المنزلى فلتر كويس بس مش اختبار طبى: اختبار الطبيب بيحط كميات محددة تحت لاصق على الظهر وبيتقرأ فى أوقات معينة.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://essentialoilsforperfumemaking.com/blog/how-to-patch-test-perfume/", "original_body": "A home check is a sensible filter; it is not a medical patch test. A dermatologist's patch testing places controlled amounts of allergens under patches on the back and is read at set times."},
+        {"body": "كل تركيبة جديدة ليها اختبار لوحدها: تغيير زيت أو تركيز أو حامل يعنى عطر جديد. وخلّى بالك من الزيوت اللى بتتفاعل أكتر زى الإيلانج إيلانج.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://essentialoilsforperfumemaking.com/blog/how-to-patch-test-perfume/", "original_body": "Change an oil, change the strength, change the carrier, and you have a new perfume that deserves its own test. Robert Tisserand has called ylang ylang one of the more skin-reactive essential oils."}
+      ]
+    },
+    {
+      "title": "EDP وEDT والكولونيا: نسبة الزيت فى كل واحد كام؟ وهل الفرق فى التركيز بس؟",
+      "body": "الناس بتقول EDP وEDT وكولونيا وبارفيوم. إيه نسبة الزيت فى كل واحد فيهم، وهل الفرق بينهم فى التركيز بس؟",
+      "source_url": "https://perfumesociety.org/scent-strength-guide/",
+      "source_label": "The Perfume Society — Cologne to Parfum: a quick-read guide to scent strengths",
+      "source_platform": "magazine",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "تركيبات ومقادير",
+      "tags": ["تركيز", "EDP", "كولونيا"],
+      "answers": [
+        {"body": "القاعدة العامة: الإكستريه/الإكسترا 20-30٪، البارفيوم 15-25٪، أو دو بارفان 8-15٪، أو دو تواليت 4-8٪، والكولونيا 2-4٪.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://perfumesociety.org/scent-strength-guide/", "original_body": "Extract/extrait/solid perfume – 20-30%; Perfume – 15-25%; Eau de Parfum (EDP) – 8-15%; Eau de Toilette (EDT) – 4-8%; Cologne (EDC) – 2-4%."},
+        {"body": "دى أرقام استرشادية وبتختلف من بيت لبيت حسب طريقة كل براند فى الخلط، فمش لازم تعتبرها قانون.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://perfumesociety.org/scent-strength-guide/", "original_body": "These concentrations can vary from fragrance to fragrance, depending on how that particular brand like to blend their scents, but use this as a rule of thumb."},
+        {"body": "التركيزات المختلفة مش مجرد أضعف وأقوى: ممكن تكون فيها نوتات مختلفة، فجرّب العطر نفسه فى أكتر من تركيز قبل ما تحكم.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://perfumesociety.org/scent-strength-guide/", "original_body": "Different concentrations may sometimes have differing notes in them, and not simply be weaker or stronger."},
+        {"body": "عمومًا كل ما النسبة تزيد كل ما العطر يطول على الجلد، وده بيرفع التكلفة كمان.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://perfumesociety.org/scent-strength-guide/", "original_body": "In general, the higher the percentage, the longer it will last on your skin, and therefore, the higher the price."}
+      ]
+    },
+    {
+      "title": "حساسية العطر: إيه اللى بيحصل فى الجلد، وإمتى تشك إنها حساسية حقيقية؟",
+      "body": "فيه ناس بتشتكى إن عطور معينة بتعمل احمرار أو حكة، وعايز أفهم الفرق بين التهييج البسيط والحساسية الحقيقية.",
+      "source_url": "https://dermnetnz.org/topics/fragrances-and-perfumes",
+      "source_label": "DermNet — Fragrances and perfumes",
+      "source_platform": "reference",
+      "licence": "all-rights-reserved",
+      "wording": "paraphrase",
+      "language": "ar",
+      "topic": "أمان",
+      "tags": ["أمان", "حساسية"],
+      "answers": [
+        {"body": "حساسية العطر نوع من التهاب الجلد التلامسى التحسسى: تفاعل متأخر، ممكن يحصل بعد تعرض واحد أو بعد تعرضات كتير، وكميات صغيرة جداً ممكن تكفى إنها تعمل حساسية.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://dermnetnz.org/topics/fragrances-and-perfumes", "original_body": "Allergic contact dermatitis is a delayed hypersensitivity reaction and may occur after just one, or more frequently, many exposures... tiny quantities may be sufficient to cause allergy."},
+        {"body": "ممكن تظهر فى أماكن مش اتعرضت للعطر مباشرة، والتأكيد بيبقى باختبار لاصق عند الطبيب.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://dermnetnz.org/topics/fragrances-and-perfumes", "original_body": "It may also result in dermatitis in sites that were not directly exposed to the fragrance. Allergic contact dermatitis is confirmed by patch testing."},
+        {"body": "مستحضرات التجميل مش ملزمة قانوناً تكتب كل المكونات المسببة للحساسية زى الأكل، فمش كل حاجة على العلبة بتقولك إيه اللى ممكن يضايق جلدك.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://dermnetnz.org/topics/fragrances-and-perfumes", "original_body": "Cosmetic products do not legally require allergen labelling, unlike foods."},
+        {"body": "وفى دراسات إن واحد من كل تلاتة تقريباً من عامة الناس قال إنه حصله تأثير وحش من منتج معطر مرة على الأقل، فالأمان مش تفصيلة.", "wording": "paraphrase", "licence": "all-rights-reserved", "source_url": "https://dermnetnz.org/topics/fragrances-and-perfumes", "original_body": "Studies have reported that one-third of the general population experience at least one adverse health effect from fragranced products."}
+      ]
+    }
+  ]
+}
