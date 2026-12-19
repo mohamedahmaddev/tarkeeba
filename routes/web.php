@@ -165,6 +165,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('settings.index');
     Route::patch('/settings', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('settings.update');
 
+    Route::get('/questions', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'index'])->name('questions.index');
+    Route::get('/questions/create', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'create'])->name('questions.create');
+    Route::post('/questions', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'store'])->name('questions.store');
+    Route::post('/questions/import', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'import'])->name('questions.import');
+    Route::delete('/questions/{question}', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'destroy'])->name('questions.destroy');
+    Route::post('/questions/{question}/answers', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'storeAnswer'])->name('questions.answers.store');
+    Route::delete('/answers/{answer}', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'destroyAnswer'])->name('answers.destroy');
+
     Route::get('/formulas', [FormulaModerationController::class, 'index'])->name('formulas.index');
     Route::patch('/formulas/{formula}/status', [FormulaModerationController::class, 'updateStatus'])->name('formulas.status');
     Route::delete('/formulas/{formula}', [FormulaModerationController::class, 'destroy'])->name('formulas.destroy');
