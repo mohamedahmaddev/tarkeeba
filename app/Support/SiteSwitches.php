@@ -48,6 +48,9 @@ class SiteSwitches
                 'oil_description_form' => ['label' => 'زر «أضف وصف» على صفحة الزيت اللي وصفها لسه مش مكتوب', 'default' => true],
             ],
             'بلوكات نصية في الصفحات' => [
+                'questions_safety_line' => ['label' => 'سطر تنبيه النسب فوق قايمة الأسئلة', 'default' => true],
+                'questions_stats' => ['label' => 'أرقام الأسئلة والأجوبة في صفحة الأسئلة', 'default' => true],
+                'oils_reference_scope' => ['label' => 'سطر «مدخل مرجعي مش دليل على السلامة» في صفحة الزيوت', 'default' => true],
                 'oil_catalogue_sources' => ['label' => 'روابط مصادر الأسماء في صفحة الزيت أو التركيب', 'default' => true],
                 'alcohol_safety_line' => ['label' => 'سطر تحذير المذيبات فوق قايمة الكحول', 'default' => true],
                 'alcohol_guide' => ['label' => 'دليل «قبل ما تختار» في صفحة الكحول (الاستخدام والتخفيف والأمان)', 'default' => true],
