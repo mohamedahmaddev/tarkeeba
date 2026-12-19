@@ -7,7 +7,10 @@
     <div>
         <h1 style="margin-block-end:.2rem">{{ __('qa.index.title') }}</h1>
         <p class="muted" style="margin:0">{{ __('qa.index.lead') }}</p>
-        <p class="small muted mt-2" style="margin:0;max-width:70ch">{{ __('site.safety.ratios_body') }}</p>
+        @inject('settings', \App\Services\Settings::class)
+        @if ($settings->on('questions_safety_line'))
+            <p class="small muted mt-2" style="margin:0;max-width:70ch">{{ __('site.safety.ratios_body') }}</p>
+        @endif
     </div>
     @auth
         <a class="btn btn-gold" href="{{ route('questions.create') }}"><x-icon name="plus" :size="16" /> {{ __('qa.nav.ask') }}</a>
@@ -16,11 +19,13 @@
     @endauth
 </div>
 
-<div class="qa-stats mt-2">
-    <div class="qa-stat-box"><strong>{{ number_format($stats['questions']) }}</strong><span>{{ __('qa.index.stat_questions') }}</span></div>
-    <div class="qa-stat-box"><strong>{{ number_format($stats['answers']) }}</strong><span>{{ __('qa.index.stat_answers') }}</span></div>
-    <div class="qa-stat-box"><strong>{{ number_format($stats['answered']) }}</strong><span>{{ __('qa.index.stat_answered') }}</span></div>
-</div>
+@if ($settings->on('questions_stats'))
+    <div class="qa-stats mt-2">
+        <div class="qa-stat-box"><strong>{{ number_format($stats['questions']) }}</strong><span>{{ __('qa.index.stat_questions') }}</span></div>
+        <div class="qa-stat-box"><strong>{{ number_format($stats['answers']) }}</strong><span>{{ __('qa.index.stat_answers') }}</span></div>
+        <div class="qa-stat-box"><strong>{{ number_format($stats['answered']) }}</strong><span>{{ __('qa.index.stat_answered') }}</span></div>
+    </div>
+@endif
 
 <form class="filter-bar mt-3" method="get" action="{{ route('questions.index') }}">
     <div class="field" style="flex:3 1 240px">
