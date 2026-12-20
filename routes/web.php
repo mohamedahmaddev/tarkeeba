@@ -173,6 +173,13 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('/questions/{question}/answers', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'storeAnswer'])->name('questions.answers.store');
     Route::delete('/answers/{answer}', [\App\Http\Controllers\Admin\QuestionAdminController::class, 'destroyAnswer'])->name('answers.destroy');
 
+    Route::get('/export', [\App\Http\Controllers\Admin\ExportController::class, 'index'])->name('export.index');
+    Route::post('/export', [\App\Http\Controllers\Admin\ExportController::class, 'store'])->name('export.store');
+    Route::get('/export/questions.json', [\App\Http\Controllers\Admin\ExportController::class, 'questionsJson'])->name('export.questions-json');
+    Route::get('/export/questions.csv', [\App\Http\Controllers\Admin\ExportController::class, 'questionsCsv'])->name('export.questions-csv');
+    Route::get('/export/answers.csv', [\App\Http\Controllers\Admin\ExportController::class, 'answersCsv'])->name('export.answers-csv');
+    Route::get('/export/files/{file}', [\App\Http\Controllers\Admin\ExportController::class, 'downloadFile'])->where('file', '[A-Za-z0-9._-]+')->name('export.download');
+
     Route::get('/formulas', [FormulaModerationController::class, 'index'])->name('formulas.index');
     Route::patch('/formulas/{formula}/status', [FormulaModerationController::class, 'updateStatus'])->name('formulas.status');
     Route::delete('/formulas/{formula}', [FormulaModerationController::class, 'destroy'])->name('formulas.destroy');

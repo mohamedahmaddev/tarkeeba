@@ -5,6 +5,7 @@
     <nav class="admin-nav">
         <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">{{ __('site.admin.dashboard') }}</a>
         <a href="{{ route('admin.questions.index') }}" class="{{ request()->routeIs('admin.questions.*') ? 'active' : '' }}">{{ __('site.admin.questions') }}</a>
+        <a href="{{ route('admin.export.index') }}" class="{{ request()->routeIs('admin.export.*') ? 'active' : '' }}">{{ __('site.admin.export') }}</a>
         <a href="{{ route('admin.formulas.index') }}" class="{{ request()->routeIs('admin.formulas.*') ? 'active' : '' }}">{{ __('site.admin.formulas') }}</a>
         <a href="{{ route('admin.reviews.index') }}" class="{{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">{{ __('site.admin.reviews') }}</a>
         <a href="{{ route('admin.reports.index') }}" class="{{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">{{ __('site.admin.reports') }}</a>
