@@ -426,7 +426,7 @@ return [
         'export_now' => 'Save a copy on the server',
         'export_now_hint' => 'Writes a copy of the database and a JSON file under storage/app, keeping the newest 14 of each.',
         'export_files' => 'Saved copies',
-        'export_daily_note' => 'One copy every day at 4 am, keeping the newest 14.',
+        'export_daily_note' => 'One automatic copy every night, keeping the newest 14.',
         'export_no_files' => 'No saved copy yet.',
         'export_file' => 'File',
         'export_kind' => 'Kind',
