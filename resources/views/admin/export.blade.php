@@ -3,10 +3,6 @@
 @section('title', __('site.admin.export'))
 
 @section('admin')
-@if (session('status'))
-    <div class="notice notice-soft" style="white-space:pre-line">{{ session('status') }}</div>
-@endif
-
 <div class="row" style="gap:1rem;flex-wrap:wrap">
     <div class="stat"><b>{{ number_format($counts['questions']) }}</b><span>{{ __('site.admin.questions') }}</span></div>
     <div class="stat"><b>{{ number_format($counts['answers']) }}</b><span>{{ __('site.admin.answers_word') }}</span></div>

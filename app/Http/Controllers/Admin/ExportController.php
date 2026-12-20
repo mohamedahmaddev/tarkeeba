@@ -7,6 +7,7 @@ use App\Services\QaArchive;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 /**
  * Everything the site holds as questions and answers, out of the site: a file
@@ -60,7 +61,7 @@ class ExportController extends Controller
     }
 
     /** One of the copies the daily run left on the server. */
-    public function downloadFile(string $file): Response
+    public function downloadFile(string $file): BinaryFileResponse
     {
         $path = $this->archive->path($file);
 
