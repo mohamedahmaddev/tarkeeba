@@ -1,0 +1,166 @@
+{
+ "batch": "public-sources-5",
+ "note": "خمس أسئلة من نقاشات عامة على Reddit (r/DIYfragrance) — الصياغة بالكلمات الموقع، والنص الأصلي محفوظ مع كل إجابة. الأسماء والأرقام والأسعار متشالة.",
+ "records": [
+  {
+   "title": "عملت تركيبة من شوية وريحتها كأنها مفيش — أستنى ولا فيه حاجة غلط؟",
+   "body": "لسه مخلوط التركيبة من ساعة، ورشّيتها فمش شامم غير حاجة باهتة أو مفيش خالص. هل محتاجة وقت عشان تبان، ولا التركيبة نفسها ضعيفة؟",
+   "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1fymenf/how_long_should_a_perfume_mature/",
+   "source_label": "Reddit r/DIYfragrance",
+   "source_platform": "reddit",
+   "published_at": "2024-10-07",
+   "licence": "all-rights-reserved",
+   "wording": "paraphrase",
+   "language": "ar",
+   "tags": [
+    "تشغيل",
+    "ثبات",
+    "مبتدئين"
+   ],
+   "answers": [
+    {
+     "body": "غالبًا المشكلة في مناخيرك مش في التركيبة: التركيز العالي والشم المتكرر بيعملوا إجهاد للشم، فبتبطّل تشم اللي قدامك. سيبه كام ساعة، وخد نقطة صغيرة، خففها شوية كحول، ورشّها على ورق شم وشمها من بعيد شوية.",
+     "wording": "paraphrase",
+     "licence": "all-rights-reserved",
+     "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1fymenf/how_long_should_a_perfume_mature/",
+     "original_body": "I have this happen almost every time I'm making a formula. Wait a few hours and mix a little with alcohol and spray it on a strip and you'll smell it. It's a combination of being too concentrated and blowing out your nose."
+    },
+    {
+     "body": "لو لسه مش حاسس بحاجة بعد كام ساعة، استنى أسبوع قبل ما تحكم على التركيبة. الأسبوع مهلة آمنة قبل أي حكم، وفي نفس الوقت متستعجلش النتيجة من أول يوم.",
+     "wording": "paraphrase",
+     "licence": "all-rights-reserved",
+     "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1fymenf/how_long_should_a_perfume_mature/",
+     "original_body": "When in doubt, waiting a week is always a good plan."
+    }
+   ]
+  },
+  {
+   "title": "نقعت فواكه وأعشاب في الكحول شهرين عشان أعمل عطر — إيه اللي غلط؟",
+   "body": "حطيت فواكه وأعشاب في كحول قوي وسيبتهم بين شهر وشهرين، ولقيت الريحة اتغيّرت وفيه طبقة رواسب تحت. كنت فاكر إني كده بستخلص ريحة الفواكه.",
+   "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1sazlgb/how_do_i_processfilter_my_homemade_perfume/",
+   "source_label": "Reddit r/DIYfragrance",
+   "source_platform": "reddit",
+   "published_at": "2026-04-03",
+   "licence": "all-rights-reserved",
+   "wording": "paraphrase",
+   "language": "ar",
+   "tags": [
+    "تينكتشر",
+    "مواد خام",
+    "زيوت"
+   ],
+   "answers": [
+    {
+     "body": "اللي عملته اسمه تينكتشر، والتينكتشر بينجح مع المواد الجافة أو الصلبة زي الفانيلا، مش مع الفواكه الطرية. الفواكه فيها سكر ومية كتير، والاتنين بيغذّوا البكتيريا، فالمادة بتتحلل بدل ما تتنقع. وكمان التفاح والفراولة والأناناس مفيش منهم زيوت عطرية أصلًا، فريحتهم بتتعمل بمواد بتحاكيها.",
+     "wording": "paraphrase",
+     "licence": "all-rights-reserved",
+     "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1sazlgb/how_do_i_processfilter_my_homemade_perfume/",
+     "original_body": "You've made a tincture, which is best with materials that are dry and/or tough. It sounds like you had some wet and/or delicate materials which simply...decomposed. / you can't extract fruit for perfumery / some of the materials you want to use don't make essential oils, so you'd have to use aromachemicals to mimic the scents (pineapple, apple, berries)."
+    },
+    {
+     "body": "ولو عايز تشتغل طبيعي، الطريق هو الزيوت العطرية والأبسولوت، والكحول لازم يكون قوي زي الكحول العطري (190 بروف). المية الزيادة اللي جاية من الفاكهة بتنزّل قوة الكحول لدرجة إن الخليط يبوظ. والتينكتشر الشغال بياخد مادة كتير جدًا مقابل شوية سائل.",
+     "wording": "paraphrase",
+     "licence": "all-rights-reserved",
+     "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1sazlgb/how_do_i_processfilter_my_homemade_perfume/",
+     "original_body": "You need 190-proof everclear (or \"perfumer's alcohol\") and just the essential oils... not the whole ingredients, which will have too much water in them and will drop the resultant product down to a level of alcohol too low to prevent it from rotting. / Vanilla tinctures are popular, but you need to fill the whole jar with vanilla beans and then add alcohol. It requires a lot of material for not a lot of juice."
+    }
+   ]
+  },
+  {
+   "title": "عطري طلعت فيه طبقة رواسب وبقى عكر — إزاي أفلتره من غير ما أخسر الريحة؟",
+   "body": "بعد النقع، لقيت طبقة تحت والإزازة بقت عكرة. أعصر وأصفّي بإيه؟ وفيه طريقة أسرع من المصفاة العادية؟",
+   "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1sazlgb/how_do_i_processfilter_my_homemade_perfume/",
+   "source_label": "Reddit r/DIYfragrance",
+   "source_platform": "reddit",
+   "published_at": "2026-04-03",
+   "licence": "all-rights-reserved",
+   "wording": "paraphrase",
+   "language": "ar",
+   "tags": [
+    "فلترة",
+    "تعكر",
+    "سلامة"
+   ],
+   "answers": [
+    {
+     "body": "الطريقة اللي بتشتغل: حط الإزازة كلها في الفريزر ليلة كاملة عشان الرواسب تتجمّع وتتلم، وبعدين صفّي وهي لسه ساقعة. فلتر القهوة بيمشي الحال، بس اعملها على دفعات صغيرة وغيّر الفلتر أول ما يسد، وده بيحصل في دقايق. لو الكمية كبيرة، فيه أنظمة فلترة بمضخة بتوفر وقت.",
+     "wording": "paraphrase",
+     "licence": "all-rights-reserved",
+     "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1sazlgb/how_do_i_processfilter_my_homemade_perfume/",
+     "original_body": "You can try chill-filtering: put the whole container into the freezer overnight to help encourage particulates to solidify as much as they're going to, and then pour through a filter right from the freezer. A pump-powered system would be ideal for the sake of time, but otherwise, a coffee filter will work - just go in batches... and switch the coffee filter out for a new one when it inevitably gets clogged."
+    },
+    {
+     "body": "الطبقة اللي تحت دي دهون ورواسب مش قابلة للذوبان من المواد اللي حطتها، وممكن يكون فيها شمع من قشور الفاكهة لو ما اتغسلتش كويس. الفلترة بتشيلها، بس مش بتحوّل السائل لعطر بجودة تباع.",
+     "wording": "paraphrase",
+     "licence": "all-rights-reserved",
+     "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1sazlgb/how_do_i_processfilter_my_homemade_perfume/",
+     "original_body": "The stuff at the bottom is insoluble fat and sediment from the material you put in. Possibly wax from the apples too if it wasn't washed off. You can filter this out, but the resulting liquid won't be perfume grade."
+    },
+    {
+     "body": "تحذير مهم: لو الخليط فيه حمضيات زي البرتقال والليمون أو قرفة، متستخدمهوش على الجلد. الحمضيات فيها مواد بتتفاعل مع الشمس، والقرفة بتحسس الجلد بشدة إلا لو عندك تحليل دقيق للمكونات اللي اتستخلصت.",
+     "wording": "paraphrase",
+     "licence": "all-rights-reserved",
+     "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1sazlgb/how_do_i_processfilter_my_homemade_perfume/",
+     "original_body": "You don't want to use this on skin. Oranges release phototoxic materials, and cinnamon is extremely sensitizing and hazardous on skin unless you have an exact analytical breakdown of the constituent molecules that have been extracted."
+    }
+   ]
+  },
+  {
+   "title": "المسك الأبيض اللي بيتكتب في التركيبات: إيه أنواعه وإيه النسبة المعتادة؟",
+   "body": "بشوف ناس بتكتب جالاكسولايد وتونالايد وهابانولايد في تركيباتهم. إيه الفرق بينهم، وأنهي نسبة أحطها، وهل بيتخففوا ولا بيتحطوا زي ما هما؟",
+   "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1jnpgpb/help_studying_white_musks/",
+   "source_label": "Reddit r/DIYfragrance",
+   "source_platform": "reddit",
+   "published_at": "2025-03-30",
+   "licence": "all-rights-reserved",
+   "wording": "paraphrase",
+   "language": "ar",
+   "tags": [
+    "مسك",
+    "مواد خام",
+    "نسب"
+   ],
+   "answers": [
+    {
+     "body": "أشهر أنواع المسك الأبيض اللي بتستخدم: جالاكسولايد، تونالايد، هابانولايد، وهيلفيتولايد. مفيش نسبة واحدة صح للكل، بس اللي بيشتغل بيهم بيحطوا المسك في حدود ١٠–١٥٪ من التركيبة عشان يحسوا بأثره.",
+     "wording": "paraphrase",
+     "licence": "all-rights-reserved",
+     "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1jnpgpb/help_studying_white_musks/",
+     "original_body": "The most common \"white musks\" you will find in use are Galaxolide, Tonalid, Habanolide and Helvetolide. ... a final concentration of around 10 - 15% of the FC is proper to see what impact they have."
+    },
+    {
+     "body": "في التركيبة المسك بيتحط زي ما هو من غير تخفيف، ما عدا الجالاكسولايد فالأغلب بيحتفظ بيه مخفف ٥٠٪ عشان يسهل وزنه وشيله.",
+     "wording": "paraphrase",
+     "licence": "all-rights-reserved",
+     "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1jnpgpb/help_studying_white_musks/",
+     "original_body": "In composition, I use those musks neat, no dilution, with the exception of Galaxolide, which I keep at 50%."
+    }
+   ]
+  },
+  {
+   "title": "أول مرة أتعلم مواد خام: أشمها مخففة بكام في المية؟",
+   "body": "جبت مواد خام جديدة وعايز أتعلمها واحدة واحدة. أشمها خام ولا مخففة؟ ولو مخففة، أنهي نسبة أبدأ بيها؟",
+   "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1jnpgpb/help_studying_white_musks/",
+   "source_label": "Reddit r/DIYfragrance",
+   "source_platform": "reddit",
+   "published_at": "2025-03-30",
+   "licence": "all-rights-reserved",
+   "wording": "paraphrase",
+   "language": "ar",
+   "tags": [
+    "مبتدئين",
+    "مواد خام",
+    "تعلم"
+   ],
+   "answers": [
+    {
+     "body": "مفيش تخفيف واحد صح. جرّب ١٠٪ و٥٪ و١٪ عشان تحس بالمادة على مستويات مختلفة وتعرف هي بتتصرّف إزاي. الحاجة الوحيدة اللي متعملهاش وقت التعلم إنك تشمها خام، لأن ده بيبوّظ الشم وبيلخبط إحساسك بالمادة.",
+     "wording": "paraphrase",
+     "licence": "all-rights-reserved",
+     "source_url": "https://www.reddit.com/r/DIYfragrance/comments/1jnpgpb/help_studying_white_musks/",
+     "original_body": "I tested musks at a variety of dilutions. 10%, 1%, 5%… I just wanted to get a feel for how they work at different levels. There's no wrong dilution. The only thing I would suggest when learning them is not to smell the neat."
+    }
+   ]
+  }
+ ]
+}
