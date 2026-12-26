@@ -22,6 +22,16 @@ else
 fi
 echo "commit: $(git rev-parse --short HEAD)"
 
+# Nothing changed since the last run: stop here. The imports and seeds below
+# are idempotent but they still read every data file and query the database on
+# each run, which is wasted CPU when the code and the lock file are the same.
+CUR_REV=$(git rev-parse HEAD)
+if [ "$CUR_REV" = "$(cat "$HOME/.tarkeeba-deployed-rev" 2>/dev/null)" ] && \
+   [ "$(sha1sum composer.lock | cut -c1-40)" = "$(cat "$HOME/.tarkeeba-lock-hash" 2>/dev/null)" ]; then
+  echo "== no change since last deploy ($CUR_REV); nothing to do"
+  exit 0
+fi
+
 echo "== step: composer"
 echo "php: $(command -v php || echo none) $(php -v 2>&1 | head -1)"
 if command -v composer >/dev/null 2>&1; then
@@ -35,7 +45,15 @@ else
 fi
 echo "composer: $COMPOSER_BIN"
 $COMPOSER_BIN --version || true
-$COMPOSER_BIN install --no-dev --optimize-autoloader --no-interaction --no-progress
+# Only when composer.lock changed: a full install is the heaviest thing this
+# script does, and on a 0.25 CPU plan it is the spike that matters.
+LOCK_HASH=$(sha1sum composer.lock | cut -c1-40)
+if [ "$LOCK_HASH" != "$(cat "$HOME/.tarkeeba-lock-hash" 2>/dev/null)" ]; then
+  $COMPOSER_BIN install --no-dev --optimize-autoloader --no-interaction --no-progress
+  printf %s "$LOCK_HASH" > "$HOME/.tarkeeba-lock-hash"
+else
+  echo "composer.lock unchanged; skipped install"
+fi
 
 echo "== step: env"
 if [ ! -f .env ]; then
@@ -111,4 +129,5 @@ echo "== step: caches"
 php artisan config:cache
 php artisan view:cache
 
+printf %s "$(git rev-parse HEAD)" > "$HOME/.tarkeeba-deployed-rev"
 echo "== done: $(git rev-parse --short HEAD)"
